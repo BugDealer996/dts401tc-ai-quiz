@@ -87,7 +87,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "depth-first search (DFS): S, A, C, E",
         "zh": "depth-first search (DFS) 的展开顺序：S, A, C, E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "dfs"
     },
     {
       "id": "g24-dfs-path",
@@ -144,7 +146,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "depth-first search (DFS) path: S → A → C → E",
         "zh": "depth-first search (DFS) 返回路径：S → A → C → E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "dfs"
     },
     {
       "id": "g24-bfs-order",
@@ -209,7 +213,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "breadth-first search (BFS): S, A, B, D, C, E",
         "zh": "breadth-first search (BFS) 的展开顺序：S, A, B, D, C, E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "bfs"
     },
     {
       "id": "g24-bfs-path",
@@ -266,7 +272,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "breadth-first search (BFS) path: S → D → E",
         "zh": "breadth-first search (BFS) 返回路径：S → D → E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "bfs"
     },
     {
       "id": "g24-greedy-order",
@@ -325,7 +333,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "greedy best-first search: S, D, E",
         "zh": "greedy best-first search 的展开顺序：S, D, E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "greedy"
     },
     {
       "id": "g24-greedy-path",
@@ -382,7 +392,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "greedy best-first search path: S → D → E",
         "zh": "greedy best-first search 返回路径：S → D → E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "greedy"
     },
     {
       "id": "g24-astar-order",
@@ -445,7 +457,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "A* search: S, A, D, B, C, E",
         "zh": "A* search 的展开顺序：S, A, D, B, C, E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "astar"
     },
     {
       "id": "g24-astar-path",
@@ -502,62 +516,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "A* search path: S → A → C → E",
         "zh": "A* search 返回路径：S → A → C → E"
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "astar"
     },
     {
       "id": "g24-tie-rule",
       "source": "2024/25 Final · Q1",
       "topic": "Graph Search",
       "origin": "past",
-      "stem": "In the 2024/25 campus graph, at S the three successors A, B and D are all candidates. Under the exam's alphabetical tie-breaking rule, which successor is expanded first by DFS (assuming no heuristic is used)?",
+      "stem": "In the 2024/25 campus graph, which statements about the successors of S and tie-breaking are correct? Select all that apply.",
       "code": null,
       "diagram": "g24",
       "options": [
         {
-          "text": "A",
+          "text": "S has exactly three direct successors: A (cost 2), B (cost 3) and D (cost 6).",
           "correct": true,
           "why": {
-            "en": "DFS expands the alphabetically smallest successor first among tied candidates: A < B < D (C is not a direct successor of S).",
-            "zh": "DFS 在所有候选后继中按字母序选最小的：A < B < D（C 不是 S 的直接后继）。"
+            "en": "Reading the edges out of S gives S→A=2, S→B=3 and S→D=6; C is not adjacent to S.",
+            "zh": "从 S 发出的边为 S→A=2、S→B=3、S→D=6；C 与 S 不直接相连。"
           }
         },
         {
-          "text": "B",
-          "correct": false,
+          "text": "Under the exam's alphabetical tie-breaking rule, DFS expands A first among S's successors.",
+          "correct": true,
           "why": {
-            "en": "B is alphabetically after A, so A wins the tie.",
-            "zh": "B 的字母序在 A 之后，平局时先选 A。"
+            "en": "A < B < D alphabetically, so with no heuristic DFS visits A first.",
+            "zh": "按字母序 A < B < D，不使用启发式时 DFS 首先访问 A。"
           }
         },
         {
-          "text": "D",
+          "text": "C is also a direct successor of S, so four nodes are tied at S.",
           "correct": false,
           "why": {
-            "en": "D is alphabetically last among A, B, D.",
-            "zh": "D 在 A、B、D 中字母序最后。"
+            "en": "False: C is reached through A (or via D→E→C), not by a direct edge from S.",
+            "zh": "错误：C 需经 A（或 D→E→C）到达，S 没有直连 C 的边。"
           }
         },
         {
-          "text": "C",
+          "text": "At S, A* breaks ties by smallest h, so it chooses D (h=1) before A (h=2).",
           "correct": false,
           "why": {
-            "en": "C is not adjacent to S in this graph; it is reached through A.",
-            "zh": "C 不是 S 的邻居，它需要经 A 才能到达。"
+            "en": "False: A* orders by f = g + h, not h alone; f(A) = 2+2 = 4 < f(D) = 6+1 = 7.",
+            "zh": "错误：A* 按 f=g+h 排序而非只看 h；f(A)=2+2=4 < f(D)=6+1=7。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Successors of S: A, B, D. Alphabetical order: A, B, D → first is A."
+          "From S the outgoing edges are S→A (2), S→B (3), S→D (6).",
+          "DFS uses alphabetical order on successors → A, B, D → A first.",
+          "A* uses f = g + h: A(4), B(8), D(7) → A also wins on f, no tie-break needed."
         ],
         "zh": [
-          "S 的后继为 A、B、D；按字母序排序为 A、B、D → 首先展开 A。"
+          "S 的出边是 S→A(2)、S→B(3)、S→D(6)。",
+          "DFS 对后继按字母序排序 → A、B、D → 先展开 A。",
+          "A* 按 f=g+h：A(4)、B(8)、D(7) → 同样是 A 最小，无需动用平局规则。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Successors of S are A, B, D; alphabetical DFS order starts with A, and A* also picks A because f(A)=4 is smallest.",
+        "zh": "S 的后继是 A、B、D；字母序 DFS 先选 A，A* 也因 f(A)=4 最小而先选 A。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "tie-rule"
     },
     {
       "id": "g24-h-values",
@@ -612,7 +635,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "heuristic"
     },
     {
       "id": "g24-edge-cost",
@@ -667,7 +692,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "edge"
     },
     {
       "id": "g24-greedy-first",
@@ -722,7 +749,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "greedy"
     },
     {
       "id": "g24-astar-f-A",
@@ -779,7 +808,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "astar"
     },
     {
       "id": "g24-astar-f-D",
@@ -834,7 +865,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "astar"
     },
     {
       "id": "g26-h-A",
@@ -889,7 +922,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "heuristic"
     },
     {
       "id": "g26-h-B",
@@ -944,7 +979,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "heuristic"
     },
     {
       "id": "g26-edge-CD",
@@ -999,7 +1036,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "edge"
     },
     {
       "id": "g26-dfs-second",
@@ -1054,7 +1093,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "dfs"
     },
     {
       "id": "g26-greedy-first",
@@ -1111,7 +1152,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "greedy"
     },
     {
       "id": "g26-greedy-path",
@@ -1170,7 +1213,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "greedy"
     },
     {
       "id": "g26-astar-first",
@@ -1227,7 +1272,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "astar"
     },
     {
       "id": "g26-astar-tie",
@@ -1282,7 +1329,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "astar"
     },
     {
       "id": "g26-f-C-direct",
@@ -1337,14 +1386,16 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "f-"
     },
     {
       "id": "g26-compare-optimality",
       "source": "2025/26 Final · Q1(4)",
       "topic": "Graph Search",
       "origin": "past",
-      "stem": "In the 2025/26 question comparing DFS, greedy best-first and A*, which statement is correct?",
+      "stem": "In the 2025/26 comparison of DFS, greedy best-first search and A*, which statements are correct? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
@@ -1352,51 +1403,56 @@ window.QUIZ_DATA = {
           "text": "A* with an admissible and consistent heuristic is complete and cost-optimal on a finite graph.",
           "correct": true,
           "why": {
-            "en": "With an admissible and consistent heuristic, A* finds a minimum-cost path and (on finite graphs with no infinite zero-cost loops) is complete.",
-            "zh": "在启发式可采纳且一致时，A* 能保证找到最小代价路径，并且在有限图上具备完备性。"
+            "en": "Admissibility guarantees an optimal path and consistency ensures graph search never needs to reopen a closed node.",
+            "zh": "可采纳性保证最优路径，一致性保证图搜索无需重新展开已关闭节点。"
           }
         },
         {
-          "text": "DFS is always cost-optimal because it explores one branch completely.",
-          "correct": false,
+          "text": "DFS with a visited set is complete on a finite graph, but it is not cost-optimal.",
+          "correct": true,
           "why": {
-            "en": "DFS can return a very expensive first path; it is not cost-optimal.",
-            "zh": "DFS 可能返回第一条找到的高代价路径，不保证代价最优。"
+            "en": "On a finite graph DFS eventually visits every reachable node, but the first path found may be very expensive.",
+            "zh": "在有限图上 DFS 最终能访问所有可达节点（完备），但找到的第一条路径可能代价很高。"
           }
         },
         {
           "text": "Greedy best-first is guaranteed cost-optimal because it uses h.",
           "correct": false,
           "why": {
-            "en": "Greedy ignores accumulated cost g and can be led astray by h, so it is not cost-optimal.",
-            "zh": "贪婪搜索忽略累计代价 g，可能被 h 误导，不保证最优。"
+            "en": "False: greedy uses only h and ignores accumulated cost g, so it can be misled into a costly path.",
+            "zh": "错误：贪婪只看 h、忽略累计代价 g，可能被误导到高代价路径。"
           }
         },
         {
           "text": "All three algorithms always return the same path on any graph.",
           "correct": false,
           "why": {
-            "en": "The three algorithms use different priorities and often return different paths.",
-            "zh": "三者优先级不同，常返回不同路径。"
+            "en": "False: on the 2025/26 graph, DFS returns S → A → C → D → E while greedy and A* return S → C → E.",
+            "zh": "错误：在 2025/26 图中 DFS 返回 S → A → C → D → E，而贪婪与 A* 返回 S → C → E。"
           }
         }
       ],
       "steps": {
         "en": [
-          "DFS: complete on finite graphs (with visited set) but not cost-optimal.",
-          "Greedy: neither complete nor cost-optimal in general.",
-          "A*: complete and cost-optimal when h is admissible (and consistent for graph search)."
+          "DFS (with visited set): complete on finite graphs, not cost-optimal.",
+          "Greedy best-first: priorities by h only; no optimality guarantee.",
+          "A*: priority f = g + h; with admissible + consistent h it is complete and cost-optimal.",
+          "On G26 the resulting paths indeed differ: DFS S→A→C→D→E vs greedy/A* S→C→E."
         ],
         "zh": [
-          "DFS：有限图上（配合已访问集）完备，但不保证代价最优。",
-          "贪婪：一般不完备也不保证最优。",
-          "A*：当 h 可采纳（图搜索还需一致）时完备且代价最优。"
+          "DFS（带 visited）：有限图上完备，但不保证代价最优。",
+          "贪婪最佳优先：仅按 h 排序，无最优性保证。",
+          "A*：按 f=g+h 排序；h 可采纳且一致时完备且代价最优。",
+          "在 G26 上路径确实不同：DFS 为 S→A→C→D→E，贪婪与 A* 为 S→C→E。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Only A* (with admissible + consistent h) guarantees cost optimality; DFS is complete but not optimal, greedy is neither.",
+        "zh": "只有 A*（h 可采纳且一致）保证代价最优；DFS 完备但不最优，贪婪两者都不保证。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "dfs"
     },
     {
       "id": "r26-adj-S",
@@ -1451,7 +1507,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "adj"
     },
     {
       "id": "r26-dfs-visited-1",
@@ -1510,7 +1568,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "dfs"
     },
     {
       "id": "r26-dfs-visited-all",
@@ -1571,7 +1631,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "dfs"
     },
     {
       "id": "r26-dfs-path",
@@ -1628,7 +1690,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "dfs"
     },
     {
       "id": "r26-bfs-first-three",
@@ -1687,7 +1751,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "bfs"
     },
     {
       "id": "r26-bfs-visited-all",
@@ -1748,7 +1814,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "bfs"
     },
     {
       "id": "r26-bfs-path-to-B",
@@ -1803,7 +1871,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "bfs"
     },
     {
       "id": "ext-dfs-structure",
@@ -1858,7 +1928,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dfs"
     },
     {
       "id": "ext-bfs-structure",
@@ -1913,7 +1985,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "bfs"
     },
     {
       "id": "ext-bfs-shortest-edges",
@@ -1968,7 +2042,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "bfs"
     },
     {
       "id": "ext-astar-f-def",
@@ -2023,7 +2099,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "astar"
     },
     {
       "id": "ext-admissible",
@@ -2078,7 +2156,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "heuristic"
     },
     {
       "id": "ext-consistent",
@@ -2133,7 +2213,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "heuristic"
     },
     {
       "id": "ext-visited-once",
@@ -2188,7 +2270,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-greedy-vs-astar",
@@ -2243,7 +2327,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "greedy"
     },
     {
       "id": "ext-dfs-bfs-complete",
@@ -2298,7 +2384,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dfs"
     },
     {
       "id": "ext-astar-h-zero",
@@ -2353,7 +2441,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "astar"
     },
     {
       "id": "ext-greedy-path-cost",
@@ -2408,7 +2498,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "greedy"
     },
     {
       "id": "ext-bfs-parent",
@@ -2463,7 +2555,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "bfs"
     },
     {
       "id": "ext-dfs-order-example",
@@ -2518,7 +2612,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dfs"
     },
     {
       "id": "ext-bfs-order-example",
@@ -2573,7 +2669,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "bfs"
     },
     {
       "id": "ext-goal-test-timing",
@@ -2628,7 +2726,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-heuristic-consistency-c24",
@@ -2683,7 +2783,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "heuristic"
     },
     {
       "id": "ext-heuristic-consistency-c24-b",
@@ -2738,7 +2840,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "heuristic"
     },
     {
       "id": "bn24-21-arcs-true",
@@ -2793,119 +2897,133 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "arc"
     },
     {
       "id": "bn24-21-statement",
       "source": "2024/25 Final · Q2.1(a)",
       "topic": "Bayesian Networks",
       "origin": "past",
-      "stem": "True or False: The Bayesian Network for P(A) P(B) P(C | A, B) P(D | C) P(E | B, C) has arcs A→C, B→C, B→E, C→D, C→E and no other arcs.",
+      "stem": "For the factorisation P(A) P(B) P(C | A, B) P(D | C) P(E | B, C), which statements are correct? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "True — those five arcs are exactly the parent links of the factorisation.",
+          "text": "A and B are root nodes (they have no parents).",
           "correct": true,
           "why": {
-            "en": "Reading parents from each conditional factor gives exactly those five arcs, and the resulting graph is acyclic (A,B → C → D and A,B,C → E).",
-            "zh": "从各条件因子读出父母集恰好得到这五条弧，且图无环（A,B → C → D；A,B,C → E），因此陈述正确。"
+            "en": "P(A) and P(B) are unconditional, so A and B have no incoming arcs.",
+            "zh": "P(A)、P(B) 是无条件因子，因此 A、B 没有入边，是根节点。"
           }
         },
         {
-          "text": "False — the factorisation is cyclic.",
-          "correct": false,
+          "text": "The arcs are A→C, B→C, C→D, B→E and C→E, with no other arcs.",
+          "correct": true,
           "why": {
-            "en": "All edges go from earlier to later variables; there is no directed cycle.",
-            "zh": "所有边都由前层指向后层，不存在有向环。"
+            "en": "Reading parents from each factor gives exactly those five arcs; the graph is acyclic.",
+            "zh": "从各因子读出父母集恰好得到这五条弧，且图无环。"
           }
         },
         {
-          "text": "False — there is also an arc from D to E.",
+          "text": "There is an additional arc D→E because P(E | B, C) depends on D.",
           "correct": false,
           "why": {
-            "en": "E's parents are B and C; D is not a parent of E.",
-            "zh": "E 的父母是 B、C，D 不是 E 的父母。"
+            "en": "False: E's parents are B and C only; D does not appear in P(E | B, C).",
+            "zh": "错误：E 的父母只有 B、C，P(E|B,C) 中不含 D。"
           }
         },
         {
-          "text": "False — A and B are children of C.",
+          "text": "The graph contains a directed cycle A→C→B→A.",
           "correct": false,
           "why": {
-            "en": "P(A) and P(B) make A and B root nodes, not children of C.",
-            "zh": "P(A)、P(B) 说明 A、B 是根节点，不是 C 的子节点。"
+            "en": "False: A and B are roots, so no arc points into A or B; all edges go forward to C, D, E.",
+            "zh": "错误：A、B 是根节点，没有指向它们的边；所有边都朝向 C、D、E。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Factors: P(A), P(B) ⇒ roots; P(C|A,B) ⇒ A→C, B→C; P(D|C) ⇒ C→D; P(E|B,C) ⇒ B→E, C→E."
+          "P(A), P(B) ⇒ roots A and B.",
+          "P(C|A,B) ⇒ A→C, B→C; P(D|C) ⇒ C→D; P(E|B,C) ⇒ B→E, C→E.",
+          "No arc enters A or B, so the graph is a DAG with exactly those 5 arcs."
         ],
         "zh": [
-          "因子 P(A)、P(B) ⇒ 根；P(C|A,B) ⇒ A→C、B→C；P(D|C) ⇒ C→D；P(E|B,C) ⇒ B→E、C→E。"
+          "P(A)、P(B) ⇒ A、B 为根节点。",
+          "P(C|A,B) ⇒ A→C、B→C；P(D|C) ⇒ C→D；P(E|B,C) ⇒ B→E、C→E。",
+          "没有边指回 A、B，因此该图是无环图，且恰好只有这 5 条弧。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Each conditional factor adds arcs from its conditioning variables to the conditioned variable; root factors P(A), P(B) have no parents.",
+        "zh": "每个条件因子从条件变量向被条件变量连弧；根因子 P(A)、P(B) 没有父母。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "factor"
     },
     {
       "id": "bn24-21-cycle",
       "source": "2024/25 Final · Q2.1(b)",
       "topic": "Bayesian Networks",
       "origin": "past",
-      "stem": "True or False: P(A | B) P(B | C) P(C | D) P(D | A) corresponds to a valid Bayesian Network over A, B, C, D.",
+      "stem": "For P(A | B) P(B | C) P(C | D) P(D | A), which statements are correct? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "False — the implied arcs A→D→C→B→A form a directed cycle.",
+          "text": "The factors imply the arcs B→A, C→B, D→C and A→D.",
           "correct": true,
           "why": {
-            "en": "The factors imply B→A, C→B, D→C and A→D, giving the directed cycle A→D→C→B→A; a BN must be a directed acyclic graph (DAG).",
-            "zh": "这些因子意味着 B→A、C→B、D→C、A→D，构成有向环 A→D→C→B→A；贝叶斯网络必须是有向无环图（DAG）。"
+            "en": "P(X | Y) creates the arc Y→X, giving B→A, C→B, D→C and A→D.",
+            "zh": "P(X|Y) 对应弧 Y→X，因此得到 B→A、C→B、D→C、A→D。"
           }
         },
         {
-          "text": "True — every variable appears exactly once as a conditioned variable.",
-          "correct": false,
+          "text": "These arcs form the directed cycle A→D→C→B→A, so the product is not a valid BN.",
+          "correct": true,
           "why": {
-            "en": "Each variable having one conditional factor is not enough; the graph must also be acyclic.",
-            "zh": "每个变量各有一个条件因子并不足够，图还必须无环。"
+            "en": "A BN must be a DAG; following A→D→C→B→A returns to A, so no DAG exists for this factorisation.",
+            "zh": "BN 必须是有向无环图（DAG）；A→D→C→B→A 回到起点 A，故该乘积不是合法 BN。"
           }
         },
         {
-          "text": "True — any product of conditional probabilities is a valid Bayesian Network.",
+          "text": "Every factor is a conditional probability, so the product is automatically a valid BN joint distribution.",
           "correct": false,
           "why": {
-            "en": "Only products consistent with a DAG are valid BN joint distributions.",
-            "zh": "只有与 DAG 一致的因子乘积才是合法的 BN 联合分布。"
+            "en": "False: one factor per variable is not enough — the implied graph must also be acyclic.",
+            "zh": "错误：每个变量各有一个条件因子并不足够，所对应的图还必须无环。"
           }
         },
         {
-          "text": "False — because the product has four factors for four variables.",
+          "text": "The graph is acyclic because each factor contains exactly two variables.",
           "correct": false,
           "why": {
-            "en": "Having four factors for four variables is fine; the problem is the cycle.",
-            "zh": "四个变量对应四个因子本身没问题，问题在于存在有向环。"
+            "en": "False: a four-node ring of two-variable factors still forms a directed cycle.",
+            "zh": "错误：四个双变量因子首尾相接依然构成有向环。"
           }
         }
       ],
       "steps": {
         "en": [
           "P(A|B) ⇒ B→A; P(B|C) ⇒ C→B; P(C|D) ⇒ D→C; P(D|A) ⇒ A→D.",
-          "Cycle: A → D → C → B → A. A BN must be acyclic."
+          "Following the arcs: A → D → C → B → A, a directed cycle.",
+          "A valid BN joint distribution requires a DAG, so this product is invalid."
         ],
         "zh": [
           "P(A|B) ⇒ B→A；P(B|C) ⇒ C→B；P(C|D) ⇒ D→C；P(D|A) ⇒ A→D。",
-          "形成环 A → D → C → B → A；BN 必须是无环图。"
+          "顺弧追踪得 A → D → C → B → A，构成有向环。",
+          "合法 BN 的联合分布必须对应 DAG，因此该乘积非法。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "P(X|Y) means Y→X; always check the implied graph for cycles before calling a product a BN.",
+        "zh": "P(X|Y) 表示 Y→X；判断因子乘积是否为 BN 前必须检查是否存在有向环。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "cycle"
     },
     {
       "id": "bn24-c-prior",
@@ -2960,7 +3078,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "prior"
     },
     {
       "id": "bn24-c-D-factor",
@@ -3017,7 +3137,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "factor"
     },
     {
       "id": "bn24-c-joint",
@@ -3074,7 +3196,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "joint"
     },
     {
       "id": "bn24-d-numerator",
@@ -3129,7 +3253,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "numerator"
     },
     {
       "id": "bn24-d-denominator",
@@ -3188,7 +3314,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "denominator"
     },
     {
       "id": "bn24-d-final",
@@ -3245,64 +3373,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "final"
     },
     {
       "id": "bn26-21-valid",
       "source": "2025/26 Final · Q2.1",
       "topic": "Bayesian Networks",
       "origin": "past",
-      "stem": "True or False: P(C | A, B) P(D | B) P(A) P(B) P(E) P(A | C, D, E) is a valid Bayesian Network over A, B, C, D, E.",
+      "stem": "For P(C | A, B) P(D | B) P(A) P(B) P(E) P(A | C, D, E), which statements are correct? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "False — the factors imply the directed cycle A → C → A.",
+          "text": "P(C|A,B) implies A→C and B→C, and P(D|B) implies B→D.",
           "correct": true,
           "why": {
-            "en": "P(C|A,B) gives A→C, while P(A|C,D,E) gives C→A and D→A; together they form a cycle, so no DAG exists for this factorisation.",
-            "zh": "P(C|A,B) 给出 A→C，而 P(A|C,D,E) 给出 C→A 和 D→A，形成有向环，因此不存在对应的 DAG。"
+            "en": "The conditioning variables in each factor are the parents of the conditioned variable.",
+            "zh": "每个条件因子中的条件变量就是被条件变量的父母节点。"
           }
         },
         {
-          "text": "True — each variable has exactly one conditional factor.",
-          "correct": false,
+          "text": "A→C together with C→A forms a directed cycle, so the product cannot define a BN.",
+          "correct": true,
           "why": {
-            "en": "One factor per variable is not sufficient; acyclicity is also required.",
-            "zh": "每个变量一个因子并不够，还必须无环。"
+            "en": "P(C|A,B) gives A→C while P(A|C,D,E) gives C→A (and D→A, E→A); the cycle A→C→A violates the DAG requirement.",
+            "zh": "P(C|A,B) 给出 A→C，P(A|C,D,E) 给出 C→A（以及 D→A、E→A）；A→C→A 成环，违反 DAG 要求。"
           }
         },
         {
-          "text": "True — E is independent of all other variables so the product is valid.",
+          "text": "The expression is a valid BN because P(E) makes E independent of all other variables.",
           "correct": false,
           "why": {
-            "en": "Even though E is a root, the cycle between A, C and A alone invalidates the BN.",
-            "zh": "即使 E 是根节点，A 与 C 之间的双向依赖环已使 BN 非法。"
+            "en": "False: E being a root does not remove the directed cycle between A and C.",
+            "zh": "错误：E 是根节点并不能消除 A 与 C 之间的有向环。"
           }
         },
         {
-          "text": "False — only because P(E) is missing a conditioning set.",
+          "text": "The root factor P(E) is invalid, because a root must be written as a conditional probability.",
           "correct": false,
           "why": {
-            "en": "A root factor P(E) is perfectly valid; the problem is the cycle.",
-            "zh": "根节点因子 P(E) 完全合法，问题出在有向环。"
+            "en": "False: a root variable is correctly represented by its unconditional prior P(E).",
+            "zh": "错误：根节点用无条件先验 P(E) 表示是完全正确的。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Arcs: A→C, B→C, B→D, C→A, D→A, E→A.",
-          "A → C → A is a directed cycle ⇒ not a DAG ⇒ invalid Bayesian Network."
+          "Arcs from the factors: A→C, B→C, B→D, C→A, D→A, E→A.",
+          "A → C → A is a directed cycle ⇒ not a DAG ⇒ invalid Bayesian Network.",
+          "P(E) is a valid root prior; the cycle is the actual flaw."
         ],
         "zh": [
-          "弧：A→C、B→C、B→D、C→A、D→A、E→A。",
-          "存在 A → C → A 环 ⇒ 非 DAG ⇒ 非法贝叶斯网络。"
+          "由因子得弧：A→C、B→C、B→D、C→A、D→A、E→A。",
+          "存在 A → C → A 有向环 ⇒ 非 DAG ⇒ 非法贝叶斯网络。",
+          "P(E) 是合法的根节点先验，真正的问题是有向环。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "A BN factorisation must be acyclic; a root's unconditional factor P(E) is fine, but A→C and C→A cannot coexist.",
+        "zh": "BN 因子图必须无环；根节点的 P(E) 合法，但 A→C 与 C→A 不能同时存在。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "valid"
     },
     {
       "id": "bn26-c-prior",
@@ -3359,7 +3494,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "prior"
     },
     {
       "id": "bn26-c-joint",
@@ -3416,7 +3553,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "joint"
     },
     {
       "id": "bn26-d-numerator",
@@ -3471,7 +3610,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "numerator"
     },
     {
       "id": "bn26-d-denominator",
@@ -3528,7 +3669,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "denominator"
     },
     {
       "id": "bn26-d-final",
@@ -3585,121 +3728,133 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "final"
     },
     {
       "id": "bnr-21-a",
       "source": "2025/26 Resit · Q2.1(a)",
       "topic": "Bayesian Networks",
       "origin": "past",
-      "stem": "True or False: The Bayesian Network for P(A) P(B) P(C | A, B) P(D | C) P(A | C) has arcs A→C, B→D, D→A and no other arcs.",
+      "stem": "For P(A) P(B) P(C | A, B) P(D | C) P(A | C), which statements are correct? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "False — the actual factorisation gives A→C, B→C, C→D and C→A (which creates a cycle A↔C).",
+          "text": "The implied arcs are A→C, B→C, C→D and C→A.",
           "correct": true,
           "why": {
-            "en": "P(A)P(B)P(C|A,B)P(D|C)P(A|C) implies A→C, B→C, C→D, C→A. It contains the cycle A→C→A, so it is not even a valid BN; the claimed arcs are also wrong (no B→D, no D→A).",
-            "zh": "该因子乘积对应 A→C、B→C、C→D、C→A，含环 A→C→A，本身就不是合法 BN；题述的弧（B→D、D→A）也完全不符。"
+            "en": "P(C|A,B) ⇒ A→C, B→C; P(D|C) ⇒ C→D; P(A|C) ⇒ C→A.",
+            "zh": "P(C|A,B) ⇒ A→C、B→C；P(D|C) ⇒ C→D；P(A|C) ⇒ C→A。"
           }
         },
         {
-          "text": "True — those three arcs exactly match the factors.",
-          "correct": false,
+          "text": "There is a directed cycle A→C→A, so the product is not a valid BN.",
+          "correct": true,
           "why": {
-            "en": "The claimed arcs B→D and D→A never appear; P(D|C) gives C→D.",
-            "zh": "题述的 B→D、D→A 并不存在；P(D|C) 给出的是 C→D。"
+            "en": "A→C and C→A together form a cycle; a Bayesian Network must be a DAG.",
+            "zh": "A→C 与 C→A 构成有向环；贝叶斯网络必须是有向无环图。"
           }
         },
         {
-          "text": "True — the factorisation is a valid DAG over A, B, C, D.",
+          "text": "The implied arcs include B→D and D→A, as claimed in the exam statement.",
           "correct": false,
           "why": {
-            "en": "There is a directed cycle A→C→A, so no valid DAG exists.",
-            "zh": "存在 A→C→A 有向环，根本不是合法 DAG。"
+            "en": "False: B and D are not connected by any factor; P(D|C) only gives C→D.",
+            "zh": "错误：B 与 D 之间没有因子相连；P(D|C) 只给出 C→D。"
           }
         },
         {
-          "text": "False — only because P(B) should be P(B | A).",
+          "text": "The product is a valid DAG because P(B) is a root factor.",
           "correct": false,
           "why": {
-            "en": "A root factor P(B) is valid on its own; the real problem is the cycle and wrong arcs.",
-            "zh": "根因子 P(B) 本身合法，问题在于环与错误的弧。"
+            "en": "False: a root factor P(B) does not remove the cycle A→C→A.",
+            "zh": "错误：根因子 P(B) 不能消除 A→C→A 的环。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Read each factor: P(C|A,B) ⇒ A→C, B→C; P(D|C) ⇒ C→D; P(A|C) ⇒ C→A.",
-          "Cycle A → C → A ⇒ invalid BN; the statement's arc list is also incorrect."
+          "P(C|A,B) ⇒ A→C, B→C; P(D|C) ⇒ C→D; P(A|C) ⇒ C→A.",
+          "A → C → A is a directed cycle ⇒ not a DAG ⇒ invalid BN.",
+          "No factor produces B→D or D→A."
         ],
         "zh": [
-          "逐个读因子：P(C|A,B) ⇒ A→C、B→C；P(D|C) ⇒ C→D；P(A|C) ⇒ C→A。",
-          "环 A → C → A ⇒ 非法 BN，且题述弧列表也不正确。"
+          "P(C|A,B) ⇒ A→C、B→C；P(D|C) ⇒ C→D；P(A|C) ⇒ C→A。",
+          "存在 A → C → A 有向环 ⇒ 非 DAG ⇒ 非法 BN。",
+          "没有任何因子产生 B→D 或 D→A。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Read arcs from every factor first, then test acyclicity; A→C and C→A contradict the DAG requirement.",
+        "zh": "先从所有因子读出弧，再检验无环性；A→C 与 C→A 违反 DAG 要求。"
+      },
+      "multi": true,
+      "paper": "2025/26 Resit",
+      "stratum": "other"
     },
     {
       "id": "bnr-21-b",
       "source": "2025/26 Resit · Q2.1(b)",
       "topic": "Bayesian Networks",
       "origin": "past",
-      "stem": "True or False: P(A | B) P(B | C) is a valid joint distribution / Bayesian Network over the four variables A, B, C and D.",
+      "stem": "For P(A | B) P(B | C) over four variables A, B, C and D, which statements are correct? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "False — there is no factor for D, so the expression cannot define a normalised joint distribution over A, B, C, D.",
+          "text": "There is no factor for D, so Σ_{A,B,C,D} P(A|B)P(B|C) = 4 ≠ 1.",
           "correct": true,
           "why": {
-            "en": "Every variable in a BN joint distribution needs a factor; without P(D), summing the expression over D multiplies it by the size of D's domain (2 for Boolean D), so it does not sum to 1 over 4 variables.",
-            "zh": "BN 联合分布中每个变量都必须有对应因子；缺少 P(D) 时，对 D 求和会让总和乘以 |D|（布尔时为 2），无法在 4 个变量上归一化为 1。"
+            "en": "A BN over A,B,C,D needs one factor per variable. Summing over A,B,C gives 2, and D's two unconstrained values double it to 4.",
+            "zh": "四个变量的 BN 需要每个变量一个因子；对 A,B,C 求和得 2，D 的两个取值再乘 2，得 4 ≠ 1。"
           }
         },
         {
-          "text": "True — a product of conditionals is always a valid BN.",
-          "correct": false,
+          "text": "The two factors imply the acyclic chain C→B→A.",
+          "correct": true,
           "why": {
-            "en": "Only products consistent with a DAG and covering all variables are valid.",
-            "zh": "只有与 DAG 一致且覆盖全部变量的乘积才合法。"
+            "en": "P(B|C) gives C→B and P(A|B) gives B→A; there is no cycle, but D is still missing.",
+            "zh": "P(B|C) 给出 C→B，P(A|B) 给出 B→A；链本身无环，但缺少 D 的因子。"
           }
         },
         {
-          "text": "True — D is independent, so omitting P(D) changes nothing.",
+          "text": "D can be omitted because it is independent of A, B and C, and the product still sums to 1.",
           "correct": false,
           "why": {
-            "en": "Independence still requires its own factor P(D) to make the full joint sum to 1.",
-            "zh": "即使独立，也必须有 P(D) 因子才能让完整联合分布归一化。"
+            "en": "False: independence still requires the root factor P(D) for the full joint to normalise to 1.",
+            "zh": "错误：即使独立，也必须有根因子 P(D) 才能让完整联合分布归一化为 1。"
           }
         },
         {
-          "text": "False — because P(A|B) creates a directed cycle with P(B|C).",
+          "text": "P(A|B)P(B|C) creates a directed cycle B→A→C→B.",
           "correct": false,
           "why": {
-            "en": "P(B|C) gives C→B and P(A|B) gives B→A, forming the acyclic chain C→B→A; the real issue is the missing D.",
-            "zh": "P(B|C) 给出 C→B、P(A|B) 给出 B→A，构成无环链 C→B→A；真正的问题是漏掉变量 D。"
+            "en": "False: the arcs are C→B and B→A, which form an acyclic chain; the actual problem is the missing D.",
+            "zh": "错误：弧为 C→B 与 B→A，是无环链；真正的问题是漏掉变量 D。"
           }
         }
       ],
       "steps": {
         "en": [
-          "A BN over A,B,C,D factorises into one conditional per variable: P(A|pa) P(B|pa) P(C|pa) P(D|pa).",
-          "Here no factor involves D, so Σ_{A,B,C,D} P(A|B)P(B|C) = 4 ≠ 1 (for Boolean D: 2 from A,B,C times 2 values of D)."
+          "A valid BN joint over A,B,C,D has one conditional factor per variable, including a factor for D.",
+          "P(B|C) ⇒ C→B; P(A|B) ⇒ B→A, giving the chain C→B→A with no cycle.",
+          "Σ_{A,B,C,D} P(A|B)P(B|C) = 2 × 2 = 4 ≠ 1, so it is not a normalised joint distribution."
         ],
         "zh": [
-          "A,B,C,D 上的 BN 应为每个变量各有一个条件因子。",
-          "此处没有任何因子含 D，对四个变量求和得到 4 ≠ 1（布尔 D：A,B,C 求和得 2，再乘 D 的 2 个取值），因此不是合法联合分布。"
+          "A,B,C,D 上的合法 BN 联合分布需每个变量各有一个条件因子，包含 D。",
+          "P(B|C) ⇒ C→B，P(A|B) ⇒ B→A，构成无环链 C→B→A。",
+          "Σ_{A,B,C,D} P(A|B)P(B|C) = 2 × 2 = 4 ≠ 1，未归一化。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "A BN factorisation must cover every variable AND be acyclic; omitting a root factor breaks normalisation even under independence.",
+        "zh": "BN 因子乘积必须覆盖所有变量且无环；即使变量独立，漏掉根因子也会破坏归一化。"
+      },
+      "multi": true,
+      "paper": "2025/26 Resit",
+      "stratum": "other"
     },
     {
       "id": "bnr-c-joint",
@@ -3756,7 +3911,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "joint"
     },
     {
       "id": "bnr-d-numerator",
@@ -3811,7 +3968,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "numerator"
     },
     {
       "id": "bnr-d-final",
@@ -3866,7 +4025,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "final"
     },
     {
       "id": "ext-bn-parents",
@@ -3921,7 +4082,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "factor"
     },
     {
       "id": "ext-bn-dag",
@@ -3976,7 +4139,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-bn-cpt-sum",
@@ -4031,7 +4196,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "cpt"
     },
     {
       "id": "ext-bn-chain-rule",
@@ -4086,7 +4253,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-bn-factor-to-arc",
@@ -4141,7 +4310,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "arc"
     },
     {
       "id": "ext-bn-independent-roots",
@@ -4198,7 +4369,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "conditional"
     },
     {
       "id": "ext-bn-cond-indep",
@@ -4253,7 +4426,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-bn-topological",
@@ -4308,7 +4483,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "valid"
     },
     {
       "id": "ext-bn-complement-factor",
@@ -4363,7 +4540,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "factor"
     },
     {
       "id": "ext-bn-cond-formula",
@@ -4418,7 +4597,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-bn-marginalise",
@@ -4473,7 +4654,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "marginal"
     },
     {
       "id": "ext-bn-num-factors",
@@ -4528,7 +4711,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "factor"
     },
     {
       "id": "ext-bn-prior-check",
@@ -4583,7 +4768,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "prior"
     },
     {
       "id": "ext-bn-prior-BD",
@@ -4638,7 +4825,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "prior"
     },
     {
       "id": "dl24-vanish-def",
@@ -4695,7 +4884,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "vanish"
     },
     {
       "id": "dl24-explode-def",
@@ -4750,62 +4941,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "explod"
     },
     {
       "id": "dl24-vanish-fix",
       "source": "2024/25 Final · Q3(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
-      "stem": "Which combination is a standard remedy for gradient vanishing / explosion?",
+      "stem": "In the 2024/25 question on gradient vanishing / explosion, which of the following are standard remedies? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "ReLU-family activations, careful weight initialisation (e.g. He/Xavier), and gradient clipping / normalisation layers",
+          "text": "Use ReLU-family activations (e.g. ReLU / Leaky ReLU) instead of sigmoid in hidden layers.",
           "correct": true,
           "why": {
-            "en": "ReLU avoids the saturated 0.25 derivative of sigmoid, proper initialisation keeps activation/gradient scales stable, and clipping or batch/layer normalisation bounds gradient magnitude.",
-            "zh": "ReLU 避免 sigmoid 最大仅 0.25 的饱和导数；合适的初始化（He/Xavier）保持尺度稳定；梯度裁剪与归一化层限制梯度幅度。"
+            "en": "ReLU's derivative is 1 for positive inputs, avoiding sigmoid's saturating maximum derivative of 0.25.",
+            "zh": "ReLU 在正区间导数为 1，避免 sigmoid 最大仅 0.25 的饱和导数。"
           }
         },
         {
-          "text": "Using sigmoid in every layer and increasing the learning rate to 10.",
-          "correct": false,
+          "text": "Use careful weight initialisation (He / Xavier) and gradient clipping / normalisation layers.",
+          "correct": true,
           "why": {
-            "en": "Sigmoid saturates and worsens vanishing; a huge learning rate worsens instability.",
-            "zh": "sigmoid 更易饱和，加大学习率只会让训练更不稳定。"
+            "en": "He/Xavier initialisation keeps activation scales stable; clipping and Batch/LayerNorm bound gradient magnitude.",
+            "zh": "He/Xavier 初始化保持尺度稳定；梯度裁剪与归一化层限制梯度幅度。"
           }
         },
         {
-          "text": "Removing all activation functions and doubling the number of parameters.",
-          "correct": false,
+          "text": "Use residual (skip) connections in deep networks.",
+          "correct": true,
           "why": {
-            "en": "Without non-linear activations the network collapses to a single linear layer.",
-            "zh": "去掉非线性激活后，多层网络等价于单层线性模型。"
+            "en": "Skip connections give gradients a short direct path backwards, reducing repeated multiplication by small Jacobians.",
+            "zh": "残差连接为梯度提供直接的回传通路，减少反复乘以小雅可比因子。"
           }
         },
         {
-          "text": "Training for fewer epochs and setting all biases to zero.",
+          "text": "Use sigmoid in every layer and raise the learning rate to 10.",
           "correct": false,
           "why": {
-            "en": "Fewer epochs and zero biases do not address the multiplicative gradient problem.",
-            "zh": "减少 epoch 或把偏置清零都不能解决梯度连乘问题。"
+            "en": "False: sigmoid saturates and worsens vanishing, and a huge learning rate destabilises training.",
+            "zh": "错误：sigmoid 更易饱和，会加剧梯度消失；过大学习率会让训练更不稳定。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Remedies: ReLU/Leaky ReLU, residual connections, Batch/LayerNorm, proper initialisation, gradient clipping, adaptive optimisers."
+          "Vanishing/exploding gradients come from repeated multiplication through layers.",
+          "Fixes: non-saturating activations (ReLU/Leaky ReLU), residual connections, He/Xavier initialisation, Batch/LayerNorm, gradient clipping.",
+          "Sigmoid saturation + learning rate 10 makes the problem worse, not better."
         ],
         "zh": [
-          "常见对策：ReLU/Leaky ReLU、残差连接、Batch/LayerNorm、合理初始化、梯度裁剪、自适应优化器。"
+          "梯度消失/爆炸源于多层连乘。",
+          "对策：非饱和激活（ReLU/Leaky ReLU）、残差连接、He/Xavier 初始化、Batch/LayerNorm、梯度裁剪。",
+          "全用 sigmoid 且把学习率调到 10 只会让问题更严重。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Non-saturating activations, residual paths, sound initialisation and clipping/normalisation all stabilise gradient flow.",
+        "zh": "非饱和激活、残差通路、合理初始化与裁剪/归一化都能稳定梯度传播。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "vanish"
     },
     {
       "id": "dl24-sigmoid-disadvantage",
@@ -4860,7 +5060,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "sigmoid"
     },
     {
       "id": "dl24-tanh-disadvantage",
@@ -4915,7 +5117,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "sigmoid"
     },
     {
       "id": "dl24-relu-advantage",
@@ -4970,7 +5174,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "relu"
     },
     {
       "id": "dl24-nonlinear-necessary",
@@ -5027,62 +5233,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "nonlinear"
     },
     {
       "id": "dl26-pytorch-mode",
       "source": "2025/26 Final · Q3.1(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
-      "stem": "In this PyTorch training function, `model.eval()` is called at the start of `train(epoch)`. What is the correct replacement?",
+      "stem": "The 2025/26 `train(epoch)` function below contains mistakes. Which statements about fixing it are correct? Select all that apply.",
       "code": "def train(epoch):\n    model.eval()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
-          "text": "`model.train()`",
+          "text": "Replace `model.eval()` with `model.train()` at the start of the epoch.",
           "correct": true,
           "why": {
-            "en": "During training the model must be in train mode so Dropout is active and BatchNorm uses batch statistics; `model.eval()` switches those off for inference.",
-            "zh": "训练时必须调用 `model.train()`，让 Dropout 生效、BatchNorm 使用当前批次统计；`model.eval()` 是评估/推理模式。"
+            "en": "Training mode enables Dropout and lets BatchNorm use current batch statistics.",
+            "zh": "训练模式会启用 Dropout，并让 BatchNorm 使用当前批次统计量。"
           }
         },
         {
-          "text": "`optimizer.zero_grad()`",
-          "correct": false,
+          "text": "Add `optimizer.zero_grad()` before `loss.backward()`.",
+          "correct": true,
           "why": {
-            "en": "`optimizer.zero_grad()` is also needed in the loop, but the question asks what replaces `model.eval()` — the two mistakes are `model.eval()` and missing `zero_grad()`.",
-            "zh": "`optimizer.zero_grad()` 确实是另一个遗漏，但本题问的是替换 `model.eval()` 的调用。"
+            "en": "PyTorch accumulates gradients into `.grad` by default, so old gradients must be cleared each iteration.",
+            "zh": "PyTorch 默认累加 `.grad`，每轮迭代前必须清零历史梯度。"
           }
         },
         {
-          "text": "`model.detach()`",
+          "text": "Wrap the forward pass in `torch.no_grad()` to speed up training.",
           "correct": false,
           "why": {
-            "en": "`model.detach()` is not a PyTorch model mode switch.",
-            "zh": "`model.detach()` 不是模型模式切换方法。"
+            "en": "False: `torch.no_grad()` disables autograd, so `loss.backward()` cannot compute parameter gradients.",
+            "zh": "错误：`torch.no_grad()` 会关闭 autograd，`loss.backward()` 无法计算参数梯度。"
           }
         },
         {
-          "text": "`torch.no_grad()`",
+          "text": "Move `optimizer.step()` before `loss.backward()` and remove it afterwards.",
           "correct": false,
           "why": {
-            "en": "`torch.no_grad()` disables gradient tracking, which would stop training altogether.",
-            "zh": "`torch.no_grad()` 会关闭梯度记录，导致无法训练。"
+            "en": "False: `optimizer.step()` must use the freshly computed gradients from `loss.backward()`.",
+            "zh": "错误：`optimizer.step()` 必须使用 `loss.backward()` 刚算出的梯度。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Two errors in the given loop: (1) `model.eval()` should be `model.train()`; (2) `optimizer.zero_grad()` must be called before `loss.backward()`."
+          "Error 1: `model.eval()` puts the model in inference mode; use `model.train()`.",
+          "Error 2: missing `optimizer.zero_grad()` before `loss.backward()` causes gradient accumulation.",
+          "Correct order: `model.train()` → forward → `loss` → `optimizer.zero_grad()` → `loss.backward()` → `optimizer.step()`."
         ],
         "zh": [
-          "给定代码的两处错误：(1) `model.eval()` 应改为 `model.train()`；(2) 在 `loss.backward()` 前必须调用 `optimizer.zero_grad()`。"
+          "错误 1：`model.eval()` 是推理模式，应改为 `model.train()`。",
+          "错误 2：`loss.backward()` 前缺少 `optimizer.zero_grad()`，会导致梯度累加。",
+          "正确顺序：`model.train()` → 前向 → `loss` → `optimizer.zero_grad()` → `loss.backward()` → `optimizer.step()`。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "The two bugs in this loop are `model.eval()` instead of `model.train()` and a missing `optimizer.zero_grad()`.",
+        "zh": "这段循环的两处错误是 `model.eval()` 应为 `model.train()`，以及遗漏 `optimizer.zero_grad()`。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "pytorch"
     },
     {
       "id": "dl26-pytorch-zerograd",
@@ -5137,62 +5352,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pytorch"
     },
     {
       "id": "dl26-impact-eval",
       "source": "2025/26 Final · Q3.1(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
-      "stem": "What is the impact of leaving `model.eval()` during training?",
+      "stem": "What are the effects of leaving `model.eval()` during training in the 2025/26 loop? Select all that apply.",
       "code": "def train(epoch):\n    model.eval()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
-          "text": "Dropout stays off and BatchNorm uses running statistics instead of batch statistics, so regularisation is lost and train/test behaviour mismatches; performance degrades.",
+          "text": "Dropout stays disabled, so its regularisation effect is lost.",
           "correct": true,
           "why": {
-            "en": "`eval()` turns off training-only stochastic layers (Dropout) and freezes BatchNorm running mean/variance, weakening regularisation and hurting generalisation.",
-            "zh": "`eval()` 关闭 Dropout 并冻结 BatchNorm 的运行均值/方差，失去训练期正则化，导致泛化性能下降。"
+            "en": "`eval()` turns off stochastic training-only layers such as Dropout.",
+            "zh": "`eval()` 会关闭 Dropout 等仅训练期启用的随机层。"
           }
         },
         {
-          "text": "Gradients are not computed at all, so weights never change.",
-          "correct": false,
+          "text": "BatchNorm uses frozen running statistics instead of the current batch's mean and variance.",
+          "correct": true,
           "why": {
-            "en": "`eval()` does not disable autograd; gradients still flow (only `torch.no_grad()` does that).",
-            "zh": "`eval()` 不会关闭 autograd，梯度仍会计算（只有 `torch.no_grad()` 才会）。"
+            "en": "In eval mode BatchNorm stops updating and using batch statistics, causing a train/eval mismatch.",
+            "zh": "评估模式下 BatchNorm 不再更新/使用批次统计量，造成训练与评估行为不一致。"
           }
         },
         {
-          "text": "The learning rate automatically becomes zero.",
+          "text": "Gradients are not computed at all, so the weights never change.",
           "correct": false,
           "why": {
-            "en": "The learning rate is set by the optimiser, not the model mode.",
-            "zh": "学习率由优化器决定，与模型模式无关。"
+            "en": "False: autograd is still active; only `torch.no_grad()` disables gradient tracking.",
+            "zh": "错误：autograd 仍然工作，只有 `torch.no_grad()` 才会关闭梯度记录。"
           }
         },
         {
-          "text": "Training loss always becomes exactly 0 after one batch.",
+          "text": "The optimiser's learning rate automatically becomes zero.",
           "correct": false,
           "why": {
-            "en": "Nothing forces the loss to zero.",
-            "zh": "不会让损失必然归零。"
+            "en": "False: the learning rate is controlled by the optimiser, not by `model.eval()`.",
+            "zh": "错误：学习率由优化器决定，与 `model.eval()` 无关。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Dropout off ⇒ no ensemble-like regularisation; BatchNorm frozen ⇒ internal covariate shift not tracked on training batches."
+          "`model.eval()` switches Dropout off and freezes BatchNorm running mean/variance.",
+          "Training therefore loses Dropout regularisation and does not normalise with batch statistics.",
+          "Autograd and the learning rate are unaffected by `eval()`."
         ],
         "zh": [
-          "Dropout 关闭 ⇒ 失去正则化；BatchNorm 冻结 ⇒ 训练批次统计量未更新，模型行为与评估不一致。"
+          "`model.eval()` 关闭 Dropout 并冻结 BatchNorm 的运行均值/方差。",
+          "训练期因此失去正则化，且不使用当前批次统计量归一化。",
+          "autograd 与学习率均不受 `eval()` 影响。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "`eval()` affects Dropout and BatchNorm behaviour only — not autograd or the learning rate.",
+        "zh": "`eval()` 只影响 Dropout 与 BatchNorm 的行为，不影响 autograd 或学习率。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "eval"
     },
     {
       "id": "dl26-impact-nograd",
@@ -5247,7 +5471,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "optim"
     },
     {
       "id": "dl26-relu-vs-sigmoid",
@@ -5302,7 +5528,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "relu"
     },
     {
       "id": "dl26-optimizer-role",
@@ -5357,7 +5585,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "optim"
     },
     {
       "id": "dl26-sgd-vs-adam",
@@ -5412,7 +5642,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "sgd"
     },
     {
       "id": "dlr-recursion-blank",
@@ -5469,7 +5701,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "recursion"
     },
     {
       "id": "dlr-recursion-role",
@@ -5526,7 +5760,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "recursion"
     },
     {
       "id": "dlr-pytorch-mistake",
@@ -5581,7 +5817,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "pytorch"
     },
     {
       "id": "dlr-pytorch-consequence",
@@ -5636,7 +5874,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "pytorch"
     },
     {
       "id": "dlr-local-min",
@@ -5691,7 +5931,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "local-min"
     },
     {
       "id": "dlr-local-min-problem",
@@ -5746,62 +5988,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "local-min"
     },
     {
       "id": "dlr-local-min-escape",
       "source": "2025/26 Resit · Q4(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
-      "stem": "Which of the following are two strategies to help escape local minima / poor stationary points?",
+      "stem": "In the 2025/26 Resit question on local minima, which strategies help escape local minima or poor stationary points? Select all that apply.",
       "code": null,
       "diagram": null,
       "options": [
         {
-          "text": "Use stochastic mini-batch gradients (SGD) and add momentum / use a learning-rate schedule or restarts.",
+          "text": "Use stochastic mini-batch gradients (SGD).",
           "correct": true,
           "why": {
-            "en": "Mini-batch noise perturbs the trajectory away from shallow minima, while momentum carries the update over small barriers; restarts, higher initial LR and adaptive optimisers also help.",
-            "zh": "小批量梯度的随机噪声有助于跳出浅的极小值，动量可越过小势垒；此外学习率重启、自适应优化器等也常用。"
+            "en": "Mini-batch noise perturbs the trajectory and can push it out of shallow minima or saddle points.",
+            "zh": "小批量梯度的随机噪声能扰动轨迹，有助于跳出浅极小值或鞍点。"
+          }
+        },
+        {
+          "text": "Add momentum or use a learning-rate schedule / restarts.",
+          "correct": true,
+          "why": {
+            "en": "Momentum carries updates over small barriers; restarts or a suitable LR schedule give a fresh chance to explore.",
+            "zh": "动量可越过小势垒；学习率重启或调度提供重新探索的机会。"
           }
         },
         {
           "text": "Decrease the learning rate to 0 after the first batch and remove all randomness.",
           "correct": false,
           "why": {
-            "en": "Zero learning rate freezes the parameters and removing randomness makes escape harder.",
-            "zh": "学习率降为 0 会冻结参数，去掉随机性更难跳出。"
+            "en": "False: a zero learning rate freezes parameters and removing noise makes escape harder.",
+            "zh": "错误：学习率归零会冻结参数，去掉随机性更难跳出。"
           }
         },
         {
-          "text": "Replace gradient descent with a single forward pass.",
+          "text": "Set all weights to exactly zero before every epoch.",
           "correct": false,
           "why": {
-            "en": "A single forward pass performs no optimisation at all.",
-            "zh": "单次前向传播根本没有优化过程。"
-          }
-        },
-        {
-          "text": "Set all weights to exactly zero before each epoch.",
-          "correct": false,
-          "why": {
-            "en": "Zeroing all weights destroys learned features every epoch (and breaks symmetry breaking).",
-            "zh": "每轮把权重清零会毁掉已学特征，且破坏对称性破缺。"
+            "en": "False: zeroing weights destroys learned features each epoch and breaks symmetry breaking.",
+            "zh": "错误：每轮权重清零会毁掉已学特征，并破坏对称性破缺。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Strategies: SGD mini-batch noise, momentum (Nesterov), adaptive LR / cosine annealing, random restarts, simulated annealing, wider/deeper architectures."
+          "SGD mini-batch noise perturbs the search away from shallow minima.",
+          "Momentum and learning-rate schedules/restarts help cross small barriers.",
+          "Zero LR or repeatedly zeroing all weights cannot help optimisation."
         ],
         "zh": [
-          "常见策略：SGD 小批量噪声、动量（Nesterov）、自适应或退火学习率、随机重启、模拟退火等。"
+          "SGD 小批量噪声使搜索轨迹偏离浅极小值。",
+          "动量与学习率调度/重启有助于越过小势垒。",
+          "学习率归零或每轮清零权重都不能帮助优化。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Noise (SGD) and momentum / LR restarts help escape; freezing the step size or zeroing weights does not.",
+        "zh": "随机噪声（SGD）与动量/学习率重启有助跳出；冻结步长或清零权重无益。"
+      },
+      "multi": true,
+      "paper": "2025/26 Resit",
+      "stratum": "local-min"
     },
     {
       "id": "dlr-sgd-def",
@@ -5856,7 +6107,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "sgd"
     },
     {
       "id": "dlr-sgd-vs-gd",
@@ -5911,7 +6164,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "sgd"
     },
     {
       "id": "ext-dl-sigmoid-deriv",
@@ -5966,7 +6221,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "sigmoid"
     },
     {
       "id": "ext-dl-tanh-deriv",
@@ -6021,7 +6278,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "tanh"
     },
     {
       "id": "ext-dl-relu-deriv",
@@ -6076,7 +6335,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "relu"
     },
     {
       "id": "ext-dl-dead-relu",
@@ -6131,7 +6392,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "relu"
     },
     {
       "id": "ext-dl-grad-clip",
@@ -6186,7 +6449,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-dl-batchnorm",
@@ -6241,7 +6506,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "batchnorm"
     },
     {
       "id": "ext-dl-residual",
@@ -6296,7 +6563,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-dl-init",
@@ -6351,7 +6620,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-dl-model-eval",
@@ -6406,7 +6677,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pytorch"
     },
     {
       "id": "ext-dl-lr-too-large",
@@ -6461,7 +6734,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-dl-momentum",
@@ -6516,7 +6791,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "sgd"
     },
     {
       "id": "ext-dl-recursion-base",
@@ -6571,7 +6848,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "recursion"
     },
     {
       "id": "ext-dl-weight-decay",
@@ -6626,7 +6905,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "bp24-upstream",
@@ -6683,7 +6964,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "gradient"
     },
     {
       "id": "bp24-inv-deriv",
@@ -6740,7 +7023,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "deriv"
     },
     {
       "id": "bp24-add-unchanged",
@@ -6795,7 +7080,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "add"
     },
     {
       "id": "bp24-exp-deriv",
@@ -6850,7 +7137,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "deriv"
     },
     {
       "id": "bp26-relu-grad",
@@ -6905,62 +7194,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "relu"
     },
     {
       "id": "bp26-add-branches",
       "source": "2025/26 Final · Q4",
       "topic": "Backpropagation",
       "origin": "past",
-      "stem": "The 2025/26 graph has z = (w0·x0 + w1·x1) + w2 = 5.00 + (−3.00) = 2.00. How does the gradient at z (2.00) distribute?",
+      "stem": "In the 2025/26 computation graph, z = (w0·x0 + w1·x1) + w2 = 5.00 + (−3.00) = 2.00. Which statements about backpropagation through this '+' node are correct? Select all that apply.",
       "code": null,
       "diagram": "grad26",
       "options": [
         {
-          "text": "The same upstream gradient goes to BOTH the 5.00 sum and the w2 branch, because ∂(a+b)/∂a = ∂(a+b)/∂b = 1.",
+          "text": "The same upstream gradient is copied to BOTH the 5.00 sum and the w2 branch.",
           "correct": true,
           "why": {
-            "en": "Addition copies the gradient to every incoming branch, independent of branch values; w2's gradient equals that copied value times 1.",
-            "zh": "加法节点把上游梯度原样复制给每条入边，与分支数值大小无关；w2 的梯度就是复制过去的梯度乘 1。"
+            "en": "For z = a + w2, ∂z/∂a = 1 and ∂z/∂w2 = 1, so both branches receive g_z.",
+            "zh": "对 z = a + w2，∂z/∂a = 1、∂z/∂w2 = 1，两条分支都收到 g_z。"
           }
         },
         {
-          "text": "It goes only to the 5.00 branch because 5 > |−3|.",
-          "correct": false,
+          "text": "The gradient routing does not depend on the magnitudes 5.00 and −3.00.",
+          "correct": true,
           "why": {
-            "en": "Branch magnitudes do not decide gradient routing in addition.",
-            "zh": "加法中梯度分配与分支数值大小无关。"
+            "en": "Addition's local derivative is 1 on each input regardless of the forward values.",
+            "zh": "加法对各输入的局部导数恒为 1，与前向数值大小无关。"
           }
         },
         {
-          "text": "It is multiplied by −3.00 on the w2 branch.",
+          "text": "The gradient goes only to the 5.00 branch because 5 > |−3|.",
           "correct": false,
           "why": {
-            "en": "Multiplication by an operand happens at a × node, not a + node.",
-            "zh": "乘以操作数发生在乘法节点，不是加法节点。"
+            "en": "False: magnitude comparison is irrelevant at an addition node; both branches get the gradient.",
+            "zh": "错误：加法节点不比较分支大小，两条分支都会收到梯度。"
           }
         },
         {
-          "text": "It stops at the addition node.",
+          "text": "The w2 branch multiplies the upstream gradient by −3.00.",
           "correct": false,
           "why": {
-            "en": "Gradients flow through addition; only a zero local derivative stops them.",
-            "zh": "梯度可以通过加法节点继续回传。"
+            "en": "False: multiplying by the other factor happens at a × node; at '+' the local derivative is 1.",
+            "zh": "错误：乘以另一个因子发生在 × 节点；加法节点的局部导数是 1。"
           }
         }
       ],
       "steps": {
         "en": [
-          "For z = a + w2: ∂z/∂a = 1, ∂z/∂w2 = 1 ⇒ g_a = g_w2 = g_z."
+          "For z = a + w2: ∂z/∂a = 1 and ∂z/∂w2 = 1 ⇒ g_a = g_w2 = g_z.",
+          "The branch values 5.00 and −3.00 do not affect this distribution.",
+          "Inputs to the earlier '+' (w0·x0 and w1·x1) each receive g_a = g_z."
         ],
         "zh": [
-          "对 z = a + w2：∂z/∂a = 1，∂z/∂w2 = 1 ⇒ g_a = g_w2 = g_z。"
+          "对 z = a + w2：∂z/∂a = 1，∂z/∂w2 = 1 ⇒ g_a = g_w2 = g_z。",
+          "分支值 5.00 与 −3.00 不影响梯度分配。",
+          "前一个 '+' 的两条输入（w0·x0 与 w1·x1）各自收到 g_a = g_z。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Addition copies the upstream gradient unchanged to every incoming branch (local derivative 1).",
+        "zh": "加法节点把上游梯度原样复制给每条入边（局部导数为 1）。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "add"
     },
     {
       "id": "bp26-multiply-swap",
@@ -7017,7 +7315,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "multiply"
     },
     {
       "id": "bp26-sign-through-exp",
@@ -7074,7 +7374,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "exp"
     },
     {
       "id": "bp26-numeric-w0",
@@ -7129,7 +7431,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "numeric"
     },
     {
       "id": "bp26r-exp-grad",
@@ -7184,7 +7488,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "exp"
     },
     {
       "id": "bp26r-mult-neg",
@@ -7239,7 +7545,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "exp"
     },
     {
       "id": "bp26r-relu-and-add",
@@ -7294,7 +7602,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "relu"
     },
     {
       "id": "bp26r-dLdw0",
@@ -7351,7 +7661,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "multiply"
     },
     {
       "id": "bp26r-dLdw1",
@@ -7406,7 +7718,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "multiply"
     },
     {
       "id": "ext-bp-chain-rule",
@@ -7461,7 +7775,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "ext-bp-add-rule",
@@ -7516,7 +7832,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "add"
     },
     {
       "id": "ext-bp-mul-rule",
@@ -7571,7 +7889,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "ext-bp-exp-rule",
@@ -7626,7 +7946,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "exp"
     },
     {
       "id": "ext-bp-inv-rule",
@@ -7681,7 +8003,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "inv"
     },
     {
       "id": "ext-bp-relu-zero",
@@ -7736,7 +8060,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "relu"
     },
     {
       "id": "ext-bp-multiple-paths",
@@ -7791,7 +8117,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-bp-sigmoid-local",
@@ -7846,7 +8174,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "ext-bp-why-backprop",
@@ -7901,7 +8231,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "ext-bp-constant-node",
@@ -7956,7 +8288,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "ext-bp-grad-shape",
@@ -8011,64 +8345,71 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "cnn24-dim-pad",
       "source": "2024/25 Final · Q5(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2024/25 convolution (5×5 input I, 3×3 kernel K, stride 1, padding 1 pixel of zeros), what are the output dimensions?",
+      "stem": "For the 2024/25 convolution (5×5 input I, 3×3 kernel K, stride 1, padding 1 pixel of zeros), which statements are correct? Select all that apply.",
       "code": null,
       "diagram": "cnn24",
       "options": [
         {
-          "text": "5 × 5",
+          "text": "The output feature map is 5 × 5.",
           "correct": true,
           "why": {
-            "en": "Output size = (n + 2p − k)/s + 1 = (5 + 2×1 − 3)/1 + 1 = 5 → 5×5 (same as input).",
-            "zh": "输出尺寸 = (n + 2p − k)/s + 1 = (5 + 2 − 3)/1 + 1 = 5 → 5×5（与输入相同）。"
+            "en": "(n + 2p − k)/s + 1 = (5 + 2×1 − 3)/1 + 1 = 5 in each dimension.",
+            "zh": "每维输出 = (5 + 2×1 − 3)/1 + 1 = 5，故输出为 5×5。"
           }
         },
         {
-          "text": "3 × 3",
-          "correct": false,
+          "text": "Padding 1 surrounds the 5×5 input with a border of zeros, giving an effective 7×7 grid.",
+          "correct": true,
           "why": {
-            "en": "3×3 is the case with stride 1 and NO padding: (5−3)+1 = 3.",
-            "zh": "3×3 是无填充（stride 1）的结果：(5−3)+1=3。"
+            "en": "One zero on each side adds 2 rows and 2 columns: 5 + 2 = 7.",
+            "zh": "四周各补一圈 0，增加 2 行 2 列：5 + 2 = 7。"
           }
         },
         {
-          "text": "6 × 6",
-          "correct": false,
+          "text": "The 3×3 kernel has 9 learnable weights (excluding any bias).",
+          "correct": true,
           "why": {
-            "en": "6×6 would require padding 2 pixels: (5+4−3)+1 = 7, not 6; check the formula.",
-            "zh": "6×6 不符合公式（填充 2 时是 7×7）。"
+            "en": "A single 3×3 kernel contains 3 × 3 = 9 weight parameters.",
+            "zh": "单个 3×3 卷积核包含 3×3 = 9 个可学习权重。"
           }
         },
         {
-          "text": "4 × 4",
+          "text": "The output feature map is 3 × 3 because padding does not change output size.",
           "correct": false,
           "why": {
-            "en": "4×4 does not result from integer padding with k=3, s=1.",
-            "zh": "4×4 无法由 k=3、s=1 与整数填充得到。"
+            "en": "False: padding does change output size. 3×3 is the result with stride 1 and NO padding: (5−3)+1 = 3.",
+            "zh": "错误：填充会改变输出尺寸；3×3 是无填充（stride 1）的结果 (5−3)+1=3。"
           }
         }
       ],
       "steps": {
         "en": [
           "Output size formula: (n + 2p − k)/s + 1.",
-          "With n=5, k=3, s=1, p=1: (5 + 2 − 3) + 1 = 5 in each dimension."
+          "n=5, k=3, s=1, p=1 ⇒ (5+2−3)+1 = 5 → 5×5.",
+          "Padding 1 adds a zero border (effective 7×7); the 3×3 kernel has 9 weights."
         ],
         "zh": [
           "输出尺寸公式：(n + 2p − k)/s + 1。",
-          "代入 n=5, k=3, s=1, p=1：5+2−3+1 = 5，故为 5×5。"
+          "代入 n=5, k=3, s=1, p=1 得 5 → 5×5。",
+          "填充 1 圈 0（等效 7×7）；3×3 卷积核有 9 个权重。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
-      }
+        "en": "Padding 1 keeps the output at 5×5 when k=3, s=1; without padding the output would be 3×3.",
+        "zh": "k=3、s=1 时填充 1 圈使输出保持 5×5；无填充时输出为 3×3。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "dim"
     },
     {
       "id": "cnn24-dim-nopad",
@@ -8123,7 +8464,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "dim"
     },
     {
       "id": "cnn24-kernel-size",
@@ -8178,7 +8521,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "kernel"
     },
     {
       "id": "cnn24-pad-00",
@@ -8237,7 +8582,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn24-pad-01",
@@ -8296,7 +8643,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn24-pad-22",
@@ -8355,7 +8704,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn24-pad-44",
@@ -8414,7 +8765,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn24-nopad-00",
@@ -8473,7 +8826,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "nopad"
     },
     {
       "id": "cnn24-nopad-12",
@@ -8532,7 +8887,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "nopad"
     },
     {
       "id": "cnn24-nopad-22",
@@ -8591,7 +8948,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2024/25 Final",
+      "stratum": "nopad"
     },
     {
       "id": "cnn26-dim-pad",
@@ -8646,7 +9005,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "dim"
     },
     {
       "id": "cnn26-dim-nopad",
@@ -8701,7 +9062,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "dim"
     },
     {
       "id": "cnn26-pad-00",
@@ -8760,7 +9123,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn26-pad-02",
@@ -8819,7 +9184,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn26-pad-22",
@@ -8878,7 +9245,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn26-pad-34",
@@ -8937,7 +9306,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pad"
     },
     {
       "id": "cnn26-nopad-00",
@@ -8996,7 +9367,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "nopad"
     },
     {
       "id": "cnn26-nopad-11",
@@ -9055,7 +9428,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "nopad"
     },
     {
       "id": "cnn26-nopad-22",
@@ -9114,7 +9489,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Final",
+      "stratum": "nopad"
     },
     {
       "id": "cnnr-dim-nopad",
@@ -9169,7 +9546,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "dim"
     },
     {
       "id": "cnnr-nopad-00",
@@ -9228,7 +9607,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "nopad"
     },
     {
       "id": "cnnr-nopad-01",
@@ -9287,7 +9668,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "nopad"
     },
     {
       "id": "cnnr-nopad-10",
@@ -9346,7 +9729,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "nopad"
     },
     {
       "id": "cnnr-nopad-11",
@@ -9405,7 +9790,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "nopad"
     },
     {
       "id": "cnnr-nopad-22",
@@ -9464,7 +9851,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "nopad"
     },
     {
       "id": "ext-cnn-formula",
@@ -9519,7 +9908,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dim"
     },
     {
       "id": "ext-cnn-padding-purpose",
@@ -9574,7 +9965,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext-cnn-window-size",
@@ -9629,7 +10022,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "kernel"
     },
     {
       "id": "ext-cnn-pad-zero-term",
@@ -9684,7 +10079,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext-cnn-stride-effect",
@@ -9739,7 +10136,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "stride"
     },
     {
       "id": "ext-cnn-correlation-vs-conv",
@@ -9796,7 +10195,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext-cnn-easy-cell",
@@ -9853,7 +10254,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext-cnn-easy-cell2",
@@ -9910,7 +10313,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext-cnn-full-out-size",
@@ -9965,7 +10370,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext-cnn-multiply-count",
@@ -10020,7 +10427,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext-cnn-pad-vs-nopad",
@@ -10075,7 +10484,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "nopad"
     },
     {
       "id": "ext2-g-dfs-neighbor-order",
@@ -10130,7 +10541,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dfs"
     },
     {
       "id": "ext2-g-bfs-neighbor-order",
@@ -10185,7 +10598,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "bfs"
     },
     {
       "id": "ext2-g-uniform-cost",
@@ -10240,7 +10655,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "heuristic"
     },
     {
       "id": "ext2-g-astar-optimal",
@@ -10295,7 +10712,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "astar"
     },
     {
       "id": "ext2-g-greedy-bad-h",
@@ -10350,7 +10769,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "greedy"
     },
     {
       "id": "ext2-g-dfs-path-not-optimal",
@@ -10405,7 +10826,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dfs"
     },
     {
       "id": "ext2-g-fvalue-simple",
@@ -10460,7 +10883,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "astar"
     },
     {
       "id": "ext2-g-visited-cycle",
@@ -10515,7 +10940,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "dfs"
     },
     {
       "id": "ext2-bn-root",
@@ -10570,7 +10997,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "arc"
     },
     {
       "id": "ext2-bn-child-factor",
@@ -10625,7 +11054,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "factor"
     },
     {
       "id": "ext2-bn-cycle-check",
@@ -10680,7 +11111,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "cycle"
     },
     {
       "id": "ext2-bn-cpt-complement",
@@ -10735,7 +11168,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "cpt"
     },
     {
       "id": "ext2-bn-simple-joint",
@@ -10790,7 +11225,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "joint"
     },
     {
       "id": "ext2-bn-simple-joint2",
@@ -10845,7 +11282,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "joint"
     },
     {
       "id": "ext2-bn-cond-lookup",
@@ -10900,7 +11339,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-bn-cond-lookup2",
@@ -10955,7 +11396,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "final"
     },
     {
       "id": "ext2-bn-marginal",
@@ -11010,7 +11453,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "marginal"
     },
     {
       "id": "ext2-bn-normalise",
@@ -11069,7 +11514,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "Unnormalised joint weights already contain P(A)·P(E|A); divide w(A,E) by their sum P(E) — no separate P(A) or P(¬A) is required.",
         "zh": "未归一化联合权重已包含 P(A)·P(E|A)，无需另求 P(A) 或 P(¬A)；用 w(A,E) 除以两者之和 P(E) 即可。"
-      }
+      },
+      "paper": "Extended",
+      "stratum": "joint"
     },
     {
       "id": "ext2-bn-d-sep-chain",
@@ -11124,7 +11571,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "d-sep"
     },
     {
       "id": "ext2-dl-sigmoid-output",
@@ -11179,7 +11628,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "sigmoid"
     },
     {
       "id": "ext2-dl-tanh-output",
@@ -11234,7 +11685,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "tanh"
     },
     {
       "id": "ext2-dl-relu-output",
@@ -11289,7 +11742,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "relu"
     },
     {
       "id": "ext2-dl-backprop-purpose",
@@ -11344,7 +11799,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-dl-loss-vs-acc",
@@ -11399,7 +11856,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-dl-overfit",
@@ -11454,7 +11913,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-dl-early-stop",
@@ -11509,7 +11970,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-dl-zerograd-why",
@@ -11564,7 +12027,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pytorch"
     },
     {
       "id": "ext2-bp-add-const",
@@ -11619,7 +12084,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "add"
     },
     {
       "id": "ext2-bp-mul-const",
@@ -11674,7 +12141,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-bp-square",
@@ -11729,7 +12198,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "other"
     },
     {
       "id": "ext2-bp-relu-pos",
@@ -11784,7 +12255,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "relu"
     },
     {
       "id": "ext2-bp-order",
@@ -11839,7 +12312,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "gradient"
     },
     {
       "id": "ext2-cnn-pad-corner",
@@ -11894,7 +12369,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     },
     {
       "id": "ext2-cnn-nopad-corner",
@@ -11949,7 +12426,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "nopad"
     },
     {
       "id": "ext2-cnn-kernel-entry",
@@ -12004,7 +12483,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "kernel"
     },
     {
       "id": "ext2-cnn-bias",
@@ -12059,7 +12540,9 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "kernel"
     },
     {
       "id": "ext2-cnn-output-channel",
@@ -12114,7 +12597,999 @@ window.QUIZ_DATA = {
       "key": {
         "en": "",
         "zh": ""
-      }
+      },
+      "paper": "Extended",
+      "stratum": "kernel"
+    },
+    {
+      "id": "multi-g24-f-values",
+      "source": "2024/25 Final · Q1(3)-(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "In the 2024/25 campus graph, which A* f-values (f = g + h) are correct? Select all that apply.",
+      "code": null,
+      "diagram": "g24",
+      "options": [
+        {
+          "text": "f(A) = 4 when A is generated directly from S.",
+          "correct": true,
+          "why": {
+            "en": "g(A) = 2 and h(A) = 2, so f(A) = 2 + 2 = 4.",
+            "zh": "g(A)=2，h(A)=2，故 f(A)=2+2=4。"
+          }
+        },
+        {
+          "text": "f(D) = 7 when D is generated directly from S.",
+          "correct": true,
+          "why": {
+            "en": "g(D) = 6 and h(D) = 1, so f(D) = 6 + 1 = 7.",
+            "zh": "g(D)=6，h(D)=1，故 f(D)=6+1=7。"
+          }
+        },
+        {
+          "text": "f(C) = 8 when C is generated from A.",
+          "correct": true,
+          "why": {
+            "en": "g(C) = 2 + 4 = 6 and h(C) = 2, so f(C) = 6 + 2 = 8.",
+            "zh": "g(C)=2+4=6，h(C)=2，故 f(C)=6+2=8。"
+          }
+        },
+        {
+          "text": "f(B) = 6 when B is generated directly from S.",
+          "correct": false,
+          "why": {
+            "en": "False: g(B) = 3 and h(B) = 5, so f(B) = 8, not 6.",
+            "zh": "错误：g(B)=3，h(B)=5，故 f(B)=8 而非 6。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Always compute f = g + h for the specific path used to generate the node.",
+          "A: 2+2=4; D: 6+1=7; B: 3+5=8; C via A: (2+4)+2=8."
+        ],
+        "zh": [
+          "必须对生成该节点的具体路径计算 f = g + h。",
+          "A：2+2=4；D：6+1=7；B：3+5=8；经 A 到 C：(2+4)+2=8。"
+        ]
+      },
+      "key": {
+        "en": "f = g(path so far) + h(node); use the actual accumulated edge costs, not a single edge.",
+        "zh": "f = 已走路径代价 g + 节点启发值 h；g 要用累计边权，不能只看一条边。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "astar"
+    },
+    {
+      "id": "multi-g26-f-values",
+      "source": "2025/26 Final · Q1(3)-(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "In the 2025/26 campus graph, which A* f-values (f = g + h) are correct? Select all that apply.",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "f(A) = 5 when A is generated directly from S.",
+          "correct": true,
+          "why": {
+            "en": "g(A) = 2 and h(A) = 3, so f(A) = 2 + 3 = 5.",
+            "zh": "g(A)=2，h(A)=3，故 f(A)=2+3=5。"
+          }
+        },
+        {
+          "text": "f(B) = 7 when B is generated directly from S.",
+          "correct": true,
+          "why": {
+            "en": "g(B) = 3 and h(B) = 4, so f(B) = 3 + 4 = 7.",
+            "zh": "g(B)=3，h(B)=4，故 f(B)=3+4=7。"
+          }
+        },
+        {
+          "text": "f(C) = 7 when C is generated directly from S.",
+          "correct": true,
+          "why": {
+            "en": "g(C) = 5 (edge S–C) and h(C) = 2, so f(C) = 5 + 2 = 7.",
+            "zh": "g(C)=5（边 S–C），h(C)=2，故 f(C)=5+2=7。"
+          }
+        },
+        {
+          "text": "f(C) = 5 when C is generated via A.",
+          "correct": false,
+          "why": {
+            "en": "False: via A, g(C) = 2 + 3 = 5 and h(C) = 2, so f(C) = 7, not 5 (5 is only g).",
+            "zh": "错误：经 A 时 g(C)=2+3=5，h(C)=2，故 f(C)=7 而非 5（5 只是 g）。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "h values on G26: A=3, B=4, C=2, D=1, E=0, S=5.",
+          "Direct from S: f(A)=2+3=5, f(B)=3+4=7, f(C)=5+2=7.",
+          "Via A→C: g(C)=2+3=5, so f(C)=5+2=7."
+        ],
+        "zh": [
+          "G26 的 h 值：A=3、B=4、C=2、D=1、E=0、S=5。",
+          "从 S 直接生成：f(A)=2+3=5，f(B)=3+4=7，f(C)=5+2=7。",
+          "经 A→C：g(C)=2+3=5，故 f(C)=5+2=7。"
+        ]
+      },
+      "key": {
+        "en": "Do not confuse g(C)=5 with f(C)=g+h=7; h(C)=2 must be added.",
+        "zh": "别把 g(C)=5 当作 f(C)；还必须加上 h(C)=2 才得到 7。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "astar"
+    },
+    {
+      "id": "multi-r26-dfs-bfs",
+      "source": "2025/26 Resit · Q1(2)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "For the 2025/26 Resit directed graph with adj(S)=[A,C,D], adj(A)=[], adj(C)=[E,B], adj(B)=[D], adj(D)=[C], adj(E)=[S], which statements are correct? Select all that apply.",
+      "code": null,
+      "diagram": "gr26",
+      "options": [
+        {
+          "text": "DFS from S visits S, A, C, E, B, D in that order.",
+          "correct": true,
+          "why": {
+            "en": "S→A (dead end) → backtrack to C → C→E (E→S already visited) → C→B → B→D.",
+            "zh": "S→A（死路）→回退到 C→E（E→S 已访问）→C→B→D。"
+          }
+        },
+        {
+          "text": "BFS from S visits S, A, C, D, E, B in that order.",
+          "correct": true,
+          "why": {
+            "en": "Queue: S → enqueue A,C,D; pop A; pop C → enqueue E,B; pop D (C visited); pop E; pop B.",
+            "zh": "队列：S 入队 A,C,D；出 A；出 C 入队 E,B；出 D（C 已访问）；出 E；出 B。"
+          }
+        },
+        {
+          "text": "DFS from S visits S, A, C, B, D, E in that order.",
+          "correct": false,
+          "why": {
+            "en": "False: C's neighbours are listed [E, B], so E is explored before B.",
+            "zh": "错误：C 的邻居顺序是 [E, B]，因此先访问 E 再访问 B。"
+          }
+        },
+        {
+          "text": "The shortest path (fewest edges) from S to D found by BFS is S → C → B → D.",
+          "correct": false,
+          "why": {
+            "en": "False: S → D is a direct edge (1 edge), so BFS finds S → D immediately.",
+            "zh": "错误：S → D 是直连边（1 条边），BFS 直接得到 S → D。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Follow the listed adjacency order for DFS: S, A, C, E, B, D.",
+          "BFS expands level by level: S, then A/C/D, then E/B → S, A, C, D, E, B.",
+          "BFS parent of D is S, so the shortest path to D is the single edge S → D."
+        ],
+        "zh": [
+          "DFS 严格按给定邻居顺序：S, A, C, E, B, D。",
+          "BFS 按层扩展：S，然后 A/C/D，再 E/B → S, A, C, D, E, B。",
+          "D 的 BFS 父节点是 S，故到 D 的最短路就是直连边 S → D。"
+        ]
+      },
+      "key": {
+        "en": "DFS follows the first unvisited neighbour recursively; BFS uses a FIFO queue and gives fewest-edge paths.",
+        "zh": "DFS 递归优先走第一个未访问邻居；BFS 用先进先出队列，得到边数最少的路径。"
+      },
+      "multi": true,
+      "paper": "2025/26 Resit",
+      "stratum": "dfs"
+    },
+    {
+      "id": "multi-bn24-cpt",
+      "source": "2024/25 Final · Q2.2",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "Which probability values from the 2024/25 Bayesian network are correct? Select all that apply.",
+      "code": null,
+      "diagram": "bn24",
+      "options": [
+        {
+          "text": "P(A) = 0.1",
+          "correct": true,
+          "why": {
+            "en": "The root prior shown for A is 0.1.",
+            "zh": "图中 A 的根节点先验为 0.1。"
+          }
+        },
+        {
+          "text": "P(C | A) = 0.7",
+          "correct": true,
+          "why": {
+            "en": "The CPT for C gives P(C | A) = 0.7.",
+            "zh": "C 的条件概率表给出 P(C | A) = 0.7。"
+          }
+        },
+        {
+          "text": "P(D | A, B) = 0.9",
+          "correct": true,
+          "why": {
+            "en": "The CPT for D gives P(D | A, B) = 0.9.",
+            "zh": "D 的条件概率表给出 P(D | A, B) = 0.9。"
+          }
+        },
+        {
+          "text": "P(C | ¬A) = 0.7",
+          "correct": false,
+          "why": {
+            "en": "False: the C CPT gives P(C | ¬A) = 0.2; 0.7 is P(C | A).",
+            "zh": "错误：C 的 CPT 中 P(C | ¬A) = 0.2；0.7 是 P(C | A)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Read each entry directly from the diagram's priors and CPTs.",
+          "P(A)=0.1, P(B)=0.5; P(C|A)=0.7, P(C|¬A)=0.2;",
+          "P(D|A,B)=0.9, P(D|¬A,B)=0.6, P(D|A,¬B)=0.7, P(D|¬A,¬B)=0.3."
+        ],
+        "zh": [
+          "直接从图中的先验与 CPT 读取。",
+          "P(A)=0.1，P(B)=0.5；P(C|A)=0.7，P(C|¬A)=0.2；",
+          "P(D|A,B)=0.9，P(D|¬A,B)=0.6，P(D|A,¬B)=0.7，P(D|¬A,¬B)=0.3。"
+        ]
+      },
+      "key": {
+        "en": "Always match the exact conditioning case in the CPT (A vs ¬A, B vs ¬B).",
+        "zh": "读 CPT 时一定要对准具体条件组合（A 与 ¬A、B 与 ¬B）。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "cpt"
+    },
+    {
+      "id": "multi-bn26-cpt",
+      "source": "2025/26 Final · Q2.2",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "Which probability values from the 2025/26 Bayesian network are correct? Select all that apply.",
+      "code": null,
+      "diagram": "bn26",
+      "options": [
+        {
+          "text": "P(A) = 0.2 and P(B) = 0.6",
+          "correct": true,
+          "why": {
+            "en": "The root priors in the diagram are P(A) = 0.2 and P(B) = 0.6.",
+            "zh": "图中根节点先验为 P(A)=0.2、P(B)=0.6。"
+          }
+        },
+        {
+          "text": "P(D | A) = 0.7 and P(D | ¬A) = 0.5",
+          "correct": true,
+          "why": {
+            "en": "The D CPT gives 0.7 when A is true and 0.5 when A is false.",
+            "zh": "D 的 CPT 给出 A 为真时 0.7、A 为假时 0.5。"
+          }
+        },
+        {
+          "text": "P(C | A, B) = 0.2",
+          "correct": true,
+          "why": {
+            "en": "The C CPT row for A=true, B=true is 0.2.",
+            "zh": "C 的 CPT 中 A 真、B 真对应的行是 0.2。"
+          }
+        },
+        {
+          "text": "P(C | A, ¬B) = 0.2",
+          "correct": false,
+          "why": {
+            "en": "False: P(C | A, ¬B) = 0.5 in the C CPT; 0.2 is P(C | A, B).",
+            "zh": "错误：C 的 CPT 中 P(C | A, ¬B) = 0.5；0.2 对应 P(C | A, B)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Root priors: P(A)=0.2, P(B)=0.6.",
+          "D's CPT: P(D|A)=0.7, P(D|¬A)=0.5.",
+          "C's CPT: P(C|A,B)=0.2, P(C|¬A,B)=0.4, P(C|A,¬B)=0.5, P(C|¬A,¬B)=0.5."
+        ],
+        "zh": [
+          "根先验：P(A)=0.2，P(B)=0.6。",
+          "D 的 CPT：P(D|A)=0.7，P(D|¬A)=0.5。",
+          "C 的 CPT：P(C|A,B)=0.2，P(C|¬A,B)=0.4，P(C|A,¬B)=0.5，P(C|¬A,¬B)=0.5。"
+        ]
+      },
+      "key": {
+        "en": "Match every CPT row to its exact parent assignment; changing B changes P(C | A, B).",
+        "zh": "CPT 每一行都要对应准确的父节点取值；B 改变时 P(C | A, B) 也会改变。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "cpt"
+    },
+    {
+      "id": "multi-bp24-chain",
+      "source": "2024/25 Final · Q4",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2024/25 computation graph (`exp(−3.00) = 0.05 → + 1.00 = 1.05 → 1/x = 0.95 → out`, with dL/dout = 1.00), which statements are correct? Select all that apply.",
+      "code": null,
+      "diagram": "grad24",
+      "options": [
+        {
+          "text": "At `exp`, d(exp(u))/du = exp(−3.00) ≈ 0.05.",
+          "correct": true,
+          "why": {
+            "en": "The derivative of exp is exp itself, equal to the node's forward output 0.05.",
+            "zh": "exp 的导数等于自身前向输出，即 exp(−3.00) ≈ 0.05。"
+          }
+        },
+        {
+          "text": "At `1/x` with x = 1.05, the local derivative is −1/(1.05)² ≈ −0.907.",
+          "correct": true,
+          "why": {
+            "en": "d(1/x)/dx = −1/x², so at x = 1.05 it is −1/(1.05)² ≈ −0.907.",
+            "zh": "d(1/x)/dx = −1/x²，代入 x = 1.05 得 −1/(1.05)² ≈ −0.907。"
+          }
+        },
+        {
+          "text": "The `+ 1.00` node copies the upstream gradient unchanged to both inputs.",
+          "correct": true,
+          "why": {
+            "en": "∂(a + 1.00)/∂a = 1, so addition does not scale the gradient.",
+            "zh": "∂(a + 1.00)/∂a = 1，加法不改变梯度大小。"
+          }
+        },
+        {
+          "text": "The `1/x` node flips the gradient's sign but keeps its magnitude ≈ 1.00.",
+          "correct": false,
+          "why": {
+            "en": "False: the magnitude is scaled by 1/(1.05)² ≈ 0.907, not 1.00.",
+            "zh": "错误：梯度幅度还要乘 1/(1.05)² ≈ 0.907，并非保持 1.00。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Forward values: exp(−3.00)=0.05, +1.00=1.05, 1/1.05≈0.95.",
+          "Local derivatives: exp' = 0.05; (a+1)' = 1; (1/x)' = −1/(1.05)² ≈ −0.907.",
+          "dL/d(exp output) = 1.00 × (−0.907) × 1 ≈ −0.907; dL/d(exp input) = −0.907 × 0.05 ≈ −0.045."
+        ],
+        "zh": [
+          "前向值：exp(−3.00)=0.05，+1.00=1.05，1/1.05≈0.95。",
+          "局部导数：exp'=0.05；(a+1)'=1；(1/x)'=−1/(1.05)²≈−0.907。",
+          "dL/d(exp 输出)=1.00×(−0.907)×1≈−0.907；dL/d(exp 输入)=−0.907×0.05≈−0.045。"
+        ]
+      },
+      "key": {
+        "en": "exp' = exp(u), (1/x)' = −1/x², and '+' passes gradients through with factor 1.",
+        "zh": "exp'=exp(u)、(1/x)'=−1/x²，加法节点以系数 1 原样传递梯度。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "exp"
+    },
+    {
+      "id": "multi-bp26r-chain",
+      "source": "2025/26 Resit · Q5",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2025/26 Resit computation graph (`ReLU(1.00)=1.00 → + → −1.00 → ×(−1.00) = 1.00 → exp(1.00) = 2.72 → out`, dL/dout = 1.00), which statements are correct? Select all that apply.",
+      "code": null,
+      "diagram": "gradr",
+      "options": [
+        {
+          "text": "At `exp`, dL/d(input) = 2.72 because exp'(1.00) = 2.72.",
+          "correct": true,
+          "why": {
+            "en": "Upstream 1.00 × exp'(1.00) = 1.00 × 2.72 = 2.72.",
+            "zh": "上游 1.00 × exp'(1.00) = 1.00 × 2.72 = 2.72。"
+          }
+        },
+        {
+          "text": "At the `×` node with inputs −1.00 and −1.00, each input receives −2.72.",
+          "correct": true,
+          "why": {
+            "en": "A multiplication node scales the upstream gradient by the OTHER factor: 2.72 × (−1.00) = −2.72 on each branch.",
+            "zh": "乘法节点用「另一因子」缩放上游梯度：每条分支为 2.72 × (−1.00) = −2.72。"
+          }
+        },
+        {
+          "text": "At ReLU with input 1.00 > 0, the local derivative is 1, so the gradient passes through unchanged.",
+          "correct": true,
+          "why": {
+            "en": "ReLU is active for positive input, so its local derivative is 1 and −2.72 flows back unchanged.",
+            "zh": "输入 1.00 > 0 时 ReLU 处于激活区，局部导数为 1，−2.72 原样回传。"
+          }
+        },
+        {
+          "text": "The `+` node before `×` multiplies the upstream gradient by −1.00 to give +2.72.",
+          "correct": false,
+          "why": {
+            "en": "False: '+' copies −2.72 to both inputs (local derivative 1); multiplication by −1.00 happens at the × node.",
+            "zh": "错误：'+' 以系数 1 把 −2.72 复制给两条入边；乘 −1.00 发生在 × 节点。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "exp node: 1.00 × exp'(1.00) = 2.72.",
+          "× node (inputs −1.00, −1.00): each branch gets 2.72 × (−1.00) = −2.72.",
+          "The '+' before × copies −2.72; ReLU'(1.00) = 1, so ReLU passes −2.72 back."
+        ],
+        "zh": [
+          "exp 节点：1.00 × exp'(1.00) = 2.72。",
+          "× 节点（两输入 −1.00、−1.00）：每支为 2.72 × (−1.00) = −2.72。",
+          "× 前的 '+' 复制 −2.72；ReLU'(1.00)=1，故 ReLU 原样回传 −2.72。"
+        ]
+      },
+      "key": {
+        "en": "At ×, gradient = upstream × other factor; at + it is copied; exp' = exp(u); ReLU'(positive) = 1.",
+        "zh": "× 节点＝上游梯度 × 另一因子；+ 节点复制；exp'=exp(u)；ReLU 正区间导数为 1。"
+      },
+      "multi": true,
+      "paper": "2025/26 Resit",
+      "stratum": "relu"
+    },
+    {
+      "id": "multi-cnn24-cells",
+      "source": "2024/25 Final · Q5(a)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "Using the 2024/25 input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply.",
+      "code": null,
+      "diagram": "cnn24",
+      "options": [
+        {
+          "text": "S(0, 0) = 8",
+          "correct": true,
+          "why": {
+            "en": "Summing the 9 padded products at (0,0) gives 8.",
+            "zh": "在 (0,0) 处 9 项乘积之和为 8。"
+          }
+        },
+        {
+          "text": "S(1, 1) = 15",
+          "correct": true,
+          "why": {
+            "en": "The central window's correlation value is 15.",
+            "zh": "中心窗口的相关和为 15。"
+          }
+        },
+        {
+          "text": "S(2, 2) = −1",
+          "correct": true,
+          "why": {
+            "en": "The window at (2,2) gives −1.",
+            "zh": "(2,2) 处的窗口结果为 −1。"
+          }
+        },
+        {
+          "text": "S(0, 1) = 7",
+          "correct": false,
+          "why": {
+            "en": "False: S(0, 1) = 12; 7 is S(0, 2) in the 5×5 padded output.",
+            "zh": "错误：S(0, 1) = 12；7 是填充输出中的 S(0, 2)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "The 5×5 padded output (row by row) is:",
+          "[8, 12, 7, −1, 0]; [11, 15, 7, −1, −1]; [12, 7, −1, 5, 7];",
+          "[5, 7, 12, 12, 4]; [3, 10, 4, 6, 1]."
+        ],
+        "zh": [
+          "5×5 填充输出逐行为：",
+          "[8, 12, 7, −1, 0]；[11, 15, 7, −1, −1]；[12, 7, −1, 5, 7]；",
+          "[5, 7, 12, 12, 4]；[3, 10, 4, 6, 1]。"
+        ]
+      },
+      "key": {
+        "en": "With padding 1, positions near the border include zero terms for cells outside the original 5×5 input.",
+        "zh": "填充 1 时，靠近边界的窗口对越界部分按 0 相乘。"
+      },
+      "multi": true,
+      "paper": "2024/25 Final",
+      "stratum": "pad"
+    },
+    {
+      "id": "multi-cnn26-cells",
+      "source": "2025/26 Final · Q5(a)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "Using the 2025/26 input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply.",
+      "code": null,
+      "diagram": "cnn26",
+      "options": [
+        {
+          "text": "S(0, 0) = −1",
+          "correct": true,
+          "why": {
+            "en": "The top-left padded window gives −1.",
+            "zh": "左上角填充窗口结果为 −1。"
+          }
+        },
+        {
+          "text": "S(1, 3) = 19",
+          "correct": true,
+          "why": {
+            "en": "The window at row 1, column 3 gives 19.",
+            "zh": "第 1 行第 3 列窗口结果为 19。"
+          }
+        },
+        {
+          "text": "S(4, 4) = 9",
+          "correct": true,
+          "why": {
+            "en": "The bottom-right padded window gives 9.",
+            "zh": "右下角填充窗口结果为 9。"
+          }
+        },
+        {
+          "text": "S(0, 1) = 7",
+          "correct": false,
+          "why": {
+            "en": "False: S(0, 1) = 14; 7 is S(0, 2).",
+            "zh": "错误：S(0, 1) = 14；7 是 S(0, 2)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "The 5×5 padded output (row by row) is:",
+          "[−1, 14, 7, 3, 2]; [5, 8, 4, 19, −4]; [3, 12, −3, 6, 13];",
+          "[4, −2, 7, 13, −6]; [7, 13, −10, −3, 9]."
+        ],
+        "zh": [
+          "5×5 填充输出逐行为：",
+          "[−1, 14, 7, 3, 2]；[5, 8, 4, 19, −4]；[3, 12, −3, 6, 13]；",
+          "[4, −2, 7, 13, −6]；[7, 13, −10, −3, 9]。"
+        ]
+      },
+      "key": {
+        "en": "Always line up the 3×3 kernel with the correct padded window before summing products.",
+        "zh": "求和前务必将 3×3 卷积核与正确的填充窗口对齐。"
+      },
+      "multi": true,
+      "paper": "2025/26 Final",
+      "stratum": "pad"
+    },
+    {
+      "id": "multi-cnnr-cells",
+      "source": "2025/26 Resit · Q5",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "Using the 2025/26 Resit input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply.",
+      "code": null,
+      "diagram": "cnnr",
+      "options": [
+        {
+          "text": "S(0, 0) = 9",
+          "correct": true,
+          "why": {
+            "en": "The top-left padded window gives 9.",
+            "zh": "左上角填充窗口结果为 9。"
+          }
+        },
+        {
+          "text": "S(1, 1) = 16",
+          "correct": true,
+          "why": {
+            "en": "The window at (1,1) gives 16.",
+            "zh": "(1,1) 处窗口结果为 16。"
+          }
+        },
+        {
+          "text": "S(2, 2) = −4",
+          "correct": true,
+          "why": {
+            "en": "The central window at (2,2) gives −4.",
+            "zh": "中心 (2,2) 处窗口结果为 −4。"
+          }
+        },
+        {
+          "text": "S(1, 2) = 9",
+          "correct": false,
+          "why": {
+            "en": "False: S(1, 2) = 10; 9 is S(0, 0).",
+            "zh": "错误：S(1, 2) = 10；9 是 S(0, 0) 的值。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "The 5×5 padded output (row by row) is:",
+          "[9, 13, 6, 4, 2]; [10, 16, 10, 0, −1]; [15, 7, −4, 5, 7];",
+          "[2, 6, 9, 10, 0]; [5, 9, 5, 3, −1]."
+        ],
+        "zh": [
+          "5×5 填充输出逐行为：",
+          "[9, 13, 6, 4, 2]；[10, 16, 10, 0, −1]；[15, 7, −4, 5, 7]；",
+          "[2, 6, 9, 10, 0]；[5, 9, 5, 3, −1]。"
+        ]
+      },
+      "key": {
+        "en": "The Resit kernel K has a 3 in the middle-left entry — check it when computing each window.",
+        "zh": "Resit 卷积核 K 中左中位置是 3，计算每个窗口时别用错。"
+      },
+      "multi": true,
+      "paper": "2025/26 Resit",
+      "stratum": "pad"
+    },
+    {
+      "id": "multi-ext-g24-paths",
+      "source": "Extended",
+      "topic": "Graph Search",
+      "origin": "extended",
+      "stem": "Using the 2024/25 campus graph with alphabetical tie-breaking, which paths returned by the search algorithms are correct? Select all that apply.",
+      "code": null,
+      "diagram": "g24",
+      "options": [
+        {
+          "text": "DFS returns S → A → C → E.",
+          "correct": true,
+          "why": {
+            "en": "DFS follows S→A→C→E and reaches the goal E first.",
+            "zh": "DFS 沿 S→A→C→E 首先到达目标 E。"
+          }
+        },
+        {
+          "text": "BFS returns S → D → E.",
+          "correct": true,
+          "why": {
+            "en": "BFS reaches E via D with 2 edges (cost 6+5=11); the path through A and C has 3 edges.",
+            "zh": "BFS 经 D 用 2 条边到达 E（代价 6+5=11），而经 A、C 需要 3 条边。"
+          }
+        },
+        {
+          "text": "A* returns S → A → C → E.",
+          "correct": true,
+          "why": {
+            "en": "A* expands S, A, D, B, C, E and reaches E through C with total cost 2+4+2=8.",
+            "zh": "A* 展开顺序 S, A, D, B, C, E，经 C 到达 E，总代价 2+4+2=8。"
+          }
+        },
+        {
+          "text": "Greedy best-first returns S → A → C → E.",
+          "correct": false,
+          "why": {
+            "en": "False: greedy uses h only and picks D (h=1) first, giving S → D → E.",
+            "zh": "错误：贪婪只看 h，先选 D(h=1)，返回 S → D → E。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "DFS: S, A, C, E → path S → A → C → E.",
+          "BFS: S, A, B, D, C, E; E's BFS parent is D → path S → D → E.",
+          "Greedy: S, D, E → S → D → E; A*: S, A, D, B, C, E → S → A → C → E."
+        ],
+        "zh": [
+          "DFS：S, A, C, E → 路径 S → A → C → E。",
+          "BFS：S, A, B, D, C, E；E 的父节点为 D → 路径 S → D → E。",
+          "贪婪：S, D, E → S → D → E；A*：S, A, D, B, C, E → S → A → C → E。"
+        ]
+      },
+      "key": {
+        "en": "On G24, DFS and A* find S→A→C→E (cost 8), while BFS and greedy return the 2-edge path S→D→E (cost 11).",
+        "zh": "G24 上 DFS 与 A* 得 S→A→C→E（代价 8），BFS 与贪婪得 2 条边的 S→D→E（代价 11）。"
+      },
+      "multi": true,
+      "paper": "Extended",
+      "stratum": "other"
+    },
+    {
+      "id": "multi-ext-g26-paths",
+      "source": "Extended",
+      "topic": "Graph Search",
+      "origin": "extended",
+      "stem": "Using the 2025/26 campus graph with alphabetical tie-breaking, which paths returned by the search algorithms are correct? Select all that apply.",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "DFS returns S → A → C → D → E.",
+          "correct": true,
+          "why": {
+            "en": "DFS goes S→A→C→D→E (D's neighbours include E, reached before backtracking).",
+            "zh": "DFS 走 S→A→C→D→E（在 D 处先到 E）。"
+          }
+        },
+        {
+          "text": "BFS returns S → C → E.",
+          "correct": true,
+          "why": {
+            "en": "C is generated at depth 1 from S (cost 5), and E is generated from C at depth 2 → 2 edges.",
+            "zh": "C 在深度 1 由 S 生成（代价 5），E 由 C 在深度 2 生成 → 共 2 条边。"
+          }
+        },
+        {
+          "text": "A* returns S → C → E.",
+          "correct": true,
+          "why": {
+            "en": "A* reaches E via C with cost 5+3=8, matching greedy's path on this graph.",
+            "zh": "A* 经 C 到达 E，代价 5+3=8，与贪婪路径相同。"
+          }
+        },
+        {
+          "text": "Greedy best-first returns S → A → C → E.",
+          "correct": false,
+          "why": {
+            "en": "False: greedy picks C (h=2) immediately after S and returns S → C → E.",
+            "zh": "错误：贪婪在 S 后直接选 h=2 的 C，返回 S → C → E。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "DFS expansion: S, A, C, D, B, E → path S → A → C → D → E.",
+          "BFS expansion: S, A, B, C, D, E; E's parent is C → path S → C → E.",
+          "Greedy and A* both return S → C → E (cost 5+3=8)."
+        ],
+        "zh": [
+          "DFS 展开：S, A, C, D, B, E → 路径 S → A → C → D → E。",
+          "BFS 展开：S, A, B, C, D, E；E 的父节点是 C → 路径 S → C → E。",
+          "贪婪与 A* 都返回 S → C → E（代价 5+3=8）。"
+        ]
+      },
+      "key": {
+        "en": "On G26, BFS/greedy/A* all return S→C→E, whereas DFS takes the longer route S→A→C→D→E.",
+        "zh": "G26 上 BFS/贪婪/A* 都返回 S→C→E，而 DFS 走更长的 S→A→C→D→E。"
+      },
+      "multi": true,
+      "paper": "Extended",
+      "stratum": "other"
+    },
+    {
+      "id": "multi-ext-bn24-dsep",
+      "source": "Extended",
+      "topic": "Bayesian Networks",
+      "origin": "extended",
+      "stem": "The 2024/25 BN has edges A→C, A→D and B→D. Which independence statements are correct? Select all that apply.",
+      "code": null,
+      "diagram": "bn24",
+      "options": [
+        {
+          "text": "A and B are marginally independent (A ⫫ B).",
+          "correct": true,
+          "why": {
+            "en": "The only undirected path between A and B is A→D←B, a collider with D unobserved, which blocks the path.",
+            "zh": "A 与 B 之间唯一通路是 A→D←B，D 未被观测时对撞点阻断通路。"
+          }
+        },
+        {
+          "text": "Observing D (the collider) makes A and B dependent.",
+          "correct": true,
+          "why": {
+            "en": "Conditioning on a collider opens A→D←B, so information flows between A and B.",
+            "zh": "以对撞点 D 为条件会打开 A→D←B，使 A、B 产生依赖。"
+          }
+        },
+        {
+          "text": "A and C are dependent because of the direct edge A→C.",
+          "correct": true,
+          "why": {
+            "en": "A direct edge is always an unblocked path, so A and C cannot be independent.",
+            "zh": "直连边始终是一条未被阻断的通路，因此 A、C 不独立。"
+          }
+        },
+        {
+          "text": "A and B become independent once D is observed.",
+          "correct": false,
+          "why": {
+            "en": "False: observing the collider D does the opposite — it makes A and B dependent (explaining-away).",
+            "zh": "错误：观测对撞点 D 恰好相反，会让 A、B 变得相关（解释消除效应）。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "The skeleton path between A and B is A→D←B with D as a collider.",
+          "Unobserved collider ⇒ blocked ⇒ A ⫫ B.",
+          "Observed collider (or a descendant of D) ⇒ opened ⇒ A and B become dependent.",
+          "A→C is a direct edge ⇒ A and C are dependent."
+        ],
+        "zh": [
+          "A 与 B 之间的通路是 A→D←B，D 为对撞点。",
+          "对撞点未观测 ⇒ 阻断 ⇒ A ⫫ B。",
+          "观测对撞点（或其后代）⇒ 打开 ⇒ A、B 相关。",
+          "A→C 是直连边 ⇒ A、C 相关。"
+        ]
+      },
+      "key": {
+        "en": "An unobserved collider blocks a path; observing the collider opens it (explaining away).",
+        "zh": "未观测的对撞点阻断通路；观测对撞点会打开通路（解释消除）。"
+      },
+      "multi": true,
+      "paper": "Extended",
+      "stratum": "dsep"
+    },
+    {
+      "id": "multi-ext-dl-pytorch",
+      "source": "Extended",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "extended",
+      "stem": "For the Resit PyTorch training loop below, which statements about a correct training step are true? Select all that apply.",
+      "code": "def train(epoch):\n    model.train()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
+      "diagram": null,
+      "options": [
+        {
+          "text": "`model.train()` should be active so Dropout and BatchNorm behave as in training.",
+          "correct": true,
+          "why": {
+            "en": "Train mode enables stochastic regularisation and batch-level normalisation statistics.",
+            "zh": "训练模式启用随机正则化与批次归一化统计量。"
+          }
+        },
+        {
+          "text": "`optimizer.zero_grad()` must be called before `loss.backward()`.",
+          "correct": true,
+          "why": {
+            "en": "PyTorch accumulates gradients, so clearing old `.grad` values avoids summing past batches.",
+            "zh": "PyTorch 会累加梯度，清零旧 `.grad` 才不会把历史批次梯度累加进来。"
+          }
+        },
+        {
+          "text": "`optimizer.step()` must be called after `loss.backward()`.",
+          "correct": true,
+          "why": {
+            "en": "Parameters are updated using the freshly computed gradients from backward.",
+            "zh": "参数更新需要使用 backward 刚计算出的梯度。"
+          }
+        },
+        {
+          "text": "`model.eval()` should be called once per epoch before the forward pass.",
+          "correct": false,
+          "why": {
+            "en": "False: `model.eval()` is for evaluation/inference, not training.",
+            "zh": "错误：`model.eval()` 用于评估/推理，不应该在训练每轮调用。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Correct training order: `model.train()` → forward → `loss` → `optimizer.zero_grad()` → `loss.backward()` → `optimizer.step()`.",
+          "`eval()` turns off Dropout and freezes BatchNorm; `zero_grad()` prevents gradient accumulation."
+        ],
+        "zh": [
+          "正确训练顺序：`model.train()` → 前向 → `loss` → `optimizer.zero_grad()` → `loss.backward()` → `optimizer.step()`。",
+          "`eval()` 关闭 Dropout 并冻结 BatchNorm；`zero_grad()` 防止梯度累加。"
+        ]
+      },
+      "key": {
+        "en": "train() → forward → loss → zero_grad() → backward() → step(); eval() belongs to inference.",
+        "zh": "train() → 前向 → loss → zero_grad() → backward() → step()；eval() 属于推理阶段。"
+      },
+      "multi": true,
+      "paper": "Extended",
+      "stratum": "pytorch"
+    },
+    {
+      "id": "multi-ext-bp-rules",
+      "source": "Extended",
+      "topic": "Backpropagation",
+      "origin": "extended",
+      "stem": "Which local-derivative rules used in the three papers' computation graphs are correct? Select all that apply.",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "For `exp(u)`, d(exp(u))/du = exp(u).",
+          "correct": true,
+          "why": {
+            "en": "The derivative of the exponential equals its own forward output.",
+            "zh": "指数函数的导数等于它自身的前向输出。"
+          }
+        },
+        {
+          "text": "For `1/x`, d(1/x)/dx = −1/x².",
+          "correct": true,
+          "why": {
+            "en": "Rewriting x⁻¹ gives derivative −x⁻² = −1/x².",
+            "zh": "将 1/x 写成 x⁻¹，导数为 −x⁻² = −1/x²。"
+          }
+        },
+        {
+          "text": "For ReLU(u) = max(0, u), the derivative is 1 for u > 0 and 0 for u < 0.",
+          "correct": true,
+          "why": {
+            "en": "ReLU is linear with slope 1 on the positive side and flat (slope 0) on the negative side.",
+            "zh": "ReLU 在正半轴斜率 1，在负半轴平坦（斜率 0）。"
+          }
+        },
+        {
+          "text": "An addition node multiplies the upstream gradient by the sum of its two inputs.",
+          "correct": false,
+          "why": {
+            "en": "False: addition has local derivative 1 on each input, so it copies the upstream gradient.",
+            "zh": "错误：加法对各输入的局部导数为 1，直接复制上游梯度。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "exp' = exp(u); (1/x)' = −1/x²; ReLU'(u) = 1 (u>0), 0 (u<0).",
+          "Addition and subtraction copy gradients with local derivative 1 on each branch.",
+          "Multiplication p = x·y sends upstream × y to x and upstream × x to y."
+        ],
+        "zh": [
+          "exp'=exp(u)；(1/x)'=−1/x²；ReLU'(u)=1 (u>0)、0 (u<0)。",
+          "加减法以局部导数 1 把梯度复制给每条分支。",
+          "乘法 p=x·y 将上游梯度×y 传给 x、×x 传给 y。"
+        ]
+      },
+      "key": {
+        "en": "Know the four local derivatives: exp, reciprocal, ReLU and add/multiply routing.",
+        "zh": "掌握四个局部导数：exp、倒数、ReLU，以及加法/乘法的梯度分流规则。"
+      },
+      "multi": true,
+      "paper": "Extended",
+      "stratum": "deriv"
+    },
+    {
+      "id": "multi-ext-cnn-dims",
+      "source": "Extended",
+      "topic": "CNN & Convolution",
+      "origin": "extended",
+      "stem": "For the 5×5 inputs and 3×3 kernels used across the three papers (stride 1), which statements about dimensions and parameters are correct? Select all that apply.",
+      "code": null,
+      "diagram": "cnn24",
+      "options": [
+        {
+          "text": "With padding 1, a 5×5 input produces a 5×5 output.",
+          "correct": true,
+          "why": {
+            "en": "(5 + 2×1 − 3)/1 + 1 = 5 in each dimension.",
+            "zh": "每维 (5 + 2×1 − 3)/1 + 1 = 5，故输出 5×5。"
+          }
+        },
+        {
+          "text": "With no padding, a 5×5 input produces a 3×3 output.",
+          "correct": true,
+          "why": {
+            "en": "(5 − 3)/1 + 1 = 3 in each dimension.",
+            "zh": "每维 (5 − 3)/1 + 1 = 3，故输出 3×3。"
+          }
+        },
+        {
+          "text": "A single 3×3 kernel has 9 learnable weights (10 including one bias).",
+          "correct": true,
+          "why": {
+            "en": "3 × 3 = 9 kernel entries plus 1 scalar bias = 10 parameters if a bias is used.",
+            "zh": "3×3 = 9 个核权重，若含 1 个标量偏置则为 10 个参数。"
+          }
+        },
+        {
+          "text": "Adding padding 1 with stride 1 shrinks a 5×5 output to 3×3.",
+          "correct": false,
+          "why": {
+            "en": "False: padding 1 preserves the 5×5 size; shrinking to 3×3 happens WITHOUT padding.",
+            "zh": "错误：填充 1 保持 5×5；缩小为 3×3 是无填充时的结果。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Output size = (n + 2p − k)/s + 1.",
+          "n=5, k=3, s=1: p=1 → 5×5; p=0 → 3×3.",
+          "One 3×3 kernel = 9 weights (+1 bias = 10 parameters)."
+        ],
+        "zh": [
+          "输出尺寸 = (n + 2p − k)/s + 1。",
+          "n=5, k=3, s=1：p=1 → 5×5；p=0 → 3×3。",
+          "单个 3×3 卷积核 = 9 个权重（含偏置共 10 个参数）。"
+        ]
+      },
+      "key": {
+        "en": "Padding 1 keeps spatial size for k=3, s=1; no padding shrinks 5×5 to 3×3.",
+        "zh": "k=3、s=1 时填充 1 保持尺寸；无填充时 5×5 缩小为 3×3。"
+      },
+      "multi": true,
+      "paper": "Extended",
+      "stratum": "dim"
     }
   ]
 };
