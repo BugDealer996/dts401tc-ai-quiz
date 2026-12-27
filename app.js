@@ -229,6 +229,12 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  /** Escape first, then render `inline code` spans safely. */
+  const fmt = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+  /** Optional multi-line code snippet attached to a question. */
+  const codeBlock = (code) => code
+    ? `<pre class="code-block"><code>${esc(code)}</code></pre>`
+    : "";
 
   const Renderer = {
     el: {},
@@ -296,11 +302,11 @@
       const diagram = session.diagrams[q.diagram];
       this.el["q-diagram"].hidden = !diagram;
       this.el["q-diagram"].innerHTML = diagram || "";
-      this.el["q-stem"].textContent = q.stem;
+      this.el["q-stem"].innerHTML = fmt(q.stem) + codeBlock(q.code);
       this.el["q-options"].innerHTML = q.options.map((opt, i) => `
         <button class="option" type="button" data-index="${i}">
           <span class="opt-key">${Config.letters[i]}</span>
-          <span class="opt-text">${esc(opt.text)}</span>
+          <span class="opt-text">${fmt(opt.text)}</span>
         </button>`).join("");
       this.el["explain-panel"].hidden = true;
       this.el["explain-panel"].innerHTML = "";
@@ -335,11 +341,11 @@
 
     explanationHTML(q, record, heading = "") {
       const steps = (lang) => (q.steps[lang] || [])
-        .map((s) => `<li>${esc(s)}</li>`).join("");
+        .map((s) => `<li>${fmt(s)}</li>`).join("");
       const rows = (lang) => q.options.map((opt, i) => `
         <div class="why-row ${opt.correct ? "is-correct" : ""}">
           <span class="why-key">${Config.letters[i]}</span>
-          <span>${esc(opt.why[lang])}</span>
+          <span>${fmt(opt.why[lang])}</span>
         </div>`).join("");
       const block = (lang, name) => `
         <div class="bi-block">
@@ -348,15 +354,15 @@
           <ol class="steps">${steps(lang)}</ol>
           <p class="bi-sub">Option breakdown</p>
           <div class="option-why">${rows(lang)}</div>
-          ${q.key[lang] ? `<div class="takeaway"><strong>Key point:</strong> ${esc(q.key[lang])}</div>` : ""}
+          ${q.key[lang] ? `<div class="takeaway"><strong>Key point:</strong> ${fmt(q.key[lang])}</div>` : ""}
         </div>`;
 
       let head = "";
       if (heading) {
         const picked = q.options[record.selectedIndex];
         head = `<p class="review-answer">
-          Your answer: <b class="${record.correct ? "ok" : "bad"}">${Config.letters[record.selectedIndex]}. ${esc(picked.text)}</b>
-          ${record.correct ? "" : ` · Correct: <b class="ok">${Config.letters[q.options.findIndex((o) => o.correct)]}. ${esc(q.options.find((o) => o.correct).text)}</b>`}
+          Your answer: <b class="${record.correct ? "ok" : "bad"}">${Config.letters[record.selectedIndex]}. ${fmt(picked.text)}</b>
+          ${record.correct ? "" : ` · Correct: <b class="ok">${Config.letters[q.options.findIndex((o) => o.correct)]}. ${fmt(q.options.find((o) => o.correct).text)}</b>`}
         </p>`;
       } else {
         head = `<div class="explain-head">
@@ -399,7 +405,8 @@
         return `<details class="review-item">
           <summary><span>${i + 1}. ${esc(q.topic)} · ${esc(q.source)}</span></summary>
           ${svg ? `<div class="diagram-wrap">${svg}</div>` : ""}
-          <p class="review-q">${esc(q.stem)}</p>
+          <p class="review-q">${fmt(q.stem)}</p>
+          ${codeBlock(q.code)}
           ${this.explanationHTML(q, rec, "review")}
         </details>`;
       }).join("");
