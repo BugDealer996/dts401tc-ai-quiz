@@ -89,7 +89,8 @@ window.QUIZ_DATA = {
         "zh": "depth-first search (DFS) 的展开顺序：S, A, C, E"
       },
       "paper": "2024/25 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "challenge"
     },
     {
       "id": "g24-dfs-path",
@@ -112,8 +113,8 @@ window.QUIZ_DATA = {
           "text": "S → D → E",
           "correct": false,
           "why": {
-            "en": "That is the greedy / shallowest path via D, not the DFS parent chain.",
-            "zh": "这是经 D 的最短/贪婪路径，不是 DFS 的父节点回溯路径。"
+            "en": "That is the greedy / shallowest path via D, not the DFS parent chain. Correct basis: Returned path: S → A → C → E (total cost 2 + 4 + 2 = 8).",
+            "zh": "这是经 D 的最短/贪婪路径，不是 DFS 的父节点回溯路径。正确依据：返回路径 S → A → C → E（总代价 2 + 4 + 2 = 8）。"
           }
         },
         {
@@ -148,7 +149,8 @@ window.QUIZ_DATA = {
         "zh": "depth-first search (DFS) 返回路径：S → A → C → E"
       },
       "paper": "2024/25 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "g24-bfs-order",
@@ -171,8 +173,8 @@ window.QUIZ_DATA = {
           "text": "S, A, C, E",
           "correct": false,
           "why": {
-            "en": "That is the DFS order, diving down A → C → E before expanding B and D.",
-            "zh": "这是 DFS 顺序，先沿 A → C → E 深入，没有按层展开。"
+            "en": "That is the DFS order, diving down A → C → E before expanding B and D. Correct basis: Expand E (goal). Order: S, A, B, D, C, E.",
+            "zh": "这是 DFS 顺序，先沿 A → C → E 深入，没有按层展开。正确依据：展开 E（目标）。顺序：S, A, B, D, C, E。"
           }
         },
         {
@@ -215,7 +217,8 @@ window.QUIZ_DATA = {
         "zh": "breadth-first search (BFS) 的展开顺序：S, A, B, D, C, E"
       },
       "paper": "2024/25 Final",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "challenge"
     },
     {
       "id": "g24-bfs-path",
@@ -274,7 +277,8 @@ window.QUIZ_DATA = {
         "zh": "breadth-first search (BFS) 返回路径：S → D → E"
       },
       "paper": "2024/25 Final",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "exam"
     },
     {
       "id": "g24-greedy-order",
@@ -335,7 +339,8 @@ window.QUIZ_DATA = {
         "zh": "greedy best-first search 的展开顺序：S, D, E"
       },
       "paper": "2024/25 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "challenge"
     },
     {
       "id": "g24-greedy-path",
@@ -394,7 +399,8 @@ window.QUIZ_DATA = {
         "zh": "greedy best-first search 返回路径：S → D → E"
       },
       "paper": "2024/25 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "exam"
     },
     {
       "id": "g24-astar-order",
@@ -433,8 +439,8 @@ window.QUIZ_DATA = {
           "text": "S, D, E",
           "correct": false,
           "why": {
-            "en": "That is greedy best-first order (h only), ignoring g.",
-            "zh": "这是只看 h 的贪婪顺序，忽略了已走代价 g。"
+            "en": "That is greedy best-first order (h only), ignoring g. Correct basis: Expand C → E via C improves g from 11 to 8 (f=8). Pick E → goal. Order: S, A, D, B, C, E.",
+            "zh": "这是只看 h 的贪婪顺序，忽略了已走代价 g。正确依据：展开 C：经 C 到 E 将 g 从 11 改进为 8 (f=8)。选 E → 到达目标。顺序：S, A, D, B, C, E。"
           }
         }
       ],
@@ -459,7 +465,8 @@ window.QUIZ_DATA = {
         "zh": "A* search 的展开顺序：S, A, D, B, C, E"
       },
       "paper": "2024/25 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "challenge"
     },
     {
       "id": "g24-astar-path",
@@ -518,7 +525,8 @@ window.QUIZ_DATA = {
         "zh": "A* search 返回路径：S → A → C → E"
       },
       "paper": "2024/25 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "g24-tie-rule",
@@ -549,8 +557,8 @@ window.QUIZ_DATA = {
           "text": "C is also a direct successor of S, so four nodes are tied at S.",
           "correct": false,
           "why": {
-            "en": "False: C is reached through A (or via D→E→C), not by a direct edge from S.",
-            "zh": "错误：C 需经 A（或 D→E→C）到达，S 没有直连 C 的边。"
+            "en": "False: C is reached through A (or via D→E→C), not by a direct edge from S. Correct basis: A* uses f = g + h: A(4), B(8), D(7) → A also wins on f, no tie-break needed.",
+            "zh": "错误：C 需经 A（或 D→E→C）到达，S 没有直连 C 的边。正确依据：A* 按 f=g+h：A(4)、B(8)、D(7) → 同样是 A 最小，无需动用平局规则。"
           }
         },
         {
@@ -580,7 +588,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "tie-rule"
+      "stratum": "tie-rule",
+      "level": "challenge"
     },
     {
       "id": "g24-h-values",
@@ -637,7 +646,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "exam"
     },
     {
       "id": "g24-edge-cost",
@@ -694,7 +704,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "edge"
+      "stratum": "edge",
+      "level": "exam"
     },
     {
       "id": "g24-greedy-first",
@@ -733,8 +744,8 @@ window.QUIZ_DATA = {
           "text": "C",
           "correct": false,
           "why": {
-            "en": "C is not a successor of S; it can only be reached after expanding A.",
-            "zh": "C 不是 S 的后继，必须先展开 A 才能到达 C。"
+            "en": "C is not a successor of S; it can only be reached after expanding A. Correct basis: Greedy picks the frontier node with the smallest h: h(D)=1 < h(A)=2 < h(B)=5; C is not yet in the frontier.",
+            "zh": "C 不是 S 的后继，必须先展开 A 才能到达 C。正确依据：贪婪搜索选前沿中 h 最小的节点：h(D)=1 < h(A)=2 < h(B)=5；此时 C 还不在前沿。"
           }
         }
       ],
@@ -751,7 +762,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "exam"
     },
     {
       "id": "g24-astar-f-A",
@@ -810,7 +822,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "g24-astar-f-D",
@@ -867,7 +880,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "g26-h-A",
@@ -924,7 +938,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "exam"
     },
     {
       "id": "g26-h-B",
@@ -981,7 +996,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "exam"
     },
     {
       "id": "g26-edge-CD",
@@ -1038,7 +1054,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "edge"
+      "stratum": "edge",
+      "level": "exam"
     },
     {
       "id": "g26-dfs-second",
@@ -1061,24 +1078,24 @@ window.QUIZ_DATA = {
           "text": "B",
           "correct": false,
           "why": {
-            "en": "B comes after A alphabetically.",
-            "zh": "B 的字母序在 A 之后。"
+            "en": "B comes after A alphabetically. Correct basis: S's successors are A, B, C; alphabetical order picks A first as the second expanded state after S.",
+            "zh": "B 的字母序在 A 之后。正确依据：S 的后继是 A、B、C；按字母序，S 之后第二个展开的是 A。"
           }
         },
         {
           "text": "C",
           "correct": false,
           "why": {
-            "en": "C is last alphabetically among S's successors.",
-            "zh": "C 在 S 的后继中字母序最靠后。"
+            "en": "C is last alphabetically among S's successors. Correct basis: S's successors are A, B, C; alphabetical order picks A first as the second expanded state after S.",
+            "zh": "C 在 S 的后继中字母序最靠后。正确依据：S 的后继是 A、B、C；按字母序，S 之后第二个展开的是 A。"
           }
         },
         {
           "text": "D",
           "correct": false,
           "why": {
-            "en": "D is not adjacent to S; it is reached via B or C.",
-            "zh": "D 不是 S 的邻居，要经 B 或 C 到达。"
+            "en": "D is not adjacent to S; it is reached via B or C. Correct basis: S's successors are A, B, C; alphabetical order picks A first as the second expanded state after S.",
+            "zh": "D 不是 S 的邻居，要经 B 或 C 到达。正确依据：S 的后继是 A、B、C；按字母序，S 之后第二个展开的是 A。"
           }
         }
       ],
@@ -1095,7 +1112,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "g26-greedy-first",
@@ -1134,8 +1152,8 @@ window.QUIZ_DATA = {
           "text": "D",
           "correct": false,
           "why": {
-            "en": "D is not a successor of S (it is reached through B or C).",
-            "zh": "D 不是 S 的直接后继（需经 B 或 C 到达）。"
+            "en": "D is not a successor of S (it is reached through B or C). Correct basis: Smallest h is C (h=2) — edge costs such as c(S,C)=5 are ignored by greedy search.",
+            "zh": "D 不是 S 的直接后继（需经 B 或 C 到达）。正确依据：最小 h 为 C(h=2)；贪婪搜索忽略边代价（如 c(S,C)=5）。"
           }
         }
       ],
@@ -1154,7 +1172,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "exam"
     },
     {
       "id": "g26-greedy-path",
@@ -1215,7 +1234,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "challenge"
     },
     {
       "id": "g26-astar-first",
@@ -1254,8 +1274,8 @@ window.QUIZ_DATA = {
           "text": "E",
           "correct": false,
           "why": {
-            "en": "E is not reachable in one step from S.",
-            "zh": "E 不能从 S 一步到达。"
+            "en": "E is not reachable in one step from S. Correct basis: Smallest f is A.",
+            "zh": "E 不能从 S 一步到达。正确依据：最小 f 为 A。"
           }
         }
       ],
@@ -1274,7 +1294,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "g26-astar-tie",
@@ -1297,24 +1318,24 @@ window.QUIZ_DATA = {
           "text": "C",
           "correct": false,
           "why": {
-            "en": "C loses the tie to B alphabetically.",
-            "zh": "按字母序 C 输给 B。"
+            "en": "C loses the tie to B alphabetically. Correct basis: f(B) = 3+4 = 7, f(C) = 5+2 = 7. Tie-break: alphabetical order → B.",
+            "zh": "按字母序 C 输给 B。正确依据：f(B)=3+4=7，f(C)=5+2=7。平局按字母序 → B。"
           }
         },
         {
           "text": "A",
           "correct": false,
           "why": {
-            "en": "A was already expanded before B and C.",
-            "zh": "A 在此之前已经展开过。"
+            "en": "A was already expanded before B and C. Correct basis: f(B) = 3+4 = 7, f(C) = 5+2 = 7. Tie-break: alphabetical order → B.",
+            "zh": "A 在此之前已经展开过。正确依据：f(B)=3+4=7，f(C)=5+2=7。平局按字母序 → B。"
           }
         },
         {
           "text": "D",
           "correct": false,
           "why": {
-            "en": "D is not yet in the frontier at that point.",
-            "zh": "此时 D 尚未进入前沿。"
+            "en": "D is not yet in the frontier at that point. Correct basis: f(B) = 3+4 = 7, f(C) = 5+2 = 7. Tie-break: alphabetical order → B.",
+            "zh": "此时 D 尚未进入前沿。正确依据：f(B)=3+4=7，f(C)=5+2=7。平局按字母序 → B。"
           }
         }
       ],
@@ -1331,7 +1352,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "g26-f-C-direct",
@@ -1388,7 +1410,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "f-"
+      "stratum": "f-",
+      "level": "exam"
     },
     {
       "id": "g26-compare-optimality",
@@ -1452,7 +1475,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "challenge"
     },
     {
       "id": "r26-adj-S",
@@ -1475,24 +1499,24 @@ window.QUIZ_DATA = {
           "text": "[A, B, C]",
           "correct": false,
           "why": {
-            "en": "B is not directly reachable from S; it is reached via C.",
-            "zh": "B 不是 S 的直接后继，需经 C 到达。"
+            "en": "B is not directly reachable from S; it is reached via C. Correct basis: Outgoing edges from S: S → A, S → C, S → D.",
+            "zh": "B 不是 S 的直接后继，需经 C 到达。正确依据：S 的出边：S → A、S → C、S → D。"
           }
         },
         {
           "text": "[C, D, E]",
           "correct": false,
           "why": {
-            "en": "E is not directly reachable from S; it is reached via C.",
-            "zh": "E 不是 S 的直接后继，需经 C 到达。"
+            "en": "E is not directly reachable from S; it is reached via C. Correct basis: Outgoing edges from S: S → A, S → C, S → D.",
+            "zh": "E 不是 S 的直接后继，需经 C 到达。正确依据：S 的出边：S → A、S → C、S → D。"
           }
         },
         {
           "text": "[A, C, E]",
           "correct": false,
           "why": {
-            "en": "E is not a direct successor of S (the arrow between E and S points E → S).",
-            "zh": "E 与 S 之间的箭头是 E → S，E 不是 S 的邻居。"
+            "en": "E is not a direct successor of S (the arrow between E and S points E → S). Correct basis: Outgoing edges from S: S → A, S → C, S → D.",
+            "zh": "E 与 S 之间的箭头是 E → S，E 不是 S 的邻居。正确依据：S 的出边：S → A、S → C、S → D。"
           }
         }
       ],
@@ -1509,7 +1533,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "adj"
+      "stratum": "adj",
+      "level": "exam"
     },
     {
       "id": "r26-dfs-visited-1",
@@ -1532,8 +1557,8 @@ window.QUIZ_DATA = {
           "text": "S, C, D",
           "correct": false,
           "why": {
-            "en": "DFS follows the list order at S: A comes before C and D.",
-            "zh": "DFS 按列表顺序，S 处 A 排在 C、D 前面。"
+            "en": "DFS follows the list order at S: A comes before C and D. Correct basis: Next successor of S is C → first three: S, A, C.",
+            "zh": "DFS 按列表顺序，S 处 A 排在 C、D 前面。正确依据：S 的下一个后继是 C → 前三个：S, A, C。"
           }
         },
         {
@@ -1548,8 +1573,8 @@ window.QUIZ_DATA = {
           "text": "S, D, C",
           "correct": false,
           "why": {
-            "en": "D is the last entry in adj(S), not the second.",
-            "zh": "D 在 adj(S) 中排在最后，不是第二个。"
+            "en": "D is the last entry in adj(S), not the second. Correct basis: Next successor of S is C → first three: S, A, C.",
+            "zh": "D 在 adj(S) 中排在最后，不是第二个。正确依据：S 的下一个后继是 C → 前三个：S, A, C。"
           }
         }
       ],
@@ -1570,7 +1595,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "challenge"
     },
     {
       "id": "r26-dfs-visited-all",
@@ -1593,8 +1619,8 @@ window.QUIZ_DATA = {
           "text": "S, A, C, B, D, E",
           "correct": false,
           "why": {
-            "en": "adj(C) lists E before B, so E must be visited before B.",
-            "zh": "adj(C) 中 E 排在 B 前，因此 E 必须先于 B 访问。"
+            "en": "adj(C) lists E before B, so E must be visited before B. Correct basis: Complete order: S, A, C, E, B, D.",
+            "zh": "adj(C) 中 E 排在 B 前，因此 E 必须先于 B 访问。正确依据：完整顺序：S, A, C, E, B, D。"
           }
         },
         {
@@ -1633,7 +1659,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "challenge"
     },
     {
       "id": "r26-dfs-path",
@@ -1656,8 +1683,8 @@ window.QUIZ_DATA = {
           "text": "S → D",
           "correct": false,
           "why": {
-            "en": "That would ignore the list order at S (A and C come before D).",
-            "zh": "这忽略了 S 处的列表顺序（A、C 排在 D 之前）。"
+            "en": "That would ignore the list order at S (A and C come before D). Correct basis: The parent chain to D is D ← B ← C ← S, i.e. S → C → B → D.",
+            "zh": "这忽略了 S 处的列表顺序（A、C 排在 D 之前）。正确依据：到 D 的父链为 D ← B ← C ← S，即 S → C → B → D。"
           }
         },
         {
@@ -1672,8 +1699,8 @@ window.QUIZ_DATA = {
           "text": "S → A → C → B → D",
           "correct": false,
           "why": {
-            "en": "A has no outgoing edges, so A cannot lead to C.",
-            "zh": "A 没有出边，不可能从 A 走到 C。"
+            "en": "A has no outgoing edges, so A cannot lead to C. Correct basis: The parent chain to D is D ← B ← C ← S, i.e. S → C → B → D.",
+            "zh": "A 没有出边，不可能从 A 走到 C。正确依据：到 D 的父链为 D ← B ← C ← S，即 S → C → B → D。"
           }
         }
       ],
@@ -1692,7 +1719,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "r26-bfs-first-three",
@@ -1715,24 +1743,24 @@ window.QUIZ_DATA = {
           "text": "S, A, D",
           "correct": false,
           "why": {
-            "en": "D is third in adj(S), so C is visited before D.",
-            "zh": "D 在 adj(S) 中排第三，C 在 D 之前被访问。"
+            "en": "D is third in adj(S), so C is visited before D. Correct basis: Dequeue and visit C → first three: S, A, C.",
+            "zh": "D 在 adj(S) 中排第三，C 在 D 之前被访问。正确依据：出队访问 C → 前三个：S, A, C。"
           }
         },
         {
           "text": "S, C, E",
           "correct": false,
           "why": {
-            "en": "E is not a successor of S; it appears only after C is expanded.",
-            "zh": "E 不是 S 的后继，要展开 C 之后才出现。"
+            "en": "E is not a successor of S; it appears only after C is expanded. Correct basis: Dequeue and visit C → first three: S, A, C.",
+            "zh": "E 不是 S 的后继，要展开 C 之后才出现。正确依据：出队访问 C → 前三个：S, A, C。"
           }
         },
         {
           "text": "S, A, B",
           "correct": false,
           "why": {
-            "en": "B is not a successor of S; it appears only after C is expanded.",
-            "zh": "B 也不是 S 的后继，要展开 C 之后才出现。"
+            "en": "B is not a successor of S; it appears only after C is expanded. Correct basis: Dequeue and visit C → first three: S, A, C.",
+            "zh": "B 也不是 S 的后继，要展开 C 之后才出现。正确依据：出队访问 C → 前三个：S, A, C。"
           }
         }
       ],
@@ -1753,7 +1781,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "challenge"
     },
     {
       "id": "r26-bfs-visited-all",
@@ -1784,16 +1813,16 @@ window.QUIZ_DATA = {
           "text": "S, A, C, D, B, E",
           "correct": false,
           "why": {
-            "en": "B is enqueued from C after E, so E is visited before B.",
-            "zh": "B 在 C 展开时排在 E 之后入队，因此 E 先于 B 访问。"
+            "en": "B is enqueued from C after E, so E is visited before B. Correct basis: Complete order: S, A, C, D, E, B.",
+            "zh": "B 在 C 展开时排在 E 之后入队，因此 E 先于 B 访问。正确依据：完整顺序：S, A, C, D, E, B。"
           }
         },
         {
           "text": "S, C, A, D, E, B",
           "correct": false,
           "why": {
-            "en": "A is first in adj(S), so it is visited before C.",
-            "zh": "A 在 adj(S) 中排第一，先于 C 访问。"
+            "en": "A is first in adj(S), so it is visited before C. Correct basis: Complete order: S, A, C, D, E, B.",
+            "zh": "A 在 adj(S) 中排第一，先于 C 访问。正确依据：完整顺序：S, A, C, D, E, B。"
           }
         }
       ],
@@ -1816,7 +1845,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "challenge"
     },
     {
       "id": "r26-bfs-path-to-B",
@@ -1839,8 +1869,8 @@ window.QUIZ_DATA = {
           "text": "S → C → E → S → C → B",
           "correct": false,
           "why": {
-            "en": "That repeats S and C; BFS graph search never revisits a state.",
-            "zh": "重复了 S 和 C；图搜索不会重复展开状态。"
+            "en": "That repeats S and C; BFS graph search never revisits a state. Correct basis: BFS parents: parent[C]=S, parent[B]=C. Backtrack: B ← C ← S → S → C → B (2 edges).",
+            "zh": "重复了 S 和 C；图搜索不会重复展开状态。正确依据：BFS 父指针：parent[C]=S，parent[B]=C。回溯得 S → C → B（2 条边）。"
           }
         },
         {
@@ -1855,8 +1885,8 @@ window.QUIZ_DATA = {
           "text": "S → A → C → B",
           "correct": false,
           "why": {
-            "en": "A is a dead end; A cannot lead to C.",
-            "zh": "A 是死胡同，不可能从 A 到 C。"
+            "en": "A is a dead end; A cannot lead to C. Correct basis: BFS parents: parent[C]=S, parent[B]=C. Backtrack: B ← C ← S → S → C → B (2 edges).",
+            "zh": "A 是死胡同，不可能从 A 到 C。正确依据：BFS 父指针：parent[C]=S，parent[B]=C。回溯得 S → C → B（2 条边）。"
           }
         }
       ],
@@ -1873,7 +1903,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "exam"
     },
     {
       "id": "ext-dfs-structure",
@@ -1896,24 +1927,24 @@ window.QUIZ_DATA = {
           "text": "Queue (FIFO)",
           "correct": false,
           "why": {
-            "en": "A FIFO queue expands shallowest nodes first — that is BFS.",
-            "zh": "FIFO 队列先展开最浅节点，那是 BFS。"
+            "en": "A FIFO queue expands shallowest nodes first — that is BFS. Correct basis: DFS frontier: LIFO stack. BFS frontier: FIFO queue. A*: priority queue on f = g + h.",
+            "zh": "FIFO 队列先展开最浅节点，那是 BFS。正确依据：DFS 前沿：LIFO 栈；BFS 前沿：FIFO 队列；A*：按 f = g + h 排序的优先队列。"
           }
         },
         {
           "text": "Priority queue by edge cost",
           "correct": false,
           "why": {
-            "en": "Ordering by edge cost is Dijkstra / uniform-cost search, not DFS.",
-            "zh": "按边代价排序是 Dijkstra / 一致代价搜索，不是 DFS。"
+            "en": "Ordering by edge cost is Dijkstra / uniform-cost search, not DFS. Correct basis: DFS frontier: LIFO stack. BFS frontier: FIFO queue. A*: priority queue on f = g + h.",
+            "zh": "按边代价排序是 Dijkstra / 一致代价搜索，不是 DFS。正确依据：DFS 前沿：LIFO 栈；BFS 前沿：FIFO 队列；A*：按 f = g + h 排序的优先队列。"
           }
         },
         {
           "text": "Hash set only",
           "correct": false,
           "why": {
-            "en": "A visited set prevents repeats but cannot by itself order the frontier.",
-            "zh": "已访问集合只用于去重，本身不能决定前沿顺序。"
+            "en": "A visited set prevents repeats but cannot by itself order the frontier. Correct basis: DFS frontier: LIFO stack. BFS frontier: FIFO queue. A*: priority queue on f = g + h.",
+            "zh": "已访问集合只用于去重，本身不能决定前沿顺序。正确依据：DFS 前沿：LIFO 栈；BFS 前沿：FIFO 队列；A*：按 f = g + h 排序的优先队列。"
           }
         }
       ],
@@ -1930,7 +1961,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "foundation"
     },
     {
       "id": "ext-bfs-structure",
@@ -1953,24 +1985,24 @@ window.QUIZ_DATA = {
           "text": "Stack (LIFO)",
           "correct": false,
           "why": {
-            "en": "LIFO expands the most recently generated (deepest) node — that is DFS.",
-            "zh": "LIFO 会先展开最新生成的（更深的）节点，那是 DFS。"
+            "en": "LIFO expands the most recently generated (deepest) node — that is DFS. Correct basis: BFS = FIFO queue → all nodes at depth d are expanded before depth d+1.",
+            "zh": "LIFO 会先展开最新生成的（更深的）节点，那是 DFS。正确依据：BFS = FIFO 队列 → 深度 d 的所有节点都在深度 d+1 之前展开。"
           }
         },
         {
           "text": "Priority queue by h only",
           "correct": false,
           "why": {
-            "en": "Priority by h alone is greedy best-first search.",
-            "zh": "只按 h 排序是贪婪最佳优先搜索。"
+            "en": "Priority by h alone is greedy best-first search. Correct basis: BFS = FIFO queue → all nodes at depth d are expanded before depth d+1.",
+            "zh": "只按 h 排序是贪婪最佳优先搜索。正确依据：BFS = FIFO 队列 → 深度 d 的所有节点都在深度 d+1 之前展开。"
           }
         },
         {
           "text": "Binary search tree",
           "correct": false,
           "why": {
-            "en": "A binary search tree is not a frontier policy for graph search.",
-            "zh": "二叉搜索树不是图搜索的前沿策略。"
+            "en": "A binary search tree is not a frontier policy for graph search. Correct basis: BFS = FIFO queue → all nodes at depth d are expanded before depth d+1.",
+            "zh": "二叉搜索树不是图搜索的前沿策略。正确依据：BFS = FIFO 队列 → 深度 d 的所有节点都在深度 d+1 之前展开。"
           }
         }
       ],
@@ -1987,7 +2019,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "foundation"
     },
     {
       "id": "ext-bfs-shortest-edges",
@@ -2018,16 +2051,16 @@ window.QUIZ_DATA = {
           "text": "It is always the path with the smallest sum of heuristic values.",
           "correct": false,
           "why": {
-            "en": "BFS does not use heuristics at all.",
-            "zh": "BFS 完全不使用启发式函数。"
+            "en": "BFS does not use heuristics at all. Correct basis: BFS with unit costs = shortest path in number of edges (and hence also minimum total cost).",
+            "zh": "BFS 完全不使用启发式函数。正确依据：当所有边权为 1 时，边数最少即总代价最小。"
           }
         },
         {
           "text": "It must visit every node before reaching the goal.",
           "correct": false,
           "why": {
-            "en": "BFS stops as soon as the goal is expanded; it need not visit every node.",
-            "zh": "BFS 在目标展开时即停止，不必遍历所有节点。"
+            "en": "BFS stops as soon as the goal is expanded; it need not visit every node. Correct basis: BFS with unit costs = shortest path in number of edges (and hence also minimum total cost).",
+            "zh": "BFS 在目标展开时即停止，不必遍历所有节点。正确依据：当所有边权为 1 时，边数最少即总代价最小。"
           }
         }
       ],
@@ -2044,7 +2077,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "foundation"
     },
     {
       "id": "ext-astar-f-def",
@@ -2075,16 +2109,16 @@ window.QUIZ_DATA = {
           "text": "f(n) = h(n) only",
           "correct": false,
           "why": {
-            "en": "Using h only is greedy best-first search.",
-            "zh": "只用 h 是贪婪最佳优先搜索。"
+            "en": "Using h only is greedy best-first search. Correct basis: g(n): actual cost from start to n; h(n): estimated cost from n to goal; f(n)=g(n)+h(n).",
+            "zh": "只用 h 是贪婪最佳优先搜索。正确依据：g(n)：起点到 n 的实际代价；h(n)：n 到目标的估计代价；f(n)=g(n)+h(n)。"
           }
         },
         {
           "text": "f(n) = g(n) only",
           "correct": false,
           "why": {
-            "en": "Using g only is uniform-cost / Dijkstra search.",
-            "zh": "只用 g 是一致代价 / Dijkstra 搜索。"
+            "en": "Using g only is uniform-cost / Dijkstra search. Correct basis: g(n): actual cost from start to n; h(n): estimated cost from n to goal; f(n)=g(n)+h(n).",
+            "zh": "只用 g 是一致代价 / Dijkstra 搜索。正确依据：g(n)：起点到 n 的实际代价；h(n)：n 到目标的估计代价；f(n)=g(n)+h(n)。"
           }
         }
       ],
@@ -2101,7 +2135,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "foundation"
     },
     {
       "id": "ext-admissible",
@@ -2124,8 +2159,8 @@ window.QUIZ_DATA = {
           "text": "h(n) is always exactly equal to h*(n).",
           "correct": false,
           "why": {
-            "en": "Exact equality is far stronger than admissibility and rarely available.",
-            "zh": "完全相等比可采纳强得多，实际中几乎无法做到。"
+            "en": "Exact equality is far stronger than admissibility and rarely available. Correct basis: Admissible: 0 ≤ h(n) ≤ h*(n) for all n (with non-negative costs).",
+            "zh": "完全相等比可采纳强得多，实际中几乎无法做到。正确依据：可采纳：对所有 n 有 0 ≤ h(n) ≤ h*(n)（代价非负）。"
           }
         },
         {
@@ -2158,7 +2193,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "foundation"
     },
     {
       "id": "ext-consistent",
@@ -2189,16 +2225,16 @@ window.QUIZ_DATA = {
           "text": "h(n) = c(n, n') + h(n')",
           "correct": false,
           "why": {
-            "en": "Exact equality is too strong; consistency is an inequality.",
-            "zh": "等式要求过强；一致性是不等式。"
+            "en": "Exact equality is too strong; consistency is an inequality. Correct basis: Consistency: h(n) ≤ c(n,n') + h(n') for every edge; it implies admissibility when h(goal)=0.",
+            "zh": "等式要求过强；一致性是不等式。正确依据：一致性：对每条边 h(n) ≤ c(n,n') + h(n')；当 h(goal)=0 时可推出可采纳性。"
           }
         },
         {
           "text": "h(n) + h(n') ≤ c(n, n')",
           "correct": false,
           "why": {
-            "en": "This is neither the standard consistency nor admissibility condition.",
-            "zh": "这不是一致性或可采纳性的标准条件。"
+            "en": "This is neither the standard consistency nor admissibility condition. Correct basis: Consistency: h(n) ≤ c(n,n') + h(n') for every edge; it implies admissibility when h(goal)=0.",
+            "zh": "这不是一致性或可采纳性的标准条件。正确依据：一致性：对每条边 h(n) ≤ c(n,n') + h(n')；当 h(goal)=0 时可推出可采纳性。"
           }
         }
       ],
@@ -2215,7 +2251,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "foundation"
     },
     {
       "id": "ext-visited-once",
@@ -2238,24 +2275,24 @@ window.QUIZ_DATA = {
           "text": "To make the heuristic admissible.",
           "correct": false,
           "why": {
-            "en": "The visited set does not change the heuristic's values.",
-            "zh": "已访问集不会改变启发式函数的值。"
+            "en": "The visited set does not change the heuristic's values. Correct basis: Graph search = tree search + a closed list of expanded states; this guarantees termination on finite state spaces.",
+            "zh": "已访问集不会改变启发式函数的值。正确依据：图搜索 = 树搜索 + 已扩展状态集合（closed list），从而在有限状态空间保证终止。"
           }
         },
         {
           "text": "To ensure the frontier is always sorted alphabetically.",
           "correct": false,
           "why": {
-            "en": "Alphabetical tie-breaking is a separate rule.",
-            "zh": "字母序平局规则是另一条独立规则。"
+            "en": "Alphabetical tie-breaking is a separate rule. Correct basis: Graph search = tree search + a closed list of expanded states; this guarantees termination on finite state spaces.",
+            "zh": "字母序平局规则是另一条独立规则。正确依据：图搜索 = 树搜索 + 已扩展状态集合（closed list），从而在有限状态空间保证终止。"
           }
         },
         {
           "text": "To convert an undirected graph into a directed graph.",
           "correct": false,
           "why": {
-            "en": "It does not change edge directions.",
-            "zh": "它不会把无向图变成有向图。"
+            "en": "It does not change edge directions. Correct basis: Graph search = tree search + a closed list of expanded states; this guarantees termination on finite state spaces.",
+            "zh": "它不会把无向图变成有向图。正确依据：图搜索 = 树搜索 + 已扩展状态集合（closed list），从而在有限状态空间保证终止。"
           }
         }
       ],
@@ -2272,7 +2309,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-greedy-vs-astar",
@@ -2295,24 +2333,24 @@ window.QUIZ_DATA = {
           "text": "Greedy uses a stack; A* uses a queue.",
           "correct": false,
           "why": {
-            "en": "Both use priority-based frontiers, not stack vs queue.",
-            "zh": "两者都基于优先前沿，不是栈与队列的区别。"
+            "en": "Both use priority-based frontiers, not stack vs queue. Correct basis: Greedy: priority = h(n). A*: priority = f(n) = g(n) + h(n).",
+            "zh": "两者都基于优先前沿，不是栈与队列的区别。正确依据：贪婪：优先级 = h(n)；A*：优先级 = f(n) = g(n) + h(n)。"
           }
         },
         {
           "text": "Greedy guarantees the optimal path; A* does not.",
           "correct": false,
           "why": {
-            "en": "It is the opposite: A* (with admissible h) is cost-optimal, greedy is not.",
-            "zh": "恰好相反：A*（h 可采纳时）保证最优，贪婪不保证。"
+            "en": "It is the opposite: A* (with admissible h) is cost-optimal, greedy is not. Correct basis: Greedy: priority = h(n). A*: priority = f(n) = g(n) + h(n).",
+            "zh": "恰好相反：A*（h 可采纳时）保证最优，贪婪不保证。正确依据：贪婪：优先级 = h(n)；A*：优先级 = f(n) = g(n) + h(n)。"
           }
         },
         {
           "text": "Greedy cannot use a heuristic; A* can.",
           "correct": false,
           "why": {
-            "en": "Greedy best-first is defined by using a heuristic h.",
-            "zh": "贪婪最佳优先正是以使用启发式 h 为核心。"
+            "en": "Greedy best-first is defined by using a heuristic h. Correct basis: Greedy: priority = h(n). A*: priority = f(n) = g(n) + h(n).",
+            "zh": "贪婪最佳优先正是以使用启发式 h 为核心。正确依据：贪婪：优先级 = h(n)；A*：优先级 = f(n) = g(n) + h(n)。"
           }
         }
       ],
@@ -2329,7 +2367,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "foundation"
     },
     {
       "id": "ext-dfs-bfs-complete",
@@ -2352,16 +2391,16 @@ window.QUIZ_DATA = {
           "text": "Only BFS is complete; DFS can never be complete.",
           "correct": false,
           "why": {
-            "en": "DFS is also complete on finite graphs once repeated states are avoided.",
-            "zh": "有限图上只要避免重复状态，DFS 也是完备的。"
+            "en": "DFS is also complete on finite graphs once repeated states are avoided. Correct basis: Completeness: guaranteed to find a goal if one exists. Finite graph + visited set ⇒ DFS and BFS both complete.",
+            "zh": "有限图上只要避免重复状态，DFS 也是完备的。正确依据：完备性：若解存在则必能找到。有限图 + 已访问集 ⇒ DFS 与 BFS 均完备。"
           }
         },
         {
           "text": "Only DFS is complete; BFS can loop forever.",
           "correct": false,
           "why": {
-            "en": "BFS is complete and does not loop with a visited set.",
-            "zh": "BFS 配合已访问集不会死循环，且是完备的。"
+            "en": "BFS is complete and does not loop with a visited set. Correct basis: Completeness: guaranteed to find a goal if one exists. Finite graph + visited set ⇒ DFS and BFS both complete.",
+            "zh": "BFS 配合已访问集不会死循环，且是完备的。正确依据：完备性：若解存在则必能找到。有限图 + 已访问集 ⇒ DFS 与 BFS 均完备。"
           }
         },
         {
@@ -2386,7 +2425,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "foundation"
     },
     {
       "id": "ext-astar-h-zero",
@@ -2417,8 +2457,8 @@ window.QUIZ_DATA = {
           "text": "Depth-first search",
           "correct": false,
           "why": {
-            "en": "DFS orders by recency, not by g.",
-            "zh": "DFS 按最近生成优先，不按 g。"
+            "en": "DFS orders by recency, not by g. Correct basis: f(n) = g(n) + 0 = g(n) → expand the node with smallest g(n) first = Dijkstra / uniform-cost search.",
+            "zh": "DFS 按最近生成优先，不按 g。正确依据：f(n) = g(n) + 0 = g(n) → 优先展开 g 最小的节点 = Dijkstra / 一致代价搜索。"
           }
         },
         {
@@ -2443,7 +2483,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "foundation"
     },
     {
       "id": "ext-greedy-path-cost",
@@ -2466,16 +2507,16 @@ window.QUIZ_DATA = {
           "text": "The path is always the cheapest possible.",
           "correct": false,
           "why": {
-            "en": "Cost-optimality is a property of A* with admissible h, not greedy.",
-            "zh": "代价最优是 A*（h 可采纳时）的性质，贪婪不具备。"
+            "en": "Cost-optimality is a property of A* with admissible h, not greedy. Correct basis: In the 2024/25 graph, greedy takes S → D → E with cost 11 while the optimal path S → A → C → E costs 8.",
+            "zh": "代价最优是 A*（h 可采纳时）的性质，贪婪不具备。正确依据：以 2024/25 图为例，贪婪走 S → D → E 代价 11，而最优路径 S → A → C → E 仅 8。"
           }
         },
         {
           "text": "The path always has the fewest edges.",
           "correct": false,
           "why": {
-            "en": "Fewest edges is guaranteed by BFS (unit costs), not greedy.",
-            "zh": "边数最少是 BFS（单位边权）的保证，不是贪婪的。"
+            "en": "Fewest edges is guaranteed by BFS (unit costs), not greedy. Correct basis: In the 2024/25 graph, greedy takes S → D → E with cost 11 while the optimal path S → A → C → E costs 8.",
+            "zh": "边数最少是 BFS（单位边权）的保证，不是贪婪的。正确依据：以 2024/25 图为例，贪婪走 S → D → E 代价 11，而最优路径 S → A → C → E 仅 8。"
           }
         },
         {
@@ -2500,7 +2541,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "foundation"
     },
     {
       "id": "ext-bfs-parent",
@@ -2523,8 +2565,8 @@ window.QUIZ_DATA = {
           "text": "Re-run DFS from the goal to the start.",
           "correct": false,
           "why": {
-            "en": "Re-running DFS would produce a different path and is unnecessary.",
-            "zh": "重新跑 DFS 会得到不同路径，而且完全没必要。"
+            "en": "Re-running DFS would produce a different path and is unnecessary. Correct basis: Store parent[child] = node when first discovered; goal → parent[goal] → ... → start, then reverse.",
+            "zh": "重新跑 DFS 会得到不同路径，而且完全没必要。正确依据：首次发现时记录 parent[child]=node；从 goal 沿父指针回到 start 再反转。"
           }
         },
         {
@@ -2539,8 +2581,8 @@ window.QUIZ_DATA = {
           "text": "Sort all expanded nodes alphabetically.",
           "correct": false,
           "why": {
-            "en": "Sorting node names has nothing to do with path reconstruction.",
-            "zh": "按字母排序与路径重建无关。"
+            "en": "Sorting node names has nothing to do with path reconstruction. Correct basis: Store parent[child] = node when first discovered; goal → parent[goal] → ... → start, then reverse.",
+            "zh": "按字母排序与路径重建无关。正确依据：首次发现时记录 parent[child]=node；从 goal 沿父指针回到 start 再反转。"
           }
         }
       ],
@@ -2557,7 +2599,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "foundation"
     },
     {
       "id": "ext-dfs-order-example",
@@ -2580,24 +2623,24 @@ window.QUIZ_DATA = {
           "text": "A",
           "correct": false,
           "why": {
-            "en": "A is second in adj(S), so it is visited after B has been fully explored.",
-            "zh": "A 在 adj(S) 中排第二，需等 B 分支探索完才轮到。"
+            "en": "A is second in adj(S), so it is visited after B has been fully explored. Correct basis: Order: visit S → first successor B (listed first) → then explore B's branch.",
+            "zh": "A 在 adj(S) 中排第二，需等 B 分支探索完才轮到。正确依据：顺序：访问 S → 第一个后继 B（列表首项）→ 再深入 B 的分支。"
           }
         },
         {
           "text": "C",
           "correct": false,
           "why": {
-            "en": "C is reached from B or A, so it cannot be second.",
-            "zh": "C 需经 B 或 A 到达，不可能第二个访问。"
+            "en": "C is reached from B or A, so it cannot be second. Correct basis: Order: visit S → first successor B (listed first) → then explore B's branch.",
+            "zh": "C 需经 B 或 A 到达，不可能第二个访问。正确依据：顺序：访问 S → 第一个后继 B（列表首项）→ 再深入 B 的分支。"
           }
         },
         {
           "text": "S",
           "correct": false,
           "why": {
-            "en": "S is already visited first.",
-            "zh": "S 是第一个已访问的节点。"
+            "en": "S is already visited first. Correct basis: Order: visit S → first successor B (listed first) → then explore B's branch.",
+            "zh": "S 是第一个已访问的节点。正确依据：顺序：访问 S → 第一个后继 B（列表首项）→ 再深入 B 的分支。"
           }
         }
       ],
@@ -2614,7 +2657,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "foundation"
     },
     {
       "id": "ext-bfs-order-example",
@@ -2645,16 +2689,16 @@ window.QUIZ_DATA = {
           "text": "B",
           "correct": false,
           "why": {
-            "en": "B is visited second, not third.",
-            "zh": "B 是第二个访问，不是第三个。"
+            "en": "B is visited second, not third. Correct basis: Queue: [S] → visit S, enqueue B, A → [B, A] → visit B, enqueue C → [A, C] → visit A (third).",
+            "zh": "B 是第二个访问，不是第三个。正确依据：队列：[S] → 访问 S，B、A 入队 → [B, A] → 访问 B，C 入队 → [A, C] → 访问 A（第三个）。"
           }
         },
         {
           "text": "S",
           "correct": false,
           "why": {
-            "en": "S is visited first.",
-            "zh": "S 是第一个访问。"
+            "en": "S is visited first. Correct basis: Queue: [S] → visit S, enqueue B, A → [B, A] → visit B, enqueue C → [A, C] → visit A (third).",
+            "zh": "S 是第一个访问。正确依据：队列：[S] → 访问 S，B、A 入队 → [B, A] → 访问 B，C 入队 → [A, C] → 访问 A（第三个）。"
           }
         }
       ],
@@ -2671,7 +2715,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "foundation"
     },
     {
       "id": "ext-goal-test-timing",
@@ -2728,7 +2773,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-heuristic-consistency-c24",
@@ -2785,7 +2831,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "foundation"
     },
     {
       "id": "ext-heuristic-consistency-c24-b",
@@ -2842,7 +2889,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "foundation"
     },
     {
       "id": "bn24-21-arcs-true",
@@ -2899,7 +2947,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "arc"
+      "stratum": "arc",
+      "level": "exam"
     },
     {
       "id": "bn24-21-statement",
@@ -2930,8 +2979,8 @@ window.QUIZ_DATA = {
           "text": "There is an additional arc D→E because P(E | B, C) depends on D.",
           "correct": false,
           "why": {
-            "en": "False: E's parents are B and C only; D does not appear in P(E | B, C).",
-            "zh": "错误：E 的父母只有 B、C，P(E|B,C) 中不含 D。"
+            "en": "False: E's parents are B and C only; D does not appear in P(E | B, C). Correct basis: No arc enters A or B, so the graph is a DAG with exactly those 5 arcs.",
+            "zh": "错误：E 的父母只有 B、C，P(E|B,C) 中不含 D。正确依据：没有边指回 A、B，因此该图是无环图，且恰好只有这 5 条弧。"
           }
         },
         {
@@ -2961,7 +3010,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "challenge"
     },
     {
       "id": "bn24-21-cycle",
@@ -3023,7 +3073,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "cycle"
+      "stratum": "cycle",
+      "level": "challenge"
     },
     {
       "id": "bn24-c-prior",
@@ -3080,7 +3131,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "prior"
+      "stratum": "prior",
+      "level": "exam"
     },
     {
       "id": "bn24-c-D-factor",
@@ -3139,7 +3191,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "exam"
     },
     {
       "id": "bn24-c-joint",
@@ -3198,7 +3251,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "exam"
     },
     {
       "id": "bn24-d-numerator",
@@ -3255,7 +3309,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "numerator"
+      "stratum": "numerator",
+      "level": "exam"
     },
     {
       "id": "bn24-d-denominator",
@@ -3316,7 +3371,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "denominator"
+      "stratum": "denominator",
+      "level": "challenge"
     },
     {
       "id": "bn24-d-final",
@@ -3375,7 +3431,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "final"
+      "stratum": "final",
+      "level": "exam"
     },
     {
       "id": "bn26-21-valid",
@@ -3406,8 +3463,8 @@ window.QUIZ_DATA = {
           "text": "The expression is a valid BN because P(E) makes E independent of all other variables.",
           "correct": false,
           "why": {
-            "en": "False: E being a root does not remove the directed cycle between A and C.",
-            "zh": "错误：E 是根节点并不能消除 A 与 C 之间的有向环。"
+            "en": "False: E being a root does not remove the directed cycle between A and C. Correct basis: P(E) is a valid root prior; the cycle is the actual flaw.",
+            "zh": "错误：E 是根节点并不能消除 A 与 C 之间的有向环。正确依据：P(E) 是合法的根节点先验，真正的问题是有向环。"
           }
         },
         {
@@ -3437,7 +3494,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "valid"
+      "stratum": "valid",
+      "level": "challenge"
     },
     {
       "id": "bn26-c-prior",
@@ -3496,7 +3554,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "prior"
+      "stratum": "prior",
+      "level": "exam"
     },
     {
       "id": "bn26-c-joint",
@@ -3555,7 +3614,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "exam"
     },
     {
       "id": "bn26-d-numerator",
@@ -3612,7 +3672,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "numerator"
+      "stratum": "numerator",
+      "level": "exam"
     },
     {
       "id": "bn26-d-denominator",
@@ -3671,7 +3732,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "denominator"
+      "stratum": "denominator",
+      "level": "exam"
     },
     {
       "id": "bn26-d-final",
@@ -3730,7 +3792,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "final"
+      "stratum": "final",
+      "level": "exam"
     },
     {
       "id": "bnr-21-a",
@@ -3761,16 +3824,16 @@ window.QUIZ_DATA = {
           "text": "The implied arcs include B→D and D→A, as claimed in the exam statement.",
           "correct": false,
           "why": {
-            "en": "False: B and D are not connected by any factor; P(D|C) only gives C→D.",
-            "zh": "错误：B 与 D 之间没有因子相连；P(D|C) 只给出 C→D。"
+            "en": "False: B and D are not connected by any factor; P(D|C) only gives C→D. Correct basis: No factor produces B→D or D→A.",
+            "zh": "错误：B 与 D 之间没有因子相连；P(D|C) 只给出 C→D。正确依据：没有任何因子产生 B→D 或 D→A。"
           }
         },
         {
           "text": "The product is a valid DAG because P(B) is a root factor.",
           "correct": false,
           "why": {
-            "en": "False: a root factor P(B) does not remove the cycle A→C→A.",
-            "zh": "错误：根因子 P(B) 不能消除 A→C→A 的环。"
+            "en": "False: a root factor P(B) does not remove the cycle A→C→A. Correct basis: No factor produces B→D or D→A.",
+            "zh": "错误：根因子 P(B) 不能消除 A→C→A 的环。正确依据：没有任何因子产生 B→D 或 D→A。"
           }
         }
       ],
@@ -3792,7 +3855,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Resit",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "challenge"
     },
     {
       "id": "bnr-21-b",
@@ -3854,7 +3918,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Resit",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "challenge"
     },
     {
       "id": "bnr-c-joint",
@@ -3913,7 +3978,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "exam"
     },
     {
       "id": "bnr-d-numerator",
@@ -3970,7 +4036,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "numerator"
+      "stratum": "numerator",
+      "level": "exam"
     },
     {
       "id": "bnr-d-final",
@@ -4027,7 +4094,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "final"
+      "stratum": "final",
+      "level": "exam"
     },
     {
       "id": "ext-bn-parents",
@@ -4050,16 +4118,16 @@ window.QUIZ_DATA = {
           "text": "All variables that appear anywhere earlier in the ordering.",
           "correct": false,
           "why": {
-            "en": "Non-parent ancestors are conditionally independent of X given the parents.",
-            "zh": "给定父母节点后，X 与其他祖先条件独立。"
+            "en": "Non-parent ancestors are conditionally independent of X given the parents. Correct basis: BN joint: P(X₁,…,Xₙ) = Πᵢ P(Xᵢ | Parents(Xᵢ)); each factor's conditioning set = incoming arcs.",
+            "zh": "给定父母节点后，X 与其他祖先条件独立。正确依据：BN 联合分布 = Πᵢ P(Xᵢ | Parents(Xᵢ))；每个因子的条件集就是该节点的入边来源。"
           }
         },
         {
           "text": "The variables that X points to with outgoing arrows.",
           "correct": false,
           "why": {
-            "en": "Those are X's children, not parents.",
-            "zh": "那是 X 的子节点，不是父母。"
+            "en": "Those are X's children, not parents. Correct basis: BN joint: P(X₁,…,Xₙ) = Πᵢ P(Xᵢ | Parents(Xᵢ)); each factor's conditioning set = incoming arcs.",
+            "zh": "那是 X 的子节点，不是父母。正确依据：BN 联合分布 = Πᵢ P(Xᵢ | Parents(Xᵢ))；每个因子的条件集就是该节点的入边来源。"
           }
         },
         {
@@ -4084,7 +4152,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-dag",
@@ -4141,7 +4210,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-cpt-sum",
@@ -4198,7 +4268,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-chain-rule",
@@ -4221,16 +4292,16 @@ window.QUIZ_DATA = {
           "text": "P(A) P(B) P(C)",
           "correct": false,
           "why": {
-            "en": "That assumes A, B, C are mutually independent.",
-            "zh": "这假设了 A、B、C 相互独立。"
+            "en": "That assumes A, B, C are mutually independent. Correct basis: Chain rule: P(A,B,C) = P(A) P(B|A) P(C|A,B). A BN drops some conditioning variables using independence encoded by missing arcs.",
+            "zh": "这假设了 A、B、C 相互独立。正确依据：链规则：P(A,B,C)=P(A)P(B|A)P(C|A,B)。BN 利用缺边所表达的独立性省略部分条件变量。"
           }
         },
         {
           "text": "P(A | B) P(B | C) P(C)",
           "correct": false,
           "why": {
-            "en": "That conditions on future / wrong variables and is not the chain rule.",
-            "zh": "条件集错乱，不是链规则。"
+            "en": "That conditions on future / wrong variables and is not the chain rule. Correct basis: Chain rule: P(A,B,C) = P(A) P(B|A) P(C|A,B). A BN drops some conditioning variables using independence encoded by missing arcs.",
+            "zh": "条件集错乱，不是链规则。正确依据：链规则：P(A,B,C)=P(A)P(B|A)P(C|A,B)。BN 利用缺边所表达的独立性省略部分条件变量。"
           }
         },
         {
@@ -4255,7 +4326,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-factor-to-arc",
@@ -4278,16 +4350,16 @@ window.QUIZ_DATA = {
           "text": "C → A and C → B",
           "correct": false,
           "why": {
-            "en": "This reverses parent/child direction.",
-            "zh": "把父母与子节点方向弄反了。"
+            "en": "This reverses parent/child direction. Correct basis: P(A), P(B) ⇒ A and B are roots; P(C|A,B) ⇒ parents(C) = {A,B}.",
+            "zh": "把父母与子节点方向弄反了。正确依据：P(A)、P(B) ⇒ A、B 为根；P(C|A,B) ⇒ parents(C)={A,B}。"
           }
         },
         {
           "text": "A → B and B → C",
           "correct": false,
           "why": {
-            "en": "There is no factor P(B | A), so A → B is not implied.",
-            "zh": "没有 P(B|A) 因子，因此不包含 A→B。"
+            "en": "There is no factor P(B | A), so A → B is not implied. Correct basis: P(A), P(B) ⇒ A and B are roots; P(C|A,B) ⇒ parents(C) = {A,B}.",
+            "zh": "没有 P(B|A) 因子，因此不包含 A→B。正确依据：P(A)、P(B) ⇒ A、B 为根；P(C|A,B) ⇒ parents(C)={A,B}。"
           }
         },
         {
@@ -4312,7 +4384,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "arc"
+      "stratum": "arc",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-independent-roots",
@@ -4351,8 +4424,8 @@ window.QUIZ_DATA = {
           "text": "No — because B and C have a direct edge between them.",
           "correct": false,
           "why": {
-            "en": "There is no direct edge between B and C; the dependence is indirect via A.",
-            "zh": "B 与 C 之间没有直接边，依赖是通过 A 间接产生的。"
+            "en": "There is no direct edge between B and C; the dependence is indirect via A. Correct basis: This is why P(A|B,C) needs BOTH P(B|A)P(C|A) and P(B|¬A)P(C|¬A).",
+            "zh": "B 与 C 之间没有直接边，依赖是通过 A 间接产生的。正确依据：这正是求 P(A|B,C) 时必须同时计算 A 与 ¬A 两项的原因。"
           }
         }
       ],
@@ -4371,7 +4444,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "conditional"
+      "stratum": "conditional",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-cond-indep",
@@ -4394,8 +4468,8 @@ window.QUIZ_DATA = {
           "text": "B ⫫ C unconditionally",
           "correct": false,
           "why": {
-            "en": "Without conditioning on A, the path is open, so B and C are dependent.",
-            "zh": "不给定 A 时通路畅通，B 与 C 相关。"
+            "en": "Without conditioning on A, the path is open, so B and C are dependent. Correct basis: Local Markov property / d-separation: B ← A → C is blocked when A is observed.",
+            "zh": "不给定 A 时通路畅通，B 与 C 相关。正确依据：局部马尔可夫性质 / d-分离：当 A 被观测时，B ← A → C 被阻断。"
           }
         },
         {
@@ -4428,7 +4502,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-topological",
@@ -4451,24 +4526,24 @@ window.QUIZ_DATA = {
           "text": "C, A, B, D, E",
           "correct": false,
           "why": {
-            "en": "C has parents A and B, so C cannot appear before them.",
-            "zh": "C 的父母是 A、B，不能排在它们之前。"
+            "en": "C has parents A and B, so C cannot appear before them. Correct basis: Every parent must appear before its children in a topological order; A,B → C → {D,E}.",
+            "zh": "C 的父母是 A、B，不能排在它们之前。正确依据：拓扑序要求父母先于子女；A,B → C → {D,E}，所以 A,B,C,D,E 合法。"
           }
         },
         {
           "text": "E, C, B, A, D",
           "correct": false,
           "why": {
-            "en": "E has parents B and C, so E cannot be first.",
-            "zh": "E 的父母是 B、C，不能排在最前。"
+            "en": "E has parents B and C, so E cannot be first. Correct basis: Every parent must appear before its children in a topological order; A,B → C → {D,E}.",
+            "zh": "E 的父母是 B、C，不能排在最前。正确依据：拓扑序要求父母先于子女；A,B → C → {D,E}，所以 A,B,C,D,E 合法。"
           }
         },
         {
           "text": "A, C, B, D, E",
           "correct": false,
           "why": {
-            "en": "C has parent B, so C cannot precede B.",
-            "zh": "C 的父母包含 B，不能先于 B。"
+            "en": "C has parent B, so C cannot precede B. Correct basis: Every parent must appear before its children in a topological order; A,B → C → {D,E}.",
+            "zh": "C 的父母包含 B，不能先于 B。正确依据：拓扑序要求父母先于子女；A,B → C → {D,E}，所以 A,B,C,D,E 合法。"
           }
         }
       ],
@@ -4485,7 +4560,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "valid"
+      "stratum": "valid",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-complement-factor",
@@ -4542,7 +4618,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-cond-formula",
@@ -4565,8 +4642,8 @@ window.QUIZ_DATA = {
           "text": "P(B, C) / P(A, B, C)",
           "correct": false,
           "why": {
-            "en": "That is the reciprocal, i.e. P(B,C | A).",
-            "zh": "这是倒数，即 P(B,C|A)。"
+            "en": "That is the reciprocal, i.e. P(B,C | A). Correct basis: P(A|B,C) = P(A,B,C)/P(B,C), where P(B,C) = Σ_A P(A,B,C).",
+            "zh": "这是倒数，即 P(B,C|A)。正确依据：P(A|B,C)=P(A,B,C)/P(B,C)，其中 P(B,C)=Σ_A P(A,B,C)。"
           }
         },
         {
@@ -4599,7 +4676,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-marginalise",
@@ -4638,8 +4716,8 @@ window.QUIZ_DATA = {
           "text": "Because the two joint probabilities must be multiplied to get the denominator.",
           "correct": false,
           "why": {
-            "en": "Marginalisation is addition over hidden variables, not multiplication.",
-            "zh": "边缘化是对隐变量求和，不是相乘。"
+            "en": "Marginalisation is addition over hidden variables, not multiplication. Correct basis: P(A | E) = P(A, E) / P(E), with P(E) = Σ_A P(A, E). For Boolean A there are exactly two terms.",
+            "zh": "边缘化是对隐变量求和，不是相乘。正确依据：P(A|E)=P(A,E)/P(E)，而 P(E)=Σ_A P(A,E)；布尔变量 A 恰好两项。"
           }
         }
       ],
@@ -4656,7 +4734,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "marginal"
+      "stratum": "marginal",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-num-factors",
@@ -4695,8 +4774,8 @@ window.QUIZ_DATA = {
           "text": "4 — only the non-root variables have factors.",
           "correct": false,
           "why": {
-            "en": "Root variables also have a factor: their prior P(Xᵢ).",
-            "zh": "根节点也有因子，即先验 P(Xᵢ)。"
+            "en": "Root variables also have a factor: their prior P(Xᵢ). Correct basis: P(X₁,…,X₅) = Πᵢ₌₁⁵ P(Xᵢ | Parents(Xᵢ)) → 5 factors (some are priors with empty parent set).",
+            "zh": "根节点也有因子，即先验 P(Xᵢ)。正确依据：P(X₁,…,X₅) = Πᵢ₌₁⁵ P(Xᵢ|Parents(Xᵢ)) → 5 个因子（根节点为空条件集的先验）。"
           }
         }
       ],
@@ -4713,7 +4792,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-prior-check",
@@ -4770,7 +4850,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "prior"
+      "stratum": "prior",
+      "level": "foundation"
     },
     {
       "id": "ext-bn-prior-BD",
@@ -4827,7 +4908,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "prior"
+      "stratum": "prior",
+      "level": "foundation"
     },
     {
       "id": "dl24-vanish-def",
@@ -4850,8 +4932,8 @@ window.QUIZ_DATA = {
           "text": "Gradients grow exponentially and overflow to NaN during back-propagation.",
           "correct": false,
           "why": {
-            "en": "That describes gradient explosion, the opposite phenomenon.",
-            "zh": "那是梯度爆炸，与梯度消失相反。"
+            "en": "That describes gradient explosion, the opposite phenomenon. Correct basis: Result: early layers learn extremely slowly or not at all.",
+            "zh": "那是梯度爆炸，与梯度消失相反。正确依据：结果：浅层（靠输入侧）几乎学不到东西。"
           }
         },
         {
@@ -4866,8 +4948,8 @@ window.QUIZ_DATA = {
           "text": "Weights in later layers are always larger than weights in earlier layers.",
           "correct": false,
           "why": {
-            "en": "Weight magnitude is not the definition; the issue is the size of ∂L/∂w.",
-            "zh": "问题在于 ∂L/∂w 的大小，而不是权重本身的数值大小。"
+            "en": "Weight magnitude is not the definition; the issue is the size of ∂L/∂w. Correct basis: Result: early layers learn extremely slowly or not at all.",
+            "zh": "问题在于 ∂L/∂w 的大小，而不是权重本身的数值大小。正确依据：结果：浅层（靠输入侧）几乎学不到东西。"
           }
         }
       ],
@@ -4886,7 +4968,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "vanish"
+      "stratum": "vanish",
+      "level": "exam"
     },
     {
       "id": "dl24-explode-def",
@@ -4909,8 +4992,8 @@ window.QUIZ_DATA = {
           "text": "Gradients shrink to zero before reaching early layers.",
           "correct": false,
           "why": {
-            "en": "That is gradient vanishing.",
-            "zh": "那是梯度消失。"
+            "en": "That is gradient vanishing. Correct basis: Chain rule product of >1 factors → |∂L/∂w| → ∞; parameters jump wildly or become NaN.",
+            "zh": "那是梯度消失。正确依据：链式法则中多个大于 1 的因子连乘 → |∂L/∂w| → ∞；参数剧烈跳变或出现 NaN。"
           }
         },
         {
@@ -4925,8 +5008,8 @@ window.QUIZ_DATA = {
           "text": "The optimiser skips batches with small loss.",
           "correct": false,
           "why": {
-            "en": "Optimisers do not skip batches based on small loss in this context.",
-            "zh": "优化器不会因为损失小就跳过批次。"
+            "en": "Optimisers do not skip batches based on small loss in this context. Correct basis: Chain rule product of >1 factors → |∂L/∂w| → ∞; parameters jump wildly or become NaN.",
+            "zh": "优化器不会因为损失小就跳过批次。正确依据：链式法则中多个大于 1 的因子连乘 → |∂L/∂w| → ∞；参数剧烈跳变或出现 NaN。"
           }
         }
       ],
@@ -4943,7 +5026,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "explod"
+      "stratum": "explod",
+      "level": "exam"
     },
     {
       "id": "dl24-vanish-fix",
@@ -5005,7 +5089,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "vanish"
+      "stratum": "vanish",
+      "level": "challenge"
     },
     {
       "id": "dl24-sigmoid-disadvantage",
@@ -5036,8 +5121,8 @@ window.QUIZ_DATA = {
           "text": "It is not differentiable anywhere.",
           "correct": false,
           "why": {
-            "en": "Sigmoid is smoothly differentiable everywhere.",
-            "zh": "sigmoid 处处光滑可导。"
+            "en": "Sigmoid is smoothly differentiable everywhere. Correct basis: σ'(z) = σ(z)(1−σ(z)) ≤ 0.25, so deep chains of sigmoid shrink gradients; outputs in (0,1) also shift the mean positive, slowing convergence.",
+            "zh": "sigmoid 处处光滑可导。正确依据：σ'(z)=σ(z)(1−σ(z)) ≤ 0.25，多层连乘迅速衰减；且输出在 (0,1) 不以 0 为中心，会使后续层输入均值偏正。"
           }
         },
         {
@@ -5062,7 +5147,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "exam"
     },
     {
       "id": "dl24-tanh-disadvantage",
@@ -5119,7 +5205,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "exam"
     },
     {
       "id": "dl24-relu-advantage",
@@ -5176,7 +5263,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "dl24-nonlinear-necessary",
@@ -5215,8 +5303,8 @@ window.QUIZ_DATA = {
           "text": "Because linear layers cannot be differentiated.",
           "correct": false,
           "why": {
-            "en": "Linear layers are trivially differentiable — that is not the issue.",
-            "zh": "线性层非常容易求导，这不是原因。"
+            "en": "Linear layers are trivially differentiable — that is not the issue. Correct basis: Non-linear activations let networks approximate arbitrary continuous functions on compact domains.",
+            "zh": "线性层非常容易求导，这不是原因。正确依据：非线性激活赋予网络逼近复杂函数的能力。"
           }
         }
       ],
@@ -5235,7 +5323,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "nonlinear"
+      "stratum": "nonlinear",
+      "level": "exam"
     },
     {
       "id": "dl26-pytorch-mode",
@@ -5297,7 +5386,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "challenge"
     },
     {
       "id": "dl26-pytorch-zerograd",
@@ -5320,8 +5410,8 @@ window.QUIZ_DATA = {
           "text": "`model.eval()` — to freeze BatchNorm.",
           "correct": false,
           "why": {
-            "en": "`model.eval()` is the mistake to remove, not to add.",
-            "zh": "`model.eval()` 正是应删去的错误调用。"
+            "en": "`model.eval()` is the mistake to remove, not to add. Correct basis: Correct loop: model.train() → output = model(data) → loss = criterion(...) → optimizer.zero_grad() → loss.backward() → optimizer.step().",
+            "zh": "`model.eval()` 正是应删去的错误调用。正确依据：正确循环：model.train() → 前向 → 计算 loss → optimizer.zero_grad() → loss.backward() → optimizer.step()。"
           }
         },
         {
@@ -5336,8 +5426,8 @@ window.QUIZ_DATA = {
           "text": "`loss.detach()` — to detach the computation graph.",
           "correct": false,
           "why": {
-            "en": "`loss.detach()` would remove the graph needed by `loss.backward()`.",
-            "zh": "`loss.detach()` 会切断反向传播所需的计算图。"
+            "en": "`loss.detach()` would remove the graph needed by `loss.backward()`. Correct basis: Correct loop: model.train() → output = model(data) → loss = criterion(...) → optimizer.zero_grad() → loss.backward() → optimizer.step().",
+            "zh": "`loss.detach()` 会切断反向传播所需的计算图。正确依据：正确循环：model.train() → 前向 → 计算 loss → optimizer.zero_grad() → loss.backward() → optimizer.step()。"
           }
         }
       ],
@@ -5354,7 +5444,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "challenge"
     },
     {
       "id": "dl26-impact-eval",
@@ -5416,7 +5507,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "eval"
+      "stratum": "eval",
+      "level": "challenge"
     },
     {
       "id": "dl26-impact-nograd",
@@ -5439,24 +5531,24 @@ window.QUIZ_DATA = {
           "text": "The model stays permanently in evaluation mode.",
           "correct": false,
           "why": {
-            "en": "Mode is controlled by `train()`/`eval()`, not `zero_grad()`.",
-            "zh": "模式由 `train()`/`eval()` 控制，与 `zero_grad()` 无关。"
+            "en": "Mode is controlled by `train()`/`eval()`, not `zero_grad()`. Correct basis: Without zero_grad: grad_t = Σ_{k≤t} ∇L_k instead of ∇L_t → effective step size grows with iteration count → oscillation/divergence.",
+            "zh": "模式由 `train()`/`eval()` 控制，与 `zero_grad()` 无关。正确依据：不清零：grad_t = Σ_{k≤t} ∇L_k，而非 ∇L_t → 有效步长随迭代增长 → 震荡或发散。"
           }
         },
         {
           "text": "Each batch's gradient is silently divided by the batch size.",
           "correct": false,
           "why": {
-            "en": "No automatic division occurs.",
-            "zh": "不会自动除以 batch size。"
+            "en": "No automatic division occurs. Correct basis: Without zero_grad: grad_t = Σ_{k≤t} ∇L_k instead of ∇L_t → effective step size grows with iteration count → oscillation/divergence.",
+            "zh": "不会自动除以 batch size。正确依据：不清零：grad_t = Σ_{k≤t} ∇L_k，而非 ∇L_t → 有效步长随迭代增长 → 震荡或发散。"
           }
         },
         {
           "text": "The loss function stops being differentiable.",
           "correct": false,
           "why": {
-            "en": "Differentiability of the loss is unaffected.",
-            "zh": "损失函数的可导性不受影响。"
+            "en": "Differentiability of the loss is unaffected. Correct basis: Without zero_grad: grad_t = Σ_{k≤t} ∇L_k instead of ∇L_t → effective step size grows with iteration count → oscillation/divergence.",
+            "zh": "损失函数的可导性不受影响。正确依据：不清零：grad_t = Σ_{k≤t} ∇L_k，而非 ∇L_t → 有效步长随迭代增长 → 震荡或发散。"
           }
         }
       ],
@@ -5473,7 +5565,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "optim"
+      "stratum": "optim",
+      "level": "challenge"
     },
     {
       "id": "dl26-relu-vs-sigmoid",
@@ -5512,8 +5605,8 @@ window.QUIZ_DATA = {
           "text": "ReLU eliminates the need for an optimiser.",
           "correct": false,
           "why": {
-            "en": "An optimiser is still required to update weights.",
-            "zh": "仍然需要优化器来更新权重。"
+            "en": "An optimiser is still required to update weights. Correct basis: Two common reasons: (1) no positive-side saturation → mitigates vanishing gradients; (2) sparse activation & cheap max(0,z) computation.",
+            "zh": "仍然需要优化器来更新权重。正确依据：两个常见理由：(1) 正半轴不饱和，缓解梯度消失；(2) 稀疏激活且 max(0,z) 计算简单。"
           }
         }
       ],
@@ -5530,7 +5623,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "dl26-optimizer-role",
@@ -5553,24 +5647,24 @@ window.QUIZ_DATA = {
           "text": "It computes the forward-pass activations of each layer.",
           "correct": false,
           "why": {
-            "en": "Forward activations come from the model's layers.",
-            "zh": "前向激活由网络层计算。"
+            "en": "Forward activations come from the model's layers. Correct basis: Optimiser: θ ← θ − η·(update direction derived from ∇L). Common examples: SGD (with momentum), Adam, RMSprop.",
+            "zh": "前向激活由网络层计算。正确依据：优化器：θ ← θ − η·(由 ∇L 得到的更新方向)。常见例子：SGD（带动量）、Adam、RMSprop。"
           }
         },
         {
           "text": "It loads and shuffles the dataset into mini-batches.",
           "correct": false,
           "why": {
-            "en": "Data loading/shuffling is done by the DataLoader.",
-            "zh": "数据加载与打乱由 DataLoader 完成。"
+            "en": "Data loading/shuffling is done by the DataLoader. Correct basis: Optimiser: θ ← θ − η·(update direction derived from ∇L). Common examples: SGD (with momentum), Adam, RMSprop.",
+            "zh": "数据加载与打乱由 DataLoader 完成。正确依据：优化器：θ ← θ − η·(由 ∇L 得到的更新方向)。常见例子：SGD（带动量）、Adam、RMSprop。"
           }
         },
         {
           "text": "It evaluates the final model on the test set.",
           "correct": false,
           "why": {
-            "en": "Test evaluation does not update parameters.",
-            "zh": "测试评估不更新参数。"
+            "en": "Test evaluation does not update parameters. Correct basis: Optimiser: θ ← θ − η·(update direction derived from ∇L). Common examples: SGD (with momentum), Adam, RMSprop.",
+            "zh": "测试评估不更新参数。正确依据：优化器：θ ← θ − η·(由 ∇L 得到的更新方向)。常见例子：SGD（带动量）、Adam、RMSprop。"
           }
         }
       ],
@@ -5587,7 +5681,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "optim"
+      "stratum": "optim",
+      "level": "exam"
     },
     {
       "id": "dl26-sgd-vs-adam",
@@ -5610,24 +5705,24 @@ window.QUIZ_DATA = {
           "text": "SGD never uses gradients; Adam does.",
           "correct": false,
           "why": {
-            "en": "Both are gradient-based optimisers.",
-            "zh": "两者都是基于梯度的优化器。"
+            "en": "Both are gradient-based optimisers. Correct basis: SGD: θ ← θ − η∇L (or with momentum). Adam: per-parameter adaptive step using m̂/(√v̂ + ε), combining momentum and RMSProp.",
+            "zh": "两者都是基于梯度的优化器。正确依据：SGD：θ ← θ − η∇L（可加动量）；Adam：利用 m̂/(√v̂+ε) 为每个参数自适应缩放步长，兼具动量与 RMSProp。"
           }
         },
         {
           "text": "Adam is always guaranteed to find the global minimum; SGD is not.",
           "correct": false,
           "why": {
-            "en": "Neither guarantees a global optimum on non-convex deep networks.",
-            "zh": "在非凸深度网络上二者都不保证全局最优。"
+            "en": "Neither guarantees a global optimum on non-convex deep networks. Correct basis: SGD: θ ← θ − η∇L (or with momentum). Adam: per-parameter adaptive step using m̂/(√v̂ + ε), combining momentum and RMSProp.",
+            "zh": "在非凸深度网络上二者都不保证全局最优。正确依据：SGD：θ ← θ − η∇L（可加动量）；Adam：利用 m̂/(√v̂+ε) 为每个参数自适应缩放步长，兼具动量与 RMSProp。"
           }
         },
         {
           "text": "SGD can only be used with ReLU, Adam only with sigmoid.",
           "correct": false,
           "why": {
-            "en": "Optimiser choice is independent of activation function.",
-            "zh": "优化器与激活函数的选择相互独立。"
+            "en": "Optimiser choice is independent of activation function. Correct basis: SGD: θ ← θ − η∇L (or with momentum). Adam: per-parameter adaptive step using m̂/(√v̂ + ε), combining momentum and RMSProp.",
+            "zh": "优化器与激活函数的选择相互独立。正确依据：SGD：θ ← θ − η∇L（可加动量）；Adam：利用 m̂/(√v̂+ε) 为每个参数自适应缩放步长，兼具动量与 RMSProp。"
           }
         }
       ],
@@ -5644,7 +5739,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "exam"
     },
     {
       "id": "dlr-recursion-blank",
@@ -5667,8 +5763,8 @@ window.QUIZ_DATA = {
           "text": "`my_sum(lst)`",
           "correct": false,
           "why": {
-            "en": "`my_sum(lst)` repeats the same call forever (infinite recursion).",
-            "zh": "`my_sum(lst)` 参数不变，会无限递归。"
+            "en": "`my_sum(lst)` repeats the same call forever (infinite recursion). Correct basis: Recursive case: `return lst[0] + my_sum(lst[1:])` reduces the problem size by one element each call.",
+            "zh": "`my_sum(lst)` 参数不变，会无限递归。正确依据：递归情形：`return lst[0] + my_sum(lst[1:])`，每次问题规模减 1。"
           }
         },
         {
@@ -5703,7 +5799,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "recursion"
+      "stratum": "recursion",
+      "level": "challenge"
     },
     {
       "id": "dlr-recursion-role",
@@ -5726,16 +5823,16 @@ window.QUIZ_DATA = {
           "text": "It stores all elements in a hash table to avoid repeated work.",
           "correct": false,
           "why": {
-            "en": "No hash table is used.",
-            "zh": "没有使用哈希表。"
+            "en": "No hash table is used. Correct basis: Each recursive call must move strictly toward the base case to avoid infinite recursion.",
+            "zh": "没有使用哈希表。正确依据：每次递归必须逼近基准情形，否则会无限递归。"
           }
         },
         {
           "text": "It loops with a while statement over indices from the end.",
           "correct": false,
           "why": {
-            "en": "There is no while loop; recursion replaces explicit iteration.",
-            "zh": "函数中没有 while 循环，而是用递归代替显式迭代。"
+            "en": "There is no while loop; recursion replaces explicit iteration. Correct basis: Each recursive call must move strictly toward the base case to avoid infinite recursion.",
+            "zh": "函数中没有 while 循环，而是用递归代替显式迭代。正确依据：每次递归必须逼近基准情形，否则会无限递归。"
           }
         },
         {
@@ -5762,7 +5859,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "recursion"
+      "stratum": "recursion",
+      "level": "challenge"
     },
     {
       "id": "dlr-pytorch-mistake",
@@ -5785,16 +5883,16 @@ window.QUIZ_DATA = {
           "text": "`model.eval()` after `optimizer.step()`",
           "correct": false,
           "why": {
-            "en": "`model.eval()` would put the model in inference mode during training.",
-            "zh": "训练中调用 `model.eval()` 会切到评估模式。"
+            "en": "`model.eval()` would put the model in inference mode during training. Correct basis: Correct: model.train() → forward → loss → optimizer.zero_grad() → loss.backward() → optimizer.step().",
+            "zh": "训练中调用 `model.eval()` 会切到评估模式。正确依据：正确流程：model.train() → 前向 → loss → optimizer.zero_grad() → loss.backward() → optimizer.step()。"
           }
         },
         {
           "text": "`loss.detach()` before `loss.backward()`",
           "correct": false,
           "why": {
-            "en": "Detaching the loss would break back-propagation.",
-            "zh": "detach loss 会切断反向传播。"
+            "en": "Detaching the loss would break back-propagation. Correct basis: Correct: model.train() → forward → loss → optimizer.zero_grad() → loss.backward() → optimizer.step().",
+            "zh": "detach loss 会切断反向传播。正确依据：正确流程：model.train() → 前向 → loss → optimizer.zero_grad() → loss.backward() → optimizer.step()。"
           }
         },
         {
@@ -5819,7 +5917,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "challenge"
     },
     {
       "id": "dlr-pytorch-consequence",
@@ -5842,24 +5941,24 @@ window.QUIZ_DATA = {
           "text": "Nothing changes — PyTorch automatically resets `.grad` each batch.",
           "correct": false,
           "why": {
-            "en": "PyTorch deliberately accumulates gradients; `zero_grad()` is required.",
-            "zh": "PyTorch 刻意保留梯度累加，必须显式 `zero_grad()`。"
+            "en": "PyTorch deliberately accumulates gradients; `zero_grad()` is required. Correct basis: Without clearing, g_t = ∇L_t + ∇L_{t−1} + … + ∇L₁, so step sizes grow and the optimiser overshoots minima.",
+            "zh": "PyTorch 刻意保留梯度累加，必须显式 `zero_grad()`。正确依据：不清零时 g_t = ∇L_t + … + ∇L₁，步长不断变大，容易越过极小值。"
           }
         },
         {
           "text": "The model switches to evaluation mode automatically.",
           "correct": false,
           "why": {
-            "en": "Mode only changes via `train()`/`eval()`.",
-            "zh": "模式只能通过 `train()`/`eval()` 切换。"
+            "en": "Mode only changes via `train()`/`eval()`. Correct basis: Without clearing, g_t = ∇L_t + ∇L_{t−1} + … + ∇L₁, so step sizes grow and the optimiser overshoots minima.",
+            "zh": "模式只能通过 `train()`/`eval()` 切换。正确依据：不清零时 g_t = ∇L_t + … + ∇L₁，步长不断变大，容易越过极小值。"
           }
         },
         {
           "text": "The loss gradient becomes exactly zero.",
           "correct": false,
           "why": {
-            "en": "Gradients grow rather than vanish here.",
-            "zh": "此处梯度是越累越大，而非归零。"
+            "en": "Gradients grow rather than vanish here. Correct basis: Without clearing, g_t = ∇L_t + ∇L_{t−1} + … + ∇L₁, so step sizes grow and the optimiser overshoots minima.",
+            "zh": "此处梯度是越累越大，而非归零。正确依据：不清零时 g_t = ∇L_t + … + ∇L₁，步长不断变大，容易越过极小值。"
           }
         }
       ],
@@ -5876,7 +5975,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "challenge"
     },
     {
       "id": "dlr-local-min",
@@ -5899,8 +5999,8 @@ window.QUIZ_DATA = {
           "text": "The lowest loss value achievable anywhere in the entire parameter space.",
           "correct": false,
           "why": {
-            "en": "That is the definition of the global minimum.",
-            "zh": "那是全局极小值的定义。"
+            "en": "That is the definition of the global minimum. Correct basis: Local: lowest in a neighbourhood. Global: lowest everywhere. Non-convex deep networks have many local minima and saddle points.",
+            "zh": "那是全局极小值的定义。正确依据：局部：邻域内最低；全局：全域最低。非凸深度网络存在大量局部极小值与鞍点。"
           }
         },
         {
@@ -5915,8 +6015,8 @@ window.QUIZ_DATA = {
           "text": "A training batch with the smallest number of samples.",
           "correct": false,
           "why": {
-            "en": "Batch size is unrelated to the loss landscape.",
-            "zh": "批次大小与损失曲面的极值无关。"
+            "en": "Batch size is unrelated to the loss landscape. Correct basis: Local: lowest in a neighbourhood. Global: lowest everywhere. Non-convex deep networks have many local minima and saddle points.",
+            "zh": "批次大小与损失曲面的极值无关。正确依据：局部：邻域内最低；全局：全域最低。非凸深度网络存在大量局部极小值与鞍点。"
           }
         }
       ],
@@ -5933,7 +6033,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "local-min"
+      "stratum": "local-min",
+      "level": "exam"
     },
     {
       "id": "dlr-local-min-problem",
@@ -5964,16 +6065,16 @@ window.QUIZ_DATA = {
           "text": "Because they always cause gradients to explode to infinity.",
           "correct": false,
           "why": {
-            "en": "Exploding gradients are a separate phenomenon.",
-            "zh": "梯度爆炸是另一种现象。"
+            "en": "Exploding gradients are a separate phenomenon. Correct basis: At a local minimum ∇L = 0 ⇒ θ stops changing ⇒ training converges to a possibly suboptimal solution.",
+            "zh": "梯度爆炸是另一种现象。正确依据：局部极小值处 ∇L=0 ⇒ 参数不再更新 ⇒ 可能收敛到较差的解。"
           }
         },
         {
           "text": "Because they prevent the data loader from shuffling batches.",
           "correct": false,
           "why": {
-            "en": "Data loading is independent of the optimiser's landscape.",
-            "zh": "数据打乱与损失曲面无关。"
+            "en": "Data loading is independent of the optimiser's landscape. Correct basis: At a local minimum ∇L = 0 ⇒ θ stops changing ⇒ training converges to a possibly suboptimal solution.",
+            "zh": "数据打乱与损失曲面无关。正确依据：局部极小值处 ∇L=0 ⇒ 参数不再更新 ⇒ 可能收敛到较差的解。"
           }
         }
       ],
@@ -5990,7 +6091,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "local-min"
+      "stratum": "local-min",
+      "level": "exam"
     },
     {
       "id": "dlr-local-min-escape",
@@ -6052,7 +6154,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Resit",
-      "stratum": "local-min"
+      "stratum": "local-min",
+      "level": "challenge"
     },
     {
       "id": "dlr-sgd-def",
@@ -6075,24 +6178,24 @@ window.QUIZ_DATA = {
           "text": "Gradient descent that always uses the entire dataset for every single update.",
           "correct": false,
           "why": {
-            "en": "Using the full dataset every step is vanilla/batch gradient descent.",
-            "zh": "每次用全数据集是批量（vanilla）梯度下降。"
+            "en": "Using the full dataset every step is vanilla/batch gradient descent. Correct basis: Batch GD: θ ← θ − η·(1/N)Σᵢ∇Lᵢ(θ). SGD (mini-batch B): θ ← θ − η·(1/|B|)Σ_{i∈B}∇Lᵢ(θ).",
+            "zh": "每次用全数据集是批量（vanilla）梯度下降。正确依据：批量梯度下降：θ ← θ − η·(1/N)Σ∇Lᵢ；SGD：θ ← θ − η·(1/|B|)Σ_{i∈B}∇Lᵢ。"
           }
         },
         {
           "text": "A method that computes gradients without a loss function.",
           "correct": false,
           "why": {
-            "en": "SGD still needs a differentiable loss.",
-            "zh": "SGD 仍需要可导的损失函数。"
+            "en": "SGD still needs a differentiable loss. Correct basis: Batch GD: θ ← θ − η·(1/N)Σᵢ∇Lᵢ(θ). SGD (mini-batch B): θ ← θ − η·(1/|B|)Σ_{i∈B}∇Lᵢ(θ).",
+            "zh": "SGD 仍需要可导的损失函数。正确依据：批量梯度下降：θ ← θ − η·(1/N)Σ∇Lᵢ；SGD：θ ← θ − η·(1/|B|)Σ_{i∈B}∇Lᵢ。"
           }
         },
         {
           "text": "An optimiser that requires no learning rate.",
           "correct": false,
           "why": {
-            "en": "SGD still has a learning rate η.",
-            "zh": "SGD 仍需要学习率 η。"
+            "en": "SGD still has a learning rate η. Correct basis: Batch GD: θ ← θ − η·(1/N)Σᵢ∇Lᵢ(θ). SGD (mini-batch B): θ ← θ − η·(1/|B|)Σ_{i∈B}∇Lᵢ(θ).",
+            "zh": "SGD 仍需要学习率 η。正确依据：批量梯度下降：θ ← θ − η·(1/N)Σ∇Lᵢ；SGD：θ ← θ − η·(1/|B|)Σ_{i∈B}∇Lᵢ。"
           }
         }
       ],
@@ -6109,7 +6212,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "exam"
     },
     {
       "id": "dlr-sgd-vs-gd",
@@ -6140,16 +6244,16 @@ window.QUIZ_DATA = {
           "text": "Because it needs no learning-rate tuning whatsoever.",
           "correct": false,
           "why": {
-            "en": "SGD still requires choosing a learning rate (and often a schedule).",
-            "zh": "SGD 仍需设置学习率（常配合学习率调度）。"
+            "en": "SGD still requires choosing a learning rate (and often a schedule). Correct basis: Cost per update: O(N) for full-batch vs O(|B|) for mini-batch SGD; noise helps leave shallow minima/saddles.",
+            "zh": "SGD 仍需设置学习率（常配合学习率调度）。正确依据：单步开销：全批量 O(N)，小批量 SGD O(|B|)；噪声有助于离开浅极小值与鞍点。"
           }
         },
         {
           "text": "Because it never uses any training examples twice.",
           "correct": false,
           "why": {
-            "en": "Multiple epochs reuse examples.",
-            "zh": "多轮训练会多次使用样本。"
+            "en": "Multiple epochs reuse examples. Correct basis: Cost per update: O(N) for full-batch vs O(|B|) for mini-batch SGD; noise helps leave shallow minima/saddles.",
+            "zh": "多轮训练会多次使用样本。正确依据：单步开销：全批量 O(N)，小批量 SGD O(|B|)；噪声有助于离开浅极小值与鞍点。"
           }
         }
       ],
@@ -6166,7 +6270,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "exam"
     },
     {
       "id": "ext-dl-sigmoid-deriv",
@@ -6223,7 +6328,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-tanh-deriv",
@@ -6280,7 +6386,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "tanh"
+      "stratum": "tanh",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-relu-deriv",
@@ -6337,7 +6444,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-dead-relu",
@@ -6394,7 +6502,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-grad-clip",
@@ -6425,16 +6534,16 @@ window.QUIZ_DATA = {
           "text": "It replaces the loss function with mean squared error.",
           "correct": false,
           "why": {
-            "en": "The loss depends on the task, not on clipping.",
-            "zh": "损失函数由任务决定，与裁剪无关。"
+            "en": "The loss depends on the task, not on clipping. Correct basis: Common forms: value clipping (clip each component to [−τ, τ]) or norm clipping (g ← g·min(1, τ/‖g‖)).",
+            "zh": "损失函数由任务决定，与裁剪无关。正确依据：常见形式：按值裁剪到 [−τ,τ]，或按范数裁剪 g ← g·min(1, τ/‖g‖)。"
           }
         },
         {
           "text": "It removes all non-linear activations from the network.",
           "correct": false,
           "why": {
-            "en": "Removing activations would destroy non-linearity.",
-            "zh": "去掉激活会破坏非线性。"
+            "en": "Removing activations would destroy non-linearity. Correct basis: Common forms: value clipping (clip each component to [−τ, τ]) or norm clipping (g ← g·min(1, τ/‖g‖)).",
+            "zh": "去掉激活会破坏非线性。正确依据：常见形式：按值裁剪到 [−τ,τ]，或按范数裁剪 g ← g·min(1, τ/‖g‖)。"
           }
         }
       ],
@@ -6451,7 +6560,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-batchnorm",
@@ -6474,16 +6584,16 @@ window.QUIZ_DATA = {
           "text": "It guarantees the global minimum is found in one epoch.",
           "correct": false,
           "why": {
-            "en": "No method guarantees a global minimum in one epoch.",
-            "zh": "没有方法能保证一个 epoch 找到全局最优。"
+            "en": "No method guarantees a global minimum in one epoch. Correct basis: Train mode: uses current batch statistics and updates running mean/variance; eval mode: uses the frozen running statistics.",
+            "zh": "没有方法能保证一个 epoch 找到全局最优。正确依据：训练模式：使用当前批次统计并更新运行均值/方差；评估模式：使用冻结的运行统计量。"
           }
         },
         {
           "text": "It removes the need for a differentiable loss function.",
           "correct": false,
           "why": {
-            "en": "A differentiable loss is still essential.",
-            "zh": "可导损失仍是必需的。"
+            "en": "A differentiable loss is still essential. Correct basis: Train mode: uses current batch statistics and updates running mean/variance; eval mode: uses the frozen running statistics.",
+            "zh": "可导损失仍是必需的。正确依据：训练模式：使用当前批次统计并更新运行均值/方差；评估模式：使用冻结的运行统计量。"
           }
         },
         {
@@ -6508,7 +6618,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "batchnorm"
+      "stratum": "batchnorm",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-residual",
@@ -6539,16 +6650,16 @@ window.QUIZ_DATA = {
           "text": "They replace all convolutions with pooling.",
           "correct": false,
           "why": {
-            "en": "They are independent of pooling/convolution choices.",
-            "zh": "与池化/卷积的替换无关。"
+            "en": "They are independent of pooling/convolution choices. Correct basis: Residual block: y = F(x) + x ⇒ ∂L/∂x = (∂L/∂y)(I + ∂F/∂x), so gradient includes a direct identity term.",
+            "zh": "与池化/卷积的替换无关。正确依据：残差块 y = F(x) + x ⇒ ∂L/∂x = (∂L/∂y)(I + ∂F/∂x)，含直接恒等梯度通路。"
           }
         },
         {
           "text": "They force every activation to be sigmoid.",
           "correct": false,
           "why": {
-            "en": "Residual networks commonly use ReLU, not sigmoid.",
-            "zh": "残差网络常用 ReLU，而非强制 sigmoid。"
+            "en": "Residual networks commonly use ReLU, not sigmoid. Correct basis: Residual block: y = F(x) + x ⇒ ∂L/∂x = (∂L/∂y)(I + ∂F/∂x), so gradient includes a direct identity term.",
+            "zh": "残差网络常用 ReLU，而非强制 sigmoid。正确依据：残差块 y = F(x) + x ⇒ ∂L/∂x = (∂L/∂y)(I + ∂F/∂x)，含直接恒等梯度通路。"
           }
         }
       ],
@@ -6565,7 +6676,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-init",
@@ -6588,24 +6700,24 @@ window.QUIZ_DATA = {
           "text": "It makes the optimisation problem convex.",
           "correct": false,
           "why": {
-            "en": "Initialisation does not make a non-convex deep network convex.",
-            "zh": "初始化不会让非凸深度网络变凸。"
+            "en": "Initialisation does not make a non-convex deep network convex. Correct basis: Variance-preserving init: Xavier ≈ 1/n_in (linear/tanh); He ≈ 2/n_in (ReLU).",
+            "zh": "初始化不会让非凸深度网络变凸。正确依据：保持方差的初始化：Xavier ≈ 1/n_in（tanh/线性）；He ≈ 2/n_in（ReLU）。"
           }
         },
         {
           "text": "It removes the need to compute gradients.",
           "correct": false,
           "why": {
-            "en": "Gradients are still required.",
-            "zh": "仍需计算梯度。"
+            "en": "Gradients are still required. Correct basis: Variance-preserving init: Xavier ≈ 1/n_in (linear/tanh); He ≈ 2/n_in (ReLU).",
+            "zh": "仍需计算梯度。正确依据：保持方差的初始化：Xavier ≈ 1/n_in（tanh/线性）；He ≈ 2/n_in（ReLU）。"
           }
         },
         {
           "text": "It guarantees zero training loss after the first step.",
           "correct": false,
           "why": {
-            "en": "No initialisation guarantees zero loss in one step.",
-            "zh": "没有任何初始化能保证一步损失归零。"
+            "en": "No initialisation guarantees zero loss in one step. Correct basis: Variance-preserving init: Xavier ≈ 1/n_in (linear/tanh); He ≈ 2/n_in (ReLU).",
+            "zh": "没有任何初始化能保证一步损失归零。正确依据：保持方差的初始化：Xavier ≈ 1/n_in（tanh/线性）；He ≈ 2/n_in（ReLU）。"
           }
         }
       ],
@@ -6622,7 +6734,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-model-eval",
@@ -6645,24 +6758,24 @@ window.QUIZ_DATA = {
           "text": "Convolutions are disabled in eval mode.",
           "correct": false,
           "why": {
-            "en": "Convolutions run in both modes.",
-            "zh": "卷积在两种模式下都正常运行。"
+            "en": "Convolutions run in both modes. Correct basis: Always call model.train() before training and model.eval() (with torch.no_grad()) for evaluation/testing.",
+            "zh": "卷积在两种模式下都正常运行。正确依据：训练前调用 model.train()，评估/测试时调用 model.eval()（通常配合 torch.no_grad()）。"
           }
         },
         {
           "text": "Linear layers stop computing gradients in eval mode.",
           "correct": false,
           "why": {
-            "en": "Linear layers still run (eval mode does not by itself disable autograd).",
-            "zh": "线性层仍会执行（eval 本身不关闭 autograd）。"
+            "en": "Linear layers still run (eval mode does not by itself disable autograd). Correct basis: Always call model.train() before training and model.eval() (with torch.no_grad()) for evaluation/testing.",
+            "zh": "线性层仍会执行（eval 本身不关闭 autograd）。正确依据：训练前调用 model.train()，评估/测试时调用 model.eval()（通常配合 torch.no_grad()）。"
           }
         },
         {
           "text": "Only the optimiser changes; the model is identical.",
           "correct": false,
           "why": {
-            "en": "The model's behaviour genuinely changes via Dropout/BatchNorm.",
-            "zh": "Dropout/BatchNorm 使模型在两种模式下的行为确实不同。"
+            "en": "The model's behaviour genuinely changes via Dropout/BatchNorm. Correct basis: Always call model.train() before training and model.eval() (with torch.no_grad()) for evaluation/testing.",
+            "zh": "Dropout/BatchNorm 使模型在两种模式下的行为确实不同。正确依据：训练前调用 model.train()，评估/测试时调用 model.eval()（通常配合 torch.no_grad()）。"
           }
         }
       ],
@@ -6679,7 +6792,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-lr-too-large",
@@ -6702,24 +6816,24 @@ window.QUIZ_DATA = {
           "text": "Training converges more smoothly and always reaches the global optimum.",
           "correct": false,
           "why": {
-            "en": "A huge learning rate destabilises rather than improves convergence.",
-            "zh": "学习率过大会破坏收敛，不会更稳。"
+            "en": "A huge learning rate destabilises rather than improves convergence. Correct basis: Too small η ⇒ slow convergence / stuck; too large η ⇒ oscillation or divergence. Hence LR schedules and adaptive optimisers.",
+            "zh": "学习率过大会破坏收敛，不会更稳。正确依据：η 太小收敛慢或卡住，太大则震荡发散；因此需要学习率调度和自适应优化器。"
           }
         },
         {
           "text": "Gradients become exactly zero everywhere.",
           "correct": false,
           "why": {
-            "en": "It affects step size, not whether gradients are zero.",
-            "zh": "学习率影响步长，不决定梯度是否为零。"
+            "en": "It affects step size, not whether gradients are zero. Correct basis: Too small η ⇒ slow convergence / stuck; too large η ⇒ oscillation or divergence. Hence LR schedules and adaptive optimisers.",
+            "zh": "学习率影响步长，不决定梯度是否为零。正确依据：η 太小收敛慢或卡住，太大则震荡发散；因此需要学习率调度和自适应优化器。"
           }
         },
         {
           "text": "The number of model parameters decreases.",
           "correct": false,
           "why": {
-            "en": "Learning rate does not change the parameter count.",
-            "zh": "学习率不会改变参数数量。"
+            "en": "Learning rate does not change the parameter count. Correct basis: Too small η ⇒ slow convergence / stuck; too large η ⇒ oscillation or divergence. Hence LR schedules and adaptive optimisers.",
+            "zh": "学习率不会改变参数数量。正确依据：η 太小收敛慢或卡住，太大则震荡发散；因此需要学习率调度和自适应优化器。"
           }
         }
       ],
@@ -6736,7 +6850,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-momentum",
@@ -6767,16 +6882,16 @@ window.QUIZ_DATA = {
           "text": "It guarantees the loss is convex.",
           "correct": false,
           "why": {
-            "en": "It does not change the loss landscape's convexity.",
-            "zh": "不会改变损失函数的凸性。"
+            "en": "It does not change the loss landscape's convexity. Correct basis: v_t = βv_{t−1} + g_t; θ ← θ − ηv_t (typical β ≈ 0.9).",
+            "zh": "不会改变损失函数的凸性。正确依据：v_t = βv_{t−1} + g_t；θ ← θ − ηv_t（β 常取 0.9）。"
           }
         },
         {
           "text": "It removes the need for back-propagation.",
           "correct": false,
           "why": {
-            "en": "Back-propagation is still how ∇L_t is obtained.",
-            "zh": "仍需要反向传播来得到 ∇L_t。"
+            "en": "Back-propagation is still how ∇L_t is obtained. Correct basis: v_t = βv_{t−1} + g_t; θ ← θ − ηv_t (typical β ≈ 0.9).",
+            "zh": "仍需要反向传播来得到 ∇L_t。正确依据：v_t = βv_{t−1} + g_t；θ ← θ − ηv_t（β 常取 0.9）。"
           }
         }
       ],
@@ -6793,7 +6908,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-recursion-base",
@@ -6824,8 +6940,8 @@ window.QUIZ_DATA = {
           "text": "To convert the function into an iterative loop automatically.",
           "correct": false,
           "why": {
-            "en": "Recursion is not automatically converted into a loop.",
-            "zh": "递归不会自动转为循环。"
+            "en": "Recursion is not automatically converted into a loop. Correct basis: Base case stops recursion; recursive case must make progress toward it, otherwise infinite recursion → RecursionError.",
+            "zh": "递归不会自动转为循环。正确依据：基准情形终止递归；递归情形必须向其推进，否则无限递归 → RecursionError。"
           }
         },
         {
@@ -6850,7 +6966,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "recursion"
+      "stratum": "recursion",
+      "level": "foundation"
     },
     {
       "id": "ext-dl-weight-decay",
@@ -6873,8 +6990,8 @@ window.QUIZ_DATA = {
           "text": "It guarantees a globally optimal solution.",
           "correct": false,
           "why": {
-            "en": "No regulariser guarantees global optimality on non-convex problems.",
-            "zh": "非凸问题上正则化不保证全局最优。"
+            "en": "No regulariser guarantees global optimality on non-convex problems. Correct basis: L2: L_reg = L + λ‖θ‖² ⇒ gradient adds 2λθ; update multiplies weights by (1 − 2λη) before the gradient step.",
+            "zh": "非凸问题上正则化不保证全局最优。正确依据：L2：L_reg = L + λ‖θ‖² ⇒ 梯度增加 2λθ；更新时权重先按 (1−2λη) 收缩。"
           }
         },
         {
@@ -6889,8 +7006,8 @@ window.QUIZ_DATA = {
           "text": "It makes gradients explode on purpose.",
           "correct": false,
           "why": {
-            "en": "Weight decay shrinks weights; it does not amplify gradients.",
-            "zh": "权重衰减是缩小权重，不是放大梯度。"
+            "en": "Weight decay shrinks weights; it does not amplify gradients. Correct basis: L2: L_reg = L + λ‖θ‖² ⇒ gradient adds 2λθ; update multiplies weights by (1 − 2λη) before the gradient step.",
+            "zh": "权重衰减是缩小权重，不是放大梯度。正确依据：L2：L_reg = L + λ‖θ‖² ⇒ 梯度增加 2λθ；更新时权重先按 (1−2λη) 收缩。"
           }
         }
       ],
@@ -6907,7 +7024,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "bp24-upstream",
@@ -6946,8 +7064,8 @@ window.QUIZ_DATA = {
           "text": "The learning rate used for the update.",
           "correct": false,
           "why": {
-            "en": "The learning rate is not shown on the graph.",
-            "zh": "图中没有给出学习率。"
+            "en": "The learning rate is not shown on the graph. Correct basis: Then apply the chain rule node by node from right to left.",
+            "zh": "图中没有给出学习率。正确依据：随后从右向左对每个节点应用链式法则。"
           }
         }
       ],
@@ -6966,7 +7084,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "exam"
     },
     {
       "id": "bp24-inv-deriv",
@@ -7025,7 +7144,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "exam"
     },
     {
       "id": "bp24-add-unchanged",
@@ -7082,7 +7202,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "add"
+      "stratum": "add",
+      "level": "exam"
     },
     {
       "id": "bp24-exp-deriv",
@@ -7139,7 +7260,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "exam"
     },
     {
       "id": "bp26-relu-grad",
@@ -7178,8 +7300,8 @@ window.QUIZ_DATA = {
           "text": "It multiplies by the sigmoid derivative 2(1−2) = −2.",
           "correct": false,
           "why": {
-            "en": "This graph uses ReLU, not sigmoid.",
-            "zh": "该计算图使用的是 ReLU，不是 sigmoid。"
+            "en": "This graph uses ReLU, not sigmoid. Correct basis: ReLU(z) = max(0,z) ⇒ ReLU'(2.00) = 1 ⇒ g_in = g_out × 1.",
+            "zh": "该计算图使用的是 ReLU，不是 sigmoid。正确依据：ReLU(2.00)=2.00 ⇒ ReLU'(2.00)=1 ⇒ g_in = g_out。"
           }
         }
       ],
@@ -7196,7 +7318,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "bp26-add-branches",
@@ -7258,7 +7381,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "add"
+      "stratum": "add",
+      "level": "challenge"
     },
     {
       "id": "bp26-multiply-swap",
@@ -7281,8 +7405,8 @@ window.QUIZ_DATA = {
           "text": "∂L/∂w0 = g · w0 and ∂L/∂x0 = g · x0.",
           "correct": false,
           "why": {
-            "en": "Scaling by its own value confuses the derivative of a² with that of a·b.",
-            "zh": "乘以自身是把 a² 的导数和 a·b 混淆了。"
+            "en": "Scaling by its own value confuses the derivative of a² with that of a·b. Correct basis: So g_w0 = 2g, g_x0 = 1g.",
+            "zh": "乘以自身是把 a² 的导数和 a·b 混淆了。正确依据：所以 g_w0 = 2g，g_x0 = g。"
           }
         },
         {
@@ -7297,8 +7421,8 @@ window.QUIZ_DATA = {
           "text": "∂L/∂w0 = g · x0² and ∂L/∂x0 = g · w0².",
           "correct": false,
           "why": {
-            "en": "Squaring the other operand is not the derivative of a product.",
-            "zh": "平方另一个操作数不是乘积的导数。"
+            "en": "Squaring the other operand is not the derivative of a product. Correct basis: So g_w0 = 2g, g_x0 = 1g.",
+            "zh": "平方另一个操作数不是乘积的导数。正确依据：所以 g_w0 = 2g，g_x0 = g。"
           }
         }
       ],
@@ -7317,7 +7441,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "multiply"
+      "stratum": "multiply",
+      "level": "exam"
     },
     {
       "id": "bp26-sign-through-exp",
@@ -7376,7 +7501,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "exam"
     },
     {
       "id": "bp26-numeric-w0",
@@ -7433,7 +7559,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "numeric"
+      "stratum": "numeric",
+      "level": "exam"
     },
     {
       "id": "bp26r-exp-grad",
@@ -7472,8 +7599,8 @@ window.QUIZ_DATA = {
           "text": "−2.72",
           "correct": false,
           "why": {
-            "en": "exp's derivative is positive, so the sign does not flip here.",
-            "zh": "exp 导数为正，此处不翻转符号。"
+            "en": "exp's derivative is positive, so the sign does not flip here. Correct basis: g before exp = g_out × exp(1.00) = 1.00 × 2.72 = 2.72.",
+            "zh": "exp 导数为正，此处不翻转符号。正确依据：exp 输入处梯度 = 1.00 × exp(1.00) = 2.72。"
           }
         }
       ],
@@ -7490,7 +7617,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "exam"
     },
     {
       "id": "bp26r-mult-neg",
@@ -7547,7 +7675,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "exam"
     },
     {
       "id": "bp26r-relu-and-add",
@@ -7604,7 +7733,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "bp26r-dLdw0",
@@ -7663,7 +7793,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "multiply"
+      "stratum": "multiply",
+      "level": "exam"
     },
     {
       "id": "bp26r-dLdw1",
@@ -7720,7 +7851,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "multiply"
+      "stratum": "multiply",
+      "level": "exam"
     },
     {
       "id": "ext-bp-chain-rule",
@@ -7743,24 +7875,24 @@ window.QUIZ_DATA = {
           "text": "Add the local derivatives of all downstream nodes.",
           "correct": false,
           "why": {
-            "en": "Chain rule multiplies, not adds, local derivatives along a path.",
-            "zh": "链式法则沿路径是相乘而不是相加。"
+            "en": "Chain rule multiplies, not adds, local derivatives along a path. Correct basis: g_upstream → × local derivative at each node → g_target; when several paths exist, sum their contributions.",
+            "zh": "链式法则沿路径是相乘而不是相加。正确依据：上游梯度沿路径逐节点乘局部导数；多条路径的贡献相加。"
           }
         },
         {
           "text": "Divide the loss by the number of layers.",
           "correct": false,
           "why": {
-            "en": "Layer count does not determine the derivative.",
-            "zh": "梯度与层数相除没有依据。"
+            "en": "Layer count does not determine the derivative. Correct basis: g_upstream → × local derivative at each node → g_target; when several paths exist, sum their contributions.",
+            "zh": "梯度与层数相除没有依据。正确依据：上游梯度沿路径逐节点乘局部导数；多条路径的贡献相加。"
           }
         },
         {
           "text": "Copy the forward activation value directly as the gradient.",
           "correct": false,
           "why": {
-            "en": "A forward activation is a value, not a derivative.",
-            "zh": "前向激活值不是导数。"
+            "en": "A forward activation is a value, not a derivative. Correct basis: g_upstream → × local derivative at each node → g_target; when several paths exist, sum their contributions.",
+            "zh": "前向激活值不是导数。正确依据：上游梯度沿路径逐节点乘局部导数；多条路径的贡献相加。"
           }
         }
       ],
@@ -7777,7 +7909,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-add-rule",
@@ -7800,24 +7933,24 @@ window.QUIZ_DATA = {
           "text": "g·a and g·b",
           "correct": false,
           "why": {
-            "en": "Scaling by branch values happens at multiplication nodes, not addition.",
-            "zh": "按分支值缩放是乘法节点的规则，不是加法。"
+            "en": "Scaling by branch values happens at multiplication nodes, not addition. Correct basis: z = a + b ⇒ ∂z/∂a = ∂z/∂b = 1 ⇒ backprop copies g to both inputs.",
+            "zh": "按分支值缩放是乘法节点的规则，不是加法。正确依据：z = a + b ⇒ ∂z/∂a = ∂z/∂b = 1 ⇒ g 原样复制给两个输入。"
           }
         },
         {
           "text": "g + a and g + b",
           "correct": false,
           "why": {
-            "en": "Adding branch values to the gradient confuses values with derivatives.",
-            "zh": "把分支数值与梯度相加混淆了值与导数。"
+            "en": "Adding branch values to the gradient confuses values with derivatives. Correct basis: z = a + b ⇒ ∂z/∂a = ∂z/∂b = 1 ⇒ backprop copies g to both inputs.",
+            "zh": "把分支数值与梯度相加混淆了值与导数。正确依据：z = a + b ⇒ ∂z/∂a = ∂z/∂b = 1 ⇒ g 原样复制给两个输入。"
           }
         },
         {
           "text": "0 and 0",
           "correct": false,
           "why": {
-            "en": "Addition transmits gradient, it does not block it.",
-            "zh": "加法节点会传递梯度，不会截断。"
+            "en": "Addition transmits gradient, it does not block it. Correct basis: z = a + b ⇒ ∂z/∂a = ∂z/∂b = 1 ⇒ backprop copies g to both inputs.",
+            "zh": "加法节点会传递梯度，不会截断。正确依据：z = a + b ⇒ ∂z/∂a = ∂z/∂b = 1 ⇒ g 原样复制给两个输入。"
           }
         }
       ],
@@ -7834,7 +7967,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "add"
+      "stratum": "add",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-mul-rule",
@@ -7857,24 +7991,24 @@ window.QUIZ_DATA = {
           "text": "∂L/∂a = g · a and ∂L/∂b = g · b.",
           "correct": false,
           "why": {
-            "en": "That would be the derivative of a² or b², not of a·b.",
-            "zh": "那是 a² 或 b² 的导数，不是 a·b 的。"
+            "en": "That would be the derivative of a² or b², not of a·b. Correct basis: z = ab ⇒ ∂z/∂a = b, ∂z/∂b = a ⇒ swap operands when back-propagating.",
+            "zh": "那是 a² 或 b² 的导数，不是 a·b 的。正确依据：z = ab ⇒ ∂z/∂a = b，∂z/∂b = a ⇒ 反向传播时交换操作数相乘。"
           }
         },
         {
           "text": "∂L/∂a = ∂L/∂b = g.",
           "correct": false,
           "why": {
-            "en": "Only addition copies g unchanged.",
-            "zh": "只有加法节点才原样复制 g。"
+            "en": "Only addition copies g unchanged. Correct basis: z = ab ⇒ ∂z/∂a = b, ∂z/∂b = a ⇒ swap operands when back-propagating.",
+            "zh": "只有加法节点才原样复制 g。正确依据：z = ab ⇒ ∂z/∂a = b，∂z/∂b = a ⇒ 反向传播时交换操作数相乘。"
           }
         },
         {
           "text": "∂L/∂a = g / b and ∂L/∂b = g / a.",
           "correct": false,
           "why": {
-            "en": "Division would be the inverse operation, not the derivative of a product.",
-            "zh": "除法是逆运算，不是乘积的导数。"
+            "en": "Division would be the inverse operation, not the derivative of a product. Correct basis: z = ab ⇒ ∂z/∂a = b, ∂z/∂b = a ⇒ swap operands when back-propagating.",
+            "zh": "除法是逆运算，不是乘积的导数。正确依据：z = ab ⇒ ∂z/∂a = b，∂z/∂b = a ⇒ 反向传播时交换操作数相乘。"
           }
         }
       ],
@@ -7891,7 +8025,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-exp-rule",
@@ -7922,16 +8057,16 @@ window.QUIZ_DATA = {
           "text": "g_u = g_z · u",
           "correct": false,
           "why": {
-            "en": "u is the input value, not the derivative of exp.",
-            "zh": "u 是输入值，不是 exp 的导数。"
+            "en": "u is the input value, not the derivative of exp. Correct basis: z = eᵘ ⇒ ∂z/∂u = eᵘ = z ⇒ g_u = g_z · z.",
+            "zh": "u 是输入值，不是 exp 的导数。正确依据：z = eᵘ ⇒ ∂z/∂u = eᵘ = z ⇒ g_u = g_z·z。"
           }
         },
         {
           "text": "g_u = g_z · e^(−u)",
           "correct": false,
           "why": {
-            "en": "e^(−u) is the derivative of −eᵘ or reciprocal-like expressions, not eᵘ.",
-            "zh": "e^(−u) 不是 eᵘ 的导数。"
+            "en": "e^(−u) is the derivative of −eᵘ or reciprocal-like expressions, not eᵘ. Correct basis: z = eᵘ ⇒ ∂z/∂u = eᵘ = z ⇒ g_u = g_z · z.",
+            "zh": "e^(−u) 不是 eᵘ 的导数。正确依据：z = eᵘ ⇒ ∂z/∂u = eᵘ = z ⇒ g_u = g_z·z。"
           }
         }
       ],
@@ -7948,7 +8083,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-inv-rule",
@@ -8005,7 +8141,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "inv"
+      "stratum": "inv",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-relu-zero",
@@ -8062,7 +8199,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-multiple-paths",
@@ -8085,24 +8223,24 @@ window.QUIZ_DATA = {
           "text": "Take only the gradient along the shortest path.",
           "correct": false,
           "why": {
-            "en": "Ignoring a path would miss part of x's effect on the loss.",
-            "zh": "忽略任一路径都会漏掉 x 对损失的部分影响。"
+            "en": "Ignoring a path would miss part of x's effect on the loss. Correct basis: Multivariable chain rule: ∂L/∂x = Σ_{paths p from L to x} ∏_{nodes n∈p} ∂n/∂(prev).",
+            "zh": "忽略任一路径都会漏掉 x 对损失的部分影响。正确依据：多元链式法则：∂L/∂x = Σ_{所有路径} ∏_{路径上各节点的局部导数}。"
           }
         },
         {
           "text": "Multiply the two path gradients together.",
           "correct": false,
           "why": {
-            "en": "Paths represent additive contributions, not multiplicative factors.",
-            "zh": "不同路径的贡献是相加，不是相乘。"
+            "en": "Paths represent additive contributions, not multiplicative factors. Correct basis: Multivariable chain rule: ∂L/∂x = Σ_{paths p from L to x} ∏_{nodes n∈p} ∂n/∂(prev).",
+            "zh": "不同路径的贡献是相加，不是相乘。正确依据：多元链式法则：∂L/∂x = Σ_{所有路径} ∏_{路径上各节点的局部导数}。"
           }
         },
         {
           "text": "Take the maximum of the path gradients.",
           "correct": false,
           "why": {
-            "en": "There is no max-rule in differentiation.",
-            "zh": "微分中不存在取最大值的规则。"
+            "en": "There is no max-rule in differentiation. Correct basis: Multivariable chain rule: ∂L/∂x = Σ_{paths p from L to x} ∏_{nodes n∈p} ∂n/∂(prev).",
+            "zh": "微分中不存在取最大值的规则。正确依据：多元链式法则：∂L/∂x = Σ_{所有路径} ∏_{路径上各节点的局部导数}。"
           }
         }
       ],
@@ -8119,7 +8257,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-sigmoid-local",
@@ -8176,7 +8315,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-why-backprop",
@@ -8199,8 +8339,8 @@ window.QUIZ_DATA = {
           "text": "Because it computes gradients without any multiplication.",
           "correct": false,
           "why": {
-            "en": "Backprop is built on local derivative multiplications.",
-            "zh": "反向传播正是靠局部导数相乘。"
+            "en": "Backprop is built on local derivative multiplications. Correct basis: Forward pass computes activations once; backward pass computes each node's ∂L/∂node once → O(graph size) instead of O(parameters × graph size).",
+            "zh": "反向传播正是靠局部导数相乘。正确依据：前向算一次激活、反向每个节点梯度算一次 → O(图规模)，而非对每个参数单独重算。"
           }
         },
         {
@@ -8233,7 +8373,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-constant-node",
@@ -8264,8 +8405,8 @@ window.QUIZ_DATA = {
           "text": "∂z/∂c = c and ∂z/∂a = a.",
           "correct": false,
           "why": {
-            "en": "Values are not derivatives.",
-            "zh": "把数值当成导数了。"
+            "en": "Values are not derivatives. Correct basis: z = a + c ⇒ ∂z/∂a = 1, ∂z/∂c = 0 (if c is constant); g_a = g_z.",
+            "zh": "把数值当成导数了。正确依据：z = a + c ⇒ ∂z/∂a = 1，∂z/∂c = 0（c 为常数），g_a = g_z。"
           }
         },
         {
@@ -8290,7 +8431,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "foundation"
     },
     {
       "id": "ext-bp-grad-shape",
@@ -8321,8 +8463,8 @@ window.QUIZ_DATA = {
           "text": "Because PyTorch stores weights and gradients in the same memory address.",
           "correct": false,
           "why": {
-            "en": "They are separate tensors, not the same memory.",
-            "zh": "权重与梯度是两个不同的张量。"
+            "en": "They are separate tensors, not the same memory. Correct basis: θ_i ← θ_i − η (∂L/∂θ_i) for every parameter i ⇒ ∂L/∂θ has the same shape as θ.",
+            "zh": "权重与梯度是两个不同的张量。正确依据：对每个参数 i：θ_i ← θ_i − η·∂L/∂θ_i ⇒ ∂L/∂θ 与 θ 同形。"
           }
         },
         {
@@ -8347,7 +8489,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "foundation"
     },
     {
       "id": "cnn24-dim-pad",
@@ -8409,7 +8552,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "challenge"
     },
     {
       "id": "cnn24-dim-nopad",
@@ -8466,7 +8610,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "exam"
     },
     {
       "id": "cnn24-kernel-size",
@@ -8523,7 +8668,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "kernel"
+      "stratum": "kernel",
+      "level": "exam"
     },
     {
       "id": "cnn24-pad-00",
@@ -8584,7 +8730,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn24-pad-01",
@@ -8645,7 +8792,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn24-pad-22",
@@ -8706,7 +8854,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn24-pad-44",
@@ -8767,7 +8916,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn24-nopad-00",
@@ -8828,7 +8978,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnn24-nopad-12",
@@ -8889,7 +9040,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnn24-nopad-22",
@@ -8950,7 +9102,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-dim-pad",
@@ -9007,7 +9160,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "exam"
     },
     {
       "id": "cnn26-dim-nopad",
@@ -9064,7 +9218,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "exam"
     },
     {
       "id": "cnn26-pad-00",
@@ -9125,7 +9280,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-pad-02",
@@ -9186,7 +9342,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-pad-22",
@@ -9247,7 +9404,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-pad-34",
@@ -9308,7 +9466,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-nopad-00",
@@ -9369,7 +9528,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-nopad-11",
@@ -9430,7 +9590,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnn26-nopad-22",
@@ -9491,7 +9652,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnnr-dim-nopad",
@@ -9548,7 +9710,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "exam"
     },
     {
       "id": "cnnr-nopad-00",
@@ -9609,7 +9772,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnnr-nopad-01",
@@ -9670,7 +9834,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnnr-nopad-10",
@@ -9731,7 +9896,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnnr-nopad-11",
@@ -9792,7 +9958,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "cnnr-nopad-22",
@@ -9853,7 +10020,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "challenge"
     },
     {
       "id": "ext-cnn-formula",
@@ -9892,8 +10060,8 @@ window.QUIZ_DATA = {
           "text": "⌊(n + k)/s⌋ − 2p",
           "correct": false,
           "why": {
-            "en": "The kernel size and padding signs are wrong.",
-            "zh": "核与填充的符号都错。"
+            "en": "The kernel size and padding signs are wrong. Correct basis: Example from the papers: n=5, k=3, s=1, p=1 → (5+2−3)/1+1 = 5; p=0 → 3.",
+            "zh": "核与填充的符号都错。正确依据：以试卷为例：n=5, k=3, s=1, p=1 → 5；p=0 → 3。"
           }
         }
       ],
@@ -9910,7 +10078,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-padding-purpose",
@@ -9933,8 +10102,8 @@ window.QUIZ_DATA = {
           "text": "To increase the number of learnable kernel parameters.",
           "correct": false,
           "why": {
-            "en": "Padding changes the input, not the kernel's parameter count.",
-            "zh": "填充改变的是输入，不会增加卷积核的参数量。"
+            "en": "Padding changes the input, not the kernel's parameter count. Correct basis: With p = (k−1)/2 = 1 for k = 3 and s = 1, output size equals input size (same convolution).",
+            "zh": "填充改变的是输入，不会增加卷积核的参数量。正确依据：k=3、s=1 时取 p=(k−1)/2=1，即可实现 same convolution（输出与输入同尺寸）。"
           }
         },
         {
@@ -9967,7 +10136,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-window-size",
@@ -10024,7 +10194,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "kernel"
+      "stratum": "kernel",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-pad-zero-term",
@@ -10047,8 +10218,8 @@ window.QUIZ_DATA = {
           "text": "The nearest input pixel's value.",
           "correct": false,
           "why": {
-            "en": "That is border replication / clamping padding, not zero padding.",
-            "zh": "那是边界复制/夹取填充，不是零填充。"
+            "en": "That is border replication / clamping padding, not zero padding. Correct basis: Using S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n] with p=1, the window for S(0,0) has 5 padded cells contributing 0; only the four in-bounds products I[0,0]·K[1,1], I[0,1]·K[1,2], I[1,0]·K[2,1] and I[1,1]·K[2,2] survive.",
+            "zh": "那是边界复制/夹取填充，不是零填充。正确依据：按本题约定 S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n]，p=1 时 S(0,0) 的窗口有 5 个填充格贡献 0，只有 I[0,0]·K[1,1]、I[0,1]·K[1,2]、I[1,0]·K[2,1]、I[1,1]·K[2,2] 这 4 项非零。"
           }
         },
         {
@@ -10063,8 +10234,8 @@ window.QUIZ_DATA = {
           "text": "The average of the input matrix.",
           "correct": false,
           "why": {
-            "en": "No averaging is involved.",
-            "zh": "不涉及求平均。"
+            "en": "No averaging is involved. Correct basis: Using S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n] with p=1, the window for S(0,0) has 5 padded cells contributing 0; only the four in-bounds products I[0,0]·K[1,1], I[0,1]·K[1,2], I[1,0]·K[2,1] and I[1,1]·K[2,2] survive.",
+            "zh": "不涉及求平均。正确依据：按本题约定 S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n]，p=1 时 S(0,0) 的窗口有 5 个填充格贡献 0，只有 I[0,0]·K[1,1]、I[0,1]·K[1,2]、I[1,0]·K[2,1]、I[1,1]·K[2,2] 这 4 项非零。"
           }
         }
       ],
@@ -10081,7 +10252,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-stride-effect",
@@ -10104,16 +10276,16 @@ window.QUIZ_DATA = {
           "text": "It stays 5×5 because padding is unchanged.",
           "correct": false,
           "why": {
-            "en": "Stride also affects output size, not only padding.",
-            "zh": "步长同样影响输出尺寸，并非只有填充决定。"
+            "en": "Stride also affects output size, not only padding. Correct basis: s = 1 → 4/1 + 1 = 5; s = 2 → 4/2 + 1 = 3.",
+            "zh": "步长同样影响输出尺寸，并非只有填充决定。正确依据：s=1 → 4/1+1=5；s=2 → 4/2+1=3。"
           }
         },
         {
           "text": "It grows to 6×6.",
           "correct": false,
           "why": {
-            "en": "Increasing stride never enlarges the output.",
-            "zh": "增大步长不会让输出变大。"
+            "en": "Increasing stride never enlarges the output. Correct basis: s = 1 → 4/1 + 1 = 5; s = 2 → 4/2 + 1 = 3.",
+            "zh": "增大步长不会让输出变大。正确依据：s=1 → 4/1+1=5；s=2 → 4/2+1=3。"
           }
         },
         {
@@ -10138,7 +10310,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "stride"
+      "stratum": "stride",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-correlation-vs-conv",
@@ -10161,8 +10334,8 @@ window.QUIZ_DATA = {
           "text": "True convolution, because the kernel is always flipped in deep learning.",
           "correct": false,
           "why": {
-            "en": "The formula shows no flip of K, so it is not strict convolution.",
-            "zh": "公式未对 K 翻转，因此不是严格卷积。"
+            "en": "The formula shows no flip of K, so it is not strict convolution. Correct basis: ML terminology commonly calls cross-correlation 'convolution'.",
+            "zh": "公式未对 K 翻转，因此不是严格卷积。正确依据：机器学习中习惯把互相关统称为「卷积」。"
           }
         },
         {
@@ -10197,7 +10370,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-easy-cell",
@@ -10256,7 +10430,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-easy-cell2",
@@ -10315,7 +10490,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-full-out-size",
@@ -10372,7 +10548,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-multiply-count",
@@ -10429,7 +10606,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "ext-cnn-pad-vs-nopad",
@@ -10486,7 +10664,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "foundation"
     },
     {
       "id": "ext2-g-dfs-neighbor-order",
@@ -10509,16 +10688,16 @@ window.QUIZ_DATA = {
           "text": "A",
           "correct": false,
           "why": {
-            "en": "A is alphabetically smaller, but the list order takes priority here.",
-            "zh": "A 的字母序更小，但本题按邻接表顺序而非字母序。"
+            "en": "A is alphabetically smaller, but the list order takes priority here. Correct basis: DFS following a given adjacency-list order takes the first listed neighbour (C), even if it is not alphabetically smallest.",
+            "zh": "A 的字母序更小，但本题按邻接表顺序而非字母序。正确依据：按给定邻接表顺序做 DFS 时取列表首项 C，即使它不是字母序最小的。"
           }
         },
         {
           "text": "B",
           "correct": false,
           "why": {
-            "en": "B is last in the list.",
-            "zh": "B 在列表最后。"
+            "en": "B is last in the list. Correct basis: DFS following a given adjacency-list order takes the first listed neighbour (C), even if it is not alphabetically smallest.",
+            "zh": "B 在列表最后。正确依据：按给定邻接表顺序做 DFS 时取列表首项 C，即使它不是字母序最小的。"
           }
         },
         {
@@ -10543,7 +10722,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "ext2-g-bfs-neighbor-order",
@@ -10566,16 +10746,16 @@ window.QUIZ_DATA = {
           "text": "A",
           "correct": false,
           "why": {
-            "en": "A is second in the list.",
-            "zh": "A 排第二。"
+            "en": "A is second in the list. Correct basis: BFS enqueues S's neighbours in the given order, so C (first in adj(S)) is dequeued and visited first after S.",
+            "zh": "A 排第二。正确依据：BFS 按给定顺序把 S 的邻居入队，因此 adj(S) 首项 C 在 S 之后第一个出队访问。"
           }
         },
         {
           "text": "B",
           "correct": false,
           "why": {
-            "en": "B is third in the list.",
-            "zh": "B 排第三。"
+            "en": "B is third in the list. Correct basis: BFS enqueues S's neighbours in the given order, so C (first in adj(S)) is dequeued and visited first after S.",
+            "zh": "B 排第三。正确依据：BFS 按给定顺序把 S 的邻居入队，因此 adj(S) 首项 C 在 S 之后第一个出队访问。"
           }
         },
         {
@@ -10600,7 +10780,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "bfs"
+      "stratum": "bfs",
+      "level": "exam"
     },
     {
       "id": "ext2-g-uniform-cost",
@@ -10623,16 +10804,16 @@ window.QUIZ_DATA = {
           "text": "Greedy best-first search",
           "correct": false,
           "why": {
-            "en": "Greedy orders by h(n) alone, ignoring accumulated cost g.",
-            "zh": "贪婪只按 h(n) 排序，忽略累计代价 g。"
+            "en": "Greedy orders by h(n) alone, ignoring accumulated cost g. Correct basis: Priority = g(n) ⇒ Dijkstra / uniform-cost search = A* with h ≡ 0.",
+            "zh": "贪婪只按 h(n) 排序，忽略累计代价 g。正确依据：优先级 = g(n) ⇒ Dijkstra / 一致代价搜索 = h≡0 的 A*。"
           }
         },
         {
           "text": "Depth-first search",
           "correct": false,
           "why": {
-            "en": "DFS orders by recency/depth, not by g.",
-            "zh": "DFS 按最近/深度排序，不按 g。"
+            "en": "DFS orders by recency/depth, not by g. Correct basis: Priority = g(n) ⇒ Dijkstra / uniform-cost search = A* with h ≡ 0.",
+            "zh": "DFS 按最近/深度排序，不按 g。正确依据：优先级 = g(n) ⇒ Dijkstra / 一致代价搜索 = h≡0 的 A*。"
           }
         },
         {
@@ -10657,7 +10838,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "exam"
     },
     {
       "id": "ext2-g-astar-optimal",
@@ -10688,8 +10870,8 @@ window.QUIZ_DATA = {
           "text": "Exactly equal to the edge cost of every step.",
           "correct": false,
           "why": {
-            "en": "h need not equal step costs; it estimates the total remaining cost.",
-            "zh": "h 估计的是剩余总代价，不必等于单步边权。"
+            "en": "h need not equal step costs; it estimates the total remaining cost. Correct basis: Admissible: h(n) ≤ h*(n). Consistent: h(n) ≤ c(n,n') + h(n'). Consistency ⇒ admissibility when h(goal)=0.",
+            "zh": "h 估计的是剩余总代价，不必等于单步边权。正确依据：可采纳：h(n) ≤ h*(n)；一致：h(n) ≤ c(n,n')+h(n')。h(goal)=0 时一致性 ⇒ 可采纳。"
           }
         },
         {
@@ -10714,7 +10896,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "ext2-g-greedy-bad-h",
@@ -10737,24 +10920,24 @@ window.QUIZ_DATA = {
           "text": "Because it never uses any heuristic at all.",
           "correct": false,
           "why": {
-            "en": "Greedy is defined by using h.",
-            "zh": "贪婪正是以使用 h 为定义。"
+            "en": "Greedy is defined by using h. Correct basis: Priority = h(n), no g(n) term ⇒ no recovery from an expensive prefix.",
+            "zh": "贪婪正是以使用 h 为定义。正确依据：优先级只有 h(n)，没有 g(n) ⇒ 昂贵的已走前缀无法被纠正。"
           }
         },
         {
           "text": "Because it always expands the deepest node first.",
           "correct": false,
           "why": {
-            "en": "That is DFS, not greedy.",
-            "zh": "那是 DFS，不是贪婪。"
+            "en": "That is DFS, not greedy. Correct basis: Priority = h(n), no g(n) term ⇒ no recovery from an expensive prefix.",
+            "zh": "那是 DFS，不是贪婪。正确依据：优先级只有 h(n)，没有 g(n) ⇒ 昂贵的已走前缀无法被纠正。"
           }
         },
         {
           "text": "Because it refuses to expand the goal node.",
           "correct": false,
           "why": {
-            "en": "Greedy terminates when the goal is expanded.",
-            "zh": "贪婪在展开目标节点时终止。"
+            "en": "Greedy terminates when the goal is expanded. Correct basis: Priority = h(n), no g(n) term ⇒ no recovery from an expensive prefix.",
+            "zh": "贪婪在展开目标节点时终止。正确依据：优先级只有 h(n)，没有 g(n) ⇒ 昂贵的已走前缀无法被纠正。"
           }
         }
       ],
@@ -10771,7 +10954,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "exam"
     },
     {
       "id": "ext2-g-dfs-path-not-optimal",
@@ -10794,24 +10978,24 @@ window.QUIZ_DATA = {
           "text": "It always returns the minimum-cost path.",
           "correct": false,
           "why": {
-            "en": "Cost-optimality needs A*/Dijkstra with appropriate conditions.",
-            "zh": "代价最优需要 A*/Dijkstra 及相应条件。"
+            "en": "Cost-optimality needs A*/Dijkstra with appropriate conditions. Correct basis: DFS: complete on finite graphs with a visited set, but neither cost-optimal nor shortest in edges.",
+            "zh": "代价最优需要 A*/Dijkstra 及相应条件。正确依据：DFS：有限图 + 已访问集下完备，但既不保证代价最优，也不保证边数最少。"
           }
         },
         {
           "text": "It always returns the path with the fewest edges.",
           "correct": false,
           "why": {
-            "en": "Fewest edges is BFS's guarantee (unit costs).",
-            "zh": "边数最少是 BFS 的保证（单位边权）。"
+            "en": "Fewest edges is BFS's guarantee (unit costs). Correct basis: DFS: complete on finite graphs with a visited set, but neither cost-optimal nor shortest in edges.",
+            "zh": "边数最少是 BFS 的保证（单位边权）。正确依据：DFS：有限图 + 已访问集下完备，但既不保证代价最优，也不保证边数最少。"
           }
         },
         {
           "text": "It returns every possible path to the goal.",
           "correct": false,
           "why": {
-            "en": "Graph search stops at the first goal expansion.",
-            "zh": "图搜索在首次展开目标时停止。"
+            "en": "Graph search stops at the first goal expansion. Correct basis: DFS: complete on finite graphs with a visited set, but neither cost-optimal nor shortest in edges.",
+            "zh": "图搜索在首次展开目标时停止。正确依据：DFS：有限图 + 已访问集下完备，但既不保证代价最优，也不保证边数最少。"
           }
         }
       ],
@@ -10828,7 +11012,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "ext2-g-fvalue-simple",
@@ -10859,16 +11044,16 @@ window.QUIZ_DATA = {
           "text": "Both are expanded simultaneously.",
           "correct": false,
           "why": {
-            "en": "A* expands one frontier node at a time.",
-            "zh": "A* 每次只展开一个节点。"
+            "en": "A* expands one frontier node at a time. Correct basis: f(n) = 4+3 = 7; f(m) = 5+1 = 6 → expand m first.",
+            "zh": "A* 每次只展开一个节点。正确依据：f(n)=7，f(m)=6 → 先展开 m。"
           }
         },
         {
           "text": "Neither — A* ignores f.",
           "correct": false,
           "why": {
-            "en": "A* is defined by ordering on f(n).",
-            "zh": "A* 正是按 f(n) 排序。"
+            "en": "A* is defined by ordering on f(n). Correct basis: f(n) = 4+3 = 7; f(m) = 5+1 = 6 → expand m first.",
+            "zh": "A* 正是按 f(n) 排序。正确依据：f(n)=7，f(m)=6 → 先展开 m。"
           }
         }
       ],
@@ -10885,7 +11070,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "ext2-g-visited-cycle",
@@ -10908,24 +11094,24 @@ window.QUIZ_DATA = {
           "text": "Loop S→A→S→A forever.",
           "correct": false,
           "why": {
-            "en": "A visited set prevents infinite cycles on finite graphs.",
-            "zh": "已访问集避免有限图上的死循环。"
+            "en": "A visited set prevents infinite cycles on finite graphs. Correct basis: Graph search = tree search + closed set; each state expanded at most once ⇒ terminates on finite graphs.",
+            "zh": "已访问集避免有限图上的死循环。正确依据：图搜索 = 树搜索 + 已访问集；每状态最多展开一次 ⇒ 有限图必然终止。"
           }
         },
         {
           "text": "Skip A entirely because of the cycle.",
           "correct": false,
           "why": {
-            "en": "A is reached from S first (or per list order) and expanded once.",
-            "zh": "A 是 S 的后继，会被展开一次。"
+            "en": "A is reached from S first (or per list order) and expanded once. Correct basis: Graph search = tree search + closed set; each state expanded at most once ⇒ terminates on finite graphs.",
+            "zh": "A 是 S 的后继，会被展开一次。正确依据：图搜索 = 树搜索 + 已访问集；每状态最多展开一次 ⇒ 有限图必然终止。"
           }
         },
         {
           "text": "Fail to reach G.",
           "correct": false,
           "why": {
-            "en": "G is a successor of S, so it is reached.",
-            "zh": "G 是 S 的后继，会被访问到。"
+            "en": "G is a successor of S, so it is reached. Correct basis: Graph search = tree search + closed set; each state expanded at most once ⇒ terminates on finite graphs.",
+            "zh": "G 是 S 的后继，会被访问到。正确依据：图搜索 = 树搜索 + 已访问集；每状态最多展开一次 ⇒ 有限图必然终止。"
           }
         }
       ],
@@ -10942,7 +11128,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-root",
@@ -10965,24 +11152,24 @@ window.QUIZ_DATA = {
           "text": "Leaf node, and its factor must be conditional on all other variables.",
           "correct": false,
           "why": {
-            "en": "A leaf has no outgoing arcs, which is different from no incoming arcs.",
-            "zh": "叶子是指无出边，与无入边不同。"
+            "en": "A leaf has no outgoing arcs, which is different from no incoming arcs. Correct basis: Factor for a root: P(X), which sums to 1 over the values of X.",
+            "zh": "叶子是指无出边，与无入边不同。正确依据：根节点的因子为先验 P(X)，在其取值上和为 1。"
           }
         },
         {
           "text": "Cycle node.",
           "correct": false,
           "why": {
-            "en": "BNs cannot contain cycles.",
-            "zh": "BN 不允许有环。"
+            "en": "BNs cannot contain cycles. Correct basis: Factor for a root: P(X), which sums to 1 over the values of X.",
+            "zh": "BN 不允许有环。正确依据：根节点的因子为先验 P(X)，在其取值上和为 1。"
           }
         },
         {
           "text": "Collider node by definition.",
           "correct": false,
           "why": {
-            "en": "A collider needs at least two incoming arcs into the same node.",
-            "zh": "对撞（collider）需要至少两条入边汇入同一节点。"
+            "en": "A collider needs at least two incoming arcs into the same node. Correct basis: Factor for a root: P(X), which sums to 1 over the values of X.",
+            "zh": "对撞（collider）需要至少两条入边汇入同一节点。正确依据：根节点的因子为先验 P(X)，在其取值上和为 1。"
           }
         }
       ],
@@ -10999,7 +11186,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "arc"
+      "stratum": "arc",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-child-factor",
@@ -11022,24 +11210,24 @@ window.QUIZ_DATA = {
           "text": "P(A, B | D)",
           "correct": false,
           "why": {
-            "en": "That reverses the edge direction (it would imply D→A, D→B).",
-            "zh": "这颠倒了边方向（意味着 D→A、D→B）。"
+            "en": "That reverses the edge direction (it would imply D→A, D→B). Correct basis: Joint = Π_X P(X | Parents(X)); parents(D)={A,B} ⇒ P(D|A,B).",
+            "zh": "这颠倒了边方向（意味着 D→A、D→B）。正确依据：联合分布 = Π_X P(X|Parents(X))；parents(D)={A,B} ⇒ P(D|A,B)。"
           }
         },
         {
           "text": "P(D)",
           "correct": false,
           "why": {
-            "en": "P(D) ignores the parents A and B.",
-            "zh": "P(D) 忽略了父母 A、B。"
+            "en": "P(D) ignores the parents A and B. Correct basis: Joint = Π_X P(X | Parents(X)); parents(D)={A,B} ⇒ P(D|A,B).",
+            "zh": "P(D) 忽略了父母 A、B。正确依据：联合分布 = Π_X P(X|Parents(X))；parents(D)={A,B} ⇒ P(D|A,B)。"
           }
         },
         {
           "text": "P(A | D) P(B | D)",
           "correct": false,
           "why": {
-            "en": "That would also reverse the arrows.",
-            "zh": "同样把箭头方向弄反了。"
+            "en": "That would also reverse the arrows. Correct basis: Joint = Π_X P(X | Parents(X)); parents(D)={A,B} ⇒ P(D|A,B).",
+            "zh": "同样把箭头方向弄反了。正确依据：联合分布 = Π_X P(X|Parents(X))；parents(D)={A,B} ⇒ P(D|A,B)。"
           }
         }
       ],
@@ -11056,7 +11244,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-cycle-check",
@@ -11079,16 +11268,16 @@ window.QUIZ_DATA = {
           "text": "Because A appears first as a prior P(A).",
           "correct": false,
           "why": {
-            "en": "A prior root factor is completely normal.",
-            "zh": "根节点的先验因子完全合法。"
+            "en": "A prior root factor is completely normal. Correct basis: Arcs: A→B, B→C, C→A ⇒ cycle ⇒ invalid DAG.",
+            "zh": "根节点的先验因子完全合法。正确依据：弧：A→B、B→C、C→A ⇒ 有环 ⇒ 非法 DAG。"
           }
         },
         {
           "text": "Because C has only one parent.",
           "correct": false,
           "why": {
-            "en": "Having one parent is fine.",
-            "zh": "只有一个父母没有问题。"
+            "en": "Having one parent is fine. Correct basis: Arcs: A→B, B→C, C→A ⇒ cycle ⇒ invalid DAG.",
+            "zh": "只有一个父母没有问题。正确依据：弧：A→B、B→C、C→A ⇒ 有环 ⇒ 非法 DAG。"
           }
         },
         {
@@ -11113,7 +11302,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "cycle"
+      "stratum": "cycle",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-cpt-complement",
@@ -11170,7 +11360,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-simple-joint",
@@ -11227,7 +11418,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-simple-joint2",
@@ -11284,7 +11476,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-cond-lookup",
@@ -11341,7 +11534,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-cond-lookup2",
@@ -11398,7 +11592,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "final"
+      "stratum": "final",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-marginal",
@@ -11455,7 +11650,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "marginal"
+      "stratum": "marginal",
+      "level": "exam"
     },
     {
       "id": "ext2-bn-normalise",
@@ -11516,7 +11712,8 @@ window.QUIZ_DATA = {
         "zh": "未归一化联合权重已包含 P(A)·P(E|A)，无需另求 P(A) 或 P(¬A)；用 w(A,E) 除以两者之和 P(E) 即可。"
       },
       "paper": "Extended",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "challenge"
     },
     {
       "id": "ext2-bn-d-sep-chain",
@@ -11539,16 +11736,16 @@ window.QUIZ_DATA = {
           "text": "Yes — there is no direct edge A → C.",
           "correct": false,
           "why": {
-            "en": "A missing direct edge does not remove indirect dependence.",
-            "zh": "没有直接边不代表没有间接依赖。"
+            "en": "A missing direct edge does not remove indirect dependence. Correct basis: Chain A → B → C: open if B unobserved (dependent); blocked if B observed (A ⫫ C | B).",
+            "zh": "没有直接边不代表没有间接依赖。正确依据：链 A → B → C：B 未观测时通路开放（相关）；B 被观测时阻断（A ⫫ C | B）。"
           }
         },
         {
           "text": "Yes — B blocks the path automatically.",
           "correct": false,
           "why": {
-            "en": "B blocks the path only when it is observed.",
-            "zh": "只有观测到 B 时才会阻断通路。"
+            "en": "B blocks the path only when it is observed. Correct basis: Chain A → B → C: open if B unobserved (dependent); blocked if B observed (A ⫫ C | B).",
+            "zh": "只有观测到 B 时才会阻断通路。正确依据：链 A → B → C：B 未观测时通路开放（相关）；B 被观测时阻断（A ⫫ C | B）。"
           }
         },
         {
@@ -11573,7 +11770,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "d-sep"
+      "stratum": "d-sep",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-sigmoid-output",
@@ -11612,8 +11810,8 @@ window.QUIZ_DATA = {
           "text": "(−∞, ∞)",
           "correct": false,
           "why": {
-            "en": "Linear (identity) activation has range (−∞,∞).",
-            "zh": "恒等（线性）激活的值域才是 (−∞,∞)。"
+            "en": "Linear (identity) activation has range (−∞,∞). Correct basis: σ(z) = 1/(1 + e^(−z)) maps any real z strictly into (0, 1), which makes it convenient for probabilities/binary gates.",
+            "zh": "恒等（线性）激活的值域才是 (−∞,∞)。正确依据：σ(z)=1/(1+e^(−z)) 把任意实数映射到 (0,1)，常用于概率输出或二元门控。"
           }
         }
       ],
@@ -11630,7 +11828,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-tanh-output",
@@ -11669,8 +11868,8 @@ window.QUIZ_DATA = {
           "text": "(0, ∞)",
           "correct": false,
           "why": {
-            "en": "tanh can be negative.",
-            "zh": "tanh 可以取负值。"
+            "en": "tanh can be negative. Correct basis: tanh(z) = (eᶻ − e^(−z))/(eᶻ + e^(−z)) maps ℝ into (−1, 1) and is zero-centred (tanh(0)=0).",
+            "zh": "tanh 可以取负值。正确依据：tanh(z) 的值域为 (−1,1)，且以 0 为中心（tanh(0)=0）。"
           }
         }
       ],
@@ -11687,7 +11886,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "tanh"
+      "stratum": "tanh",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-relu-output",
@@ -11726,8 +11926,8 @@ window.QUIZ_DATA = {
           "text": "(−∞, ∞)",
           "correct": false,
           "why": {
-            "en": "ReLU never outputs negative values.",
-            "zh": "ReLU 不会输出负值。"
+            "en": "ReLU never outputs negative values. Correct basis: ReLU clamps negative inputs to 0 and leaves positive inputs unchanged, so outputs are non-negative and unbounded above.",
+            "zh": "ReLU 不会输出负值。正确依据：ReLU 把负输入截断为 0、正输入原样输出，因此值域为 [0,∞)。"
           }
         }
       ],
@@ -11744,7 +11944,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-backprop-purpose",
@@ -11767,24 +11968,24 @@ window.QUIZ_DATA = {
           "text": "To shuffle the training dataset before each epoch.",
           "correct": false,
           "why": {
-            "en": "Shuffling is the DataLoader's job.",
-            "zh": "打乱数据由 DataLoader 完成。"
+            "en": "Shuffling is the DataLoader's job. Correct basis: Backprop applies the chain rule backwards through the computation graph to obtain ∂L/∂θ for every parameter, which the optimiser then uses.",
+            "zh": "打乱数据由 DataLoader 完成。正确依据：反向传播沿计算图反向应用链式法则，高效求出每个参数的 ∂L/∂θ，供优化器更新。"
           }
         },
         {
           "text": "To choose the number of layers in the network.",
           "correct": false,
           "why": {
-            "en": "Architecture choice is a design decision.",
-            "zh": "层数由设计者决定。"
+            "en": "Architecture choice is a design decision. Correct basis: Backprop applies the chain rule backwards through the computation graph to obtain ∂L/∂θ for every parameter, which the optimiser then uses.",
+            "zh": "层数由设计者决定。正确依据：反向传播沿计算图反向应用链式法则，高效求出每个参数的 ∂L/∂θ，供优化器更新。"
           }
         },
         {
           "text": "To store the model weights on disk.",
           "correct": false,
           "why": {
-            "en": "Saving weights is serialisation, not backprop.",
-            "zh": "保存权重是序列化，不是反向传播。"
+            "en": "Saving weights is serialisation, not backprop. Correct basis: Backprop applies the chain rule backwards through the computation graph to obtain ∂L/∂θ for every parameter, which the optimiser then uses.",
+            "zh": "保存权重是序列化，不是反向传播。正确依据：反向传播沿计算图反向应用链式法则，高效求出每个参数的 ∂L/∂θ，供优化器更新。"
           }
         }
       ],
@@ -11801,7 +12002,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-loss-vs-acc",
@@ -11824,24 +12026,24 @@ window.QUIZ_DATA = {
           "text": "Because the loss must be an integer.",
           "correct": false,
           "why": {
-            "en": "Loss values are real numbers, not integers.",
-            "zh": "损失是实数，不要求是整数。"
+            "en": "Loss values are real numbers, not integers. Correct basis: Gradient-based optimisers need ∂L/∂θ; if L is differentiable w.r.t. θ, the chain rule provides that signal.",
+            "zh": "损失是实数，不要求是整数。正确依据：基于梯度的优化器需要 ∂L/∂θ；损失对参数可导才能用链式法则给出更新信号。"
           }
         },
         {
           "text": "Because a differentiable loss guarantees the model has no local minima.",
           "correct": false,
           "why": {
-            "en": "Differentiability does not remove local minima.",
-            "zh": "可导不等于没有局部极小值。"
+            "en": "Differentiability does not remove local minima. Correct basis: Gradient-based optimisers need ∂L/∂θ; if L is differentiable w.r.t. θ, the chain rule provides that signal.",
+            "zh": "可导不等于没有局部极小值。正确依据：基于梯度的优化器需要 ∂L/∂θ；损失对参数可导才能用链式法则给出更新信号。"
           }
         },
         {
           "text": "Because training stops as soon as the loss is differentiable.",
           "correct": false,
           "why": {
-            "en": "Differentiability is a prerequisite, not a stopping condition.",
-            "zh": "可导是训练前提，不是终止条件。"
+            "en": "Differentiability is a prerequisite, not a stopping condition. Correct basis: Gradient-based optimisers need ∂L/∂θ; if L is differentiable w.r.t. θ, the chain rule provides that signal.",
+            "zh": "可导是训练前提，不是终止条件。正确依据：基于梯度的优化器需要 ∂L/∂θ；损失对参数可导才能用链式法则给出更新信号。"
           }
         }
       ],
@@ -11858,7 +12060,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-overfit",
@@ -11881,24 +12084,24 @@ window.QUIZ_DATA = {
           "text": "The model has too few parameters to fit the training data.",
           "correct": false,
           "why": {
-            "en": "Too few parameters causes underfitting.",
-            "zh": "参数太少导致欠拟合。"
+            "en": "Too few parameters causes underfitting. Correct basis: Overfitting: training error low, validation/test error high; remedies include more data, regularisation, dropout, early stopping and data augmentation.",
+            "zh": "参数太少导致欠拟合。正确依据：过拟合：训练误差很低而验证/测试误差高；对策有更多数据、正则化、Dropout、早停、数据增强。"
           }
         },
         {
           "text": "The model achieves zero gradient on every batch.",
           "correct": false,
           "why": {
-            "en": "Zero gradient is not the definition of overfitting.",
-            "zh": "梯度为零不是过拟合的定义。"
+            "en": "Zero gradient is not the definition of overfitting. Correct basis: Overfitting: training error low, validation/test error high; remedies include more data, regularisation, dropout, early stopping and data augmentation.",
+            "zh": "梯度为零不是过拟合的定义。正确依据：过拟合：训练误差很低而验证/测试误差高；对策有更多数据、正则化、Dropout、早停、数据增强。"
           }
         },
         {
           "text": "The model is trained with too few epochs.",
           "correct": false,
           "why": {
-            "en": "Too few epochs typically causes underfitting.",
-            "zh": "训练轮数太少通常导致欠拟合。"
+            "en": "Too few epochs typically causes underfitting. Correct basis: Overfitting: training error low, validation/test error high; remedies include more data, regularisation, dropout, early stopping and data augmentation.",
+            "zh": "训练轮数太少通常导致欠拟合。正确依据：过拟合：训练误差很低而验证/测试误差高；对策有更多数据、正则化、Dropout、早停、数据增强。"
           }
         }
       ],
@@ -11915,7 +12118,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-early-stop",
@@ -11938,24 +12142,24 @@ window.QUIZ_DATA = {
           "text": "It reduces the number of parameters by deleting layers.",
           "correct": false,
           "why": {
-            "en": "Early stopping does not change the architecture.",
-            "zh": "早停不改变网络结构。"
+            "en": "Early stopping does not change the architecture. Correct basis: Monitoring a held-out validation set lets training halt near the point of best generalisation.",
+            "zh": "早停不改变网络结构。正确依据：监控留出验证集，在泛化能力最佳处停止训练，避免继续 Memorize 训练噪声。"
           }
         },
         {
           "text": "It forces the learning rate to increase over time.",
           "correct": false,
           "why": {
-            "en": "It does not raise the learning rate.",
-            "zh": "不会提高学习率。"
+            "en": "It does not raise the learning rate. Correct basis: Monitoring a held-out validation set lets training halt near the point of best generalisation.",
+            "zh": "不会提高学习率。正确依据：监控留出验证集，在泛化能力最佳处停止训练，避免继续 Memorize 训练噪声。"
           }
         },
         {
           "text": "It replaces the training set with the test set.",
           "correct": false,
           "why": {
-            "en": "The test set must never be used for training or early-stopping decisions.",
-            "zh": "测试集绝不能用于训练或早停决策。"
+            "en": "The test set must never be used for training or early-stopping decisions. Correct basis: Monitoring a held-out validation set lets training halt near the point of best generalisation.",
+            "zh": "测试集绝不能用于训练或早停决策。正确依据：监控留出验证集，在泛化能力最佳处停止训练，避免继续 Memorize 训练噪声。"
           }
         }
       ],
@@ -11972,7 +12176,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-dl-zerograd-why",
@@ -11995,24 +12200,24 @@ window.QUIZ_DATA = {
           "text": "Because `optimizer.step()` only computes gradients and never uses them.",
           "correct": false,
           "why": {
-            "en": "step() applies the stored gradients to update parameters.",
-            "zh": "step() 会用已存梯度更新参数。"
+            "en": "step() applies the stored gradients to update parameters. Correct basis: Accumulation supports use cases like summing gradients over several mini-batches; for standard training you clear `.grad` before each `backward()`.",
+            "zh": "step() 会用已存梯度更新参数。正确依据：累加设计便于多批次梯度累积；标准训练中需在每次 `backward()` 前显式清零 `.grad`。"
           }
         },
         {
           "text": "Because `.grad` stores forward activations, not gradients.",
           "correct": false,
           "why": {
-            "en": "`.grad` stores gradients; activations are kept in the computation graph.",
-            "zh": "`.grad` 存的是梯度，激活值在计算图中。"
+            "en": "`.grad` stores gradients; activations are kept in the computation graph. Correct basis: Accumulation supports use cases like summing gradients over several mini-batches; for standard training you clear `.grad` before each `backward()`.",
+            "zh": "`.grad` 存的是梯度，激活值在计算图中。正确依据：累加设计便于多批次梯度累积；标准训练中需在每次 `backward()` 前显式清零 `.grad`。"
           }
         },
         {
           "text": "Because PyTorch resets them only when the model is in eval mode.",
           "correct": false,
           "why": {
-            "en": "eval mode does not clear `.grad`.",
-            "zh": "eval 模式不会清零 `.grad`。"
+            "en": "eval mode does not clear `.grad`. Correct basis: Accumulation supports use cases like summing gradients over several mini-batches; for standard training you clear `.grad` before each `backward()`.",
+            "zh": "eval 模式不会清零 `.grad`。正确依据：累加设计便于多批次梯度累积；标准训练中需在每次 `backward()` 前显式清零 `.grad`。"
           }
         }
       ],
@@ -12029,7 +12234,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "exam"
     },
     {
       "id": "ext2-bp-add-const",
@@ -12086,7 +12292,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "add"
+      "stratum": "add",
+      "level": "exam"
     },
     {
       "id": "ext2-bp-mul-const",
@@ -12143,7 +12350,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-bp-square",
@@ -12200,7 +12408,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "ext2-bp-relu-pos",
@@ -12257,7 +12466,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "ext2-bp-order",
@@ -12280,8 +12490,8 @@ window.QUIZ_DATA = {
           "text": "Start at ∂L/∂a and move forwards to ∂L/∂c.",
           "correct": false,
           "why": {
-            "en": "Forward order cannot compute ∂L/∂a without downstream derivatives.",
-            "zh": "按前向顺序无法在缺少下游导数时求 ∂L/∂a。"
+            "en": "Forward order cannot compute ∂L/∂a without downstream derivatives. Correct basis: Backprop starts with the upstream gradient at the output and repeatedly applies the chain rule backwards, reusing each node's gradient for its predecessors.",
+            "zh": "按前向顺序无法在缺少下游导数时求 ∂L/∂a。正确依据：反向传播从输出端的 ∂L/∂c 开始，依次向左应用链式法则，并将已算出的梯度供前驱节点复用。"
           }
         },
         {
@@ -12296,8 +12506,8 @@ window.QUIZ_DATA = {
           "text": "Only compute ∂L/∂c, since earlier gradients are not needed.",
           "correct": false,
           "why": {
-            "en": "Updating parameters requires gradients for all layers.",
-            "zh": "更新所有层参数需要各层梯度。"
+            "en": "Updating parameters requires gradients for all layers. Correct basis: Backprop starts with the upstream gradient at the output and repeatedly applies the chain rule backwards, reusing each node's gradient for its predecessors.",
+            "zh": "更新所有层参数需要各层梯度。正确依据：反向传播从输出端的 ∂L/∂c 开始，依次向左应用链式法则，并将已算出的梯度供前驱节点复用。"
           }
         }
       ],
@@ -12314,7 +12524,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "exam"
     },
     {
       "id": "ext2-cnn-pad-corner",
@@ -12371,7 +12582,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "ext2-cnn-nopad-corner",
@@ -12428,7 +12640,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "nopad"
+      "stratum": "nopad",
+      "level": "exam"
     },
     {
       "id": "ext2-cnn-kernel-entry",
@@ -12485,7 +12698,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "kernel"
+      "stratum": "kernel",
+      "level": "exam"
     },
     {
       "id": "ext2-cnn-bias",
@@ -12542,7 +12756,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "kernel"
+      "stratum": "kernel",
+      "level": "exam"
     },
     {
       "id": "ext2-cnn-output-channel",
@@ -12599,7 +12814,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "kernel"
+      "stratum": "kernel",
+      "level": "exam"
     },
     {
       "id": "multi-g24-f-values",
@@ -12659,7 +12875,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "challenge"
     },
     {
       "id": "multi-g26-f-values",
@@ -12721,7 +12938,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "challenge"
     },
     {
       "id": "multi-r26-dfs-bfs",
@@ -12752,8 +12970,8 @@ window.QUIZ_DATA = {
           "text": "DFS from S visits S, A, C, B, D, E in that order.",
           "correct": false,
           "why": {
-            "en": "False: C's neighbours are listed [E, B], so E is explored before B.",
-            "zh": "错误：C 的邻居顺序是 [E, B]，因此先访问 E 再访问 B。"
+            "en": "False: C's neighbours are listed [E, B], so E is explored before B. Correct basis: BFS parent of D is S, so the shortest path to D is the single edge S → D.",
+            "zh": "错误：C 的邻居顺序是 [E, B]，因此先访问 E 再访问 B。正确依据：D 的 BFS 父节点是 S，故到 D 的最短路就是直连边 S → D。"
           }
         },
         {
@@ -12783,7 +13001,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Resit",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "challenge"
     },
     {
       "id": "multi-bn24-cpt",
@@ -12845,7 +13064,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "challenge"
     },
     {
       "id": "multi-bn26-cpt",
@@ -12907,7 +13127,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "challenge"
     },
     {
       "id": "multi-bp24-chain",
@@ -12969,7 +13190,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "challenge"
     },
     {
       "id": "multi-bp26r-chain",
@@ -13031,7 +13253,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Resit",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "challenge"
     },
     {
       "id": "multi-cnn24-cells",
@@ -13093,7 +13316,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "multi-cnn26-cells",
@@ -13155,7 +13379,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "multi-cnnr-cells",
@@ -13215,7 +13440,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "2025/26 Resit",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "challenge"
     },
     {
       "id": "multi-ext-g24-paths",
@@ -13277,7 +13503,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "challenge"
     },
     {
       "id": "multi-ext-g26-paths",
@@ -13339,7 +13566,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "Extended",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "challenge"
     },
     {
       "id": "multi-ext-bn24-dsep",
@@ -13403,7 +13631,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "Extended",
-      "stratum": "dsep"
+      "stratum": "dsep",
+      "level": "challenge"
     },
     {
       "id": "multi-ext-dl-pytorch",
@@ -13442,8 +13671,8 @@ window.QUIZ_DATA = {
           "text": "`model.eval()` should be called once per epoch before the forward pass.",
           "correct": false,
           "why": {
-            "en": "False: `model.eval()` is for evaluation/inference, not training.",
-            "zh": "错误：`model.eval()` 用于评估/推理，不应该在训练每轮调用。"
+            "en": "False: `model.eval()` is for evaluation/inference, not training. Correct basis: `eval()` turns off Dropout and freezes BatchNorm; `zero_grad()` prevents gradient accumulation.",
+            "zh": "错误：`model.eval()` 用于评估/推理，不应该在训练每轮调用。正确依据：`eval()` 关闭 Dropout 并冻结 BatchNorm；`zero_grad()` 防止梯度累加。"
           }
         }
       ],
@@ -13463,7 +13692,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "Extended",
-      "stratum": "pytorch"
+      "stratum": "pytorch",
+      "level": "challenge"
     },
     {
       "id": "multi-ext-bp-rules",
@@ -13525,7 +13755,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "Extended",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "challenge"
     },
     {
       "id": "multi-ext-cnn-dims",
@@ -13587,7 +13818,8 @@ window.QUIZ_DATA = {
       },
       "multi": true,
       "paper": "Extended",
-      "stratum": "dim"
+      "stratum": "dim",
+      "level": "challenge"
     },
     {
       "id": "cov24-q1-visited",
@@ -13610,24 +13842,24 @@ window.QUIZ_DATA = {
           "text": "It makes DFS always find the cheapest path.",
           "correct": false,
           "why": {
-            "en": "A visited set prevents revisiting but does not make DFS cost-optimal.",
-            "zh": "visited 只防止重复展开，不能让 DFS 保证代价最优。"
+            "en": "A visited set prevents revisiting but does not make DFS cost-optimal. Correct basis: With graph search, each state is expanded at most once.",
+            "zh": "visited 只防止重复展开，不能让 DFS 保证代价最优。正确依据：图搜索中每个状态最多展开一次。"
           }
         },
         {
           "text": "It forces every edge weight to be 1.",
           "correct": false,
           "why": {
-            "en": "Edge weights are given on the graph and are unchanged by the visited rule.",
-            "zh": "边权由题目给定，与是否已访问无关。"
+            "en": "Edge weights are given on the graph and are unchanged by the visited rule. Correct basis: With graph search, each state is expanded at most once.",
+            "zh": "边权由题目给定，与是否已访问无关。正确依据：图搜索中每个状态最多展开一次。"
           }
         },
         {
           "text": "It removes the need for a priority queue in A*.",
           "correct": false,
           "why": {
-            "en": "A* still requires a priority queue ordered by f = g + h.",
-            "zh": "A* 仍需按 f=g+h 排序的优先队列。"
+            "en": "A* still requires a priority queue ordered by f = g + h. Correct basis: With graph search, each state is expanded at most once.",
+            "zh": "A* 仍需按 f=g+h 排序的优先队列。正确依据：图搜索中每个状态最多展开一次。"
           }
         }
       ],
@@ -13646,7 +13878,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "cov24-q1-astar-second",
@@ -13705,7 +13938,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "cov24-q1-h-admissible",
@@ -13728,8 +13962,8 @@ window.QUIZ_DATA = {
           "text": "No, because h(S)=6 is larger than the edge cost S→A=2.",
           "correct": false,
           "why": {
-            "en": "Comparing h(S) with one edge cost confuses h* with an edge weight.",
-            "zh": "把 h(S) 与单条边权比较是混淆了 h* 与边权。"
+            "en": "Comparing h(S) with one edge cost confuses h* with an edge weight. Correct basis: Compare: h(S)=6≤8, h(A)=2≤6, h(B)=5≤9, h(C)=2≤2, h(D)=1≤5 ⇒ all h(n) ≤ h*(n), so h is admissible.",
+            "zh": "把 h(S) 与单条边权比较是混淆了 h* 与边权。正确依据：逐点比较：h(S)=6≤8、h(A)=2≤6、h(B)=5≤9、h(C)=2≤2、h(D)=1≤5 ⇒ 全部满足 h(n)≤h*(n)，故可采纳。"
           }
         },
         {
@@ -13744,8 +13978,8 @@ window.QUIZ_DATA = {
           "text": "Admissibility can only be checked if all edge costs are equal.",
           "correct": false,
           "why": {
-            "en": "Admissibility is defined for arbitrary non-negative edge costs.",
-            "zh": "可采纳性适用于任意非负边权，不要求边权相等。"
+            "en": "Admissibility is defined for arbitrary non-negative edge costs. Correct basis: Compare: h(S)=6≤8, h(A)=2≤6, h(B)=5≤9, h(C)=2≤2, h(D)=1≤5 ⇒ all h(n) ≤ h*(n), so h is admissible.",
+            "zh": "可采纳性适用于任意非负边权，不要求边权相等。正确依据：逐点比较：h(S)=6≤8、h(A)=2≤6、h(B)=5≤9、h(C)=2≤2、h(D)=1≤5 ⇒ 全部满足 h(n)≤h*(n)，故可采纳。"
           }
         }
       ],
@@ -13764,7 +13998,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "heuristic"
+      "stratum": "heuristic",
+      "level": "exam"
     },
     {
       "id": "cov24-q1-h-consistency",
@@ -13795,8 +14030,8 @@ window.QUIZ_DATA = {
           "text": "Yes, because h is admissible everywhere.",
           "correct": false,
           "why": {
-            "en": "Admissible does not guarantee consistent — S→A is a counterexample.",
-            "zh": "可采纳不保证一致；S→A 正是反例。"
+            "en": "Admissible does not guarantee consistent — S→A is a counterexample. Correct basis: On S→A: 6 ≤ 2 + 2 = 4 is false.",
+            "zh": "可采纳不保证一致；S→A 正是反例。正确依据：在 S→A 上：6 ≤ 2+2=4 不成立。"
           }
         },
         {
@@ -13823,7 +14058,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "edge"
+      "stratum": "edge",
+      "level": "exam"
     },
     {
       "id": "cov24-q1-bfs-vs-dfs-cost",
@@ -13846,8 +14082,8 @@ window.QUIZ_DATA = {
           "text": "DFS is cost-optimal because it returned cost 8.",
           "correct": false,
           "why": {
-            "en": "DFS happened to find the cheaper path here, but gives no general guarantee.",
-            "zh": "DFS 这次恰好找到更便宜的路径，但没有一般性保证。"
+            "en": "DFS happened to find the cheaper path here, but gives no general guarantee. Correct basis: BFS minimises edge count; A* (f=g+h) finds the cost-8 optimal path.",
+            "zh": "DFS 这次恰好找到更便宜的路径，但没有一般性保证。正确依据：BFS 最小化边数；A*（f=g+h）才找到代价 8 的最优路径。"
           }
         },
         {
@@ -13882,7 +14118,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "cov26-q1-dfs-order",
@@ -13905,24 +14142,24 @@ window.QUIZ_DATA = {
           "text": "S, A, C, E, B, D",
           "correct": false,
           "why": {
-            "en": "S, A, C, E, B, D skips D at C — alphabetical order puts D before E.",
-            "zh": "S, A, C, E, B, D 在 C 处跳过了 D；字母序 D 在 E 之前。"
+            "en": "S, A, C, E, B, D skips D at C — alphabetical order puts D before E. Correct basis: DFS expands S, A, C, D, B in that order, then backtracks to expand E.",
+            "zh": "S, A, C, E, B, D 在 C 处跳过了 D；字母序 D 在 E 之前。正确依据：DFS 依次展开 S、A、C、D、B，回溯后再展开 E。"
           }
         },
         {
           "text": "S, A, B, C, D, E",
           "correct": false,
           "why": {
-            "en": "S, A, B, C, D, E expands B before C, but A's successor is only C.",
-            "zh": "S, A, B, C, D, E 在 A 处选了 B，但 A 的后继只有 C。"
+            "en": "S, A, B, C, D, E expands B before C, but A's successor is only C. Correct basis: DFS expands S, A, C, D, B in that order, then backtracks to expand E.",
+            "zh": "S, A, B, C, D, E 在 A 处选了 B，但 A 的后继只有 C。正确依据：DFS 依次展开 S、A、C、D、B，回溯后再展开 E。"
           }
         },
         {
           "text": "S, C, A, B, D, E",
           "correct": false,
           "why": {
-            "en": "S, C, A, B, D, E does not follow alphabetical order at S (A < C).",
-            "zh": "S, C, A, B, D, E 在 S 处违反字母序（A < C）。"
+            "en": "S, C, A, B, D, E does not follow alphabetical order at S (A < C). Correct basis: DFS expands S, A, C, D, B in that order, then backtracks to expand E.",
+            "zh": "S, C, A, B, D, E 在 S 处违反字母序（A < C）。正确依据：DFS 依次展开 S、A、C、D、B，回溯后再展开 E。"
           }
         }
       ],
@@ -13941,7 +14178,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "cov26-q1-dfs-path",
@@ -13980,8 +14218,8 @@ window.QUIZ_DATA = {
           "text": "S → B → D → E",
           "correct": false,
           "why": {
-            "en": "S → B → D → E is not DFS since A < B at S.",
-            "zh": "S → B → D → E 不符合 S 处 A < B 的字母序。"
+            "en": "S → B → D → E is not DFS since A < B at S. Correct basis: Parent chain: S→A→C→D→E.",
+            "zh": "S → B → D → E 不符合 S 处 A < B 的字母序。正确依据：父指针链即 S→A→C→D→E。"
           }
         }
       ],
@@ -14000,7 +14238,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "dfs"
+      "stratum": "dfs",
+      "level": "exam"
     },
     {
       "id": "cov26-q1-greedy-order",
@@ -14031,8 +14270,8 @@ window.QUIZ_DATA = {
           "text": "S, A, C, D, B, E",
           "correct": false,
           "why": {
-            "en": "S, A, C, D, B, E is DFS's order, not greedy's.",
-            "zh": "S, A, C, D, B, E 是 DFS 的顺序。"
+            "en": "S, A, C, D, B, E is DFS's order, not greedy's. Correct basis: Greedy: S → C (h=2 smallest among A/B/C) → E (h=0).",
+            "zh": "S, A, C, D, B, E 是 DFS 的顺序。正确依据：贪婪：S → C（A/B/C 中 h=2 最小）→ E（h=0）。"
           }
         },
         {
@@ -14059,7 +14298,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "exam"
     },
     {
       "id": "cov26-q1-astar-order",
@@ -14074,43 +14314,49 @@ window.QUIZ_DATA = {
           "text": "S, A, B, C, D, E",
           "correct": true,
           "why": {
-            "en": "f(A)=2+3=5 is smallest → A. Frontier then B(3+4=7), C(5+2=7), C via A(2+3+2=7); alphabetical tie-break picks B, then C, then D, then E.",
-            "zh": "f(A)=2+3=5 最小 → A；前沿 B(7)、C(7) 同分按字母序先 B 再 C，随后 D(6+1=7) 与 E(8+0=8)（经 C 到 E 时 g=8）。"
+            "en": "Expand A first (f=5). Its frontier is B(7) and C(7) — C has g=5 both directly from S and via A, so f(C)=7 either way. Alphabetical tie-break selects B before C; expanding B then adds D(f=7), so the order is S, A, B, C, D, E.",
+            "zh": "先展开 A（f=5）。此时前沿为 B(7) 与 C(7)（C 经 S 或经 A 都是 g=5，f=7）；按字母序平局先选 B，展开 B 后才产生 D(f=7)，因此顺序为 S, A, B, C, D, E。"
           }
         },
         {
           "text": "S, C, E",
           "correct": false,
           "why": {
-            "en": "S, C, E is greedy's order (ignores g).",
-            "zh": "S, C, E 是贪婪顺序（忽略 g）。"
+            "en": "S, C, E is greedy best-first (priority h only): it ignores accumulated cost g, so it jumps straight to the lowest-h neighbour C.",
+            "zh": "S, C, E 是贪婪最佳优先（只按 h 排序，忽略累计代价 g），所以直接跳到 h 最小的邻居 C。"
           }
         },
         {
           "text": "S, A, C, D, B, E",
           "correct": false,
           "why": {
-            "en": "S, A, C, D, B, E is DFS's order (ignores f).",
-            "zh": "S, A, C, D, B, E 是 DFS 顺序（忽略 f）。"
+            "en": "S, A, C, D, B, E is the DFS order (deepest-first with alphabetical tie-break), not A* — it ignores f = g + h and does not stop at E before backtracking to B.",
+            "zh": "S, A, C, D, B, E 是 DFS 顺序（深度优先 + 字母序平局），它不看 f=g+h，而且到 E 前还回溯去展开 B。"
           }
         },
         {
           "text": "S, A, D, B, C, E",
           "correct": false,
           "why": {
-            "en": "S, A, D, B, C, E is the 2024/25 A* order, not the 2025/26 one.",
-            "zh": "S, A, D, B, C, E 是 2024/25 卷的 A* 顺序，不是 2025/26 卷。"
+            "en": "S, A, D, B, C, E is the 2024/25 A* order; on the 2025/26 graph D only enters the frontier after B is expanded (g(D)=3+3=6, f(D)=7).",
+            "zh": "S, A, D, B, C, E 是 2024/25 卷的 A* 顺序；在 2025/26 图中，D 要在展开 B 之后才进入前沿（g(D)=3+3=6, f(D)=7）。"
           }
         }
       ],
       "steps": {
         "en": [
-          "From S: f(A)=2+3=5, f(B)=3+4=7, f(C)=5+2=7 → expand A.",
-          "Then B(f=7), C(f=7, via S or A), D(f=6+1=7), E(f=8+0=8) in alphabetical order on ties."
+          "Start S (g=0, h=5, f=5) → successors A(f=2+3=5), B(f=3+4=7), C(f=5+2=7); smallest f is A.",
+          "Expand A (g=2): C via A has g=2+3=5, f=5+2=7 (same as direct S→C), so the frontier is B(f=7) and C(f=7).",
+          "Ties are resolved alphabetically (the exam's rule), so B is expanded next: B(g=3) generates D with g=3+3=6, f=6+1=7.",
+          "Frontier now C(f=7), D(f=7) → C wins alphabetically; C generates E with g=5+3=8, f=8.",
+          "Frontier D(f=7), E(f=8) → expand D, then E (f=8) and stop: S, A, B, C, D, E."
         ],
         "zh": [
-          "从 S：f(A)=5, f(B)=7, f(C)=7 → 先展开 A。",
-          "之后按 f 与字母序依次 B(7)、C(7)、D(7)、E(8)。"
+          "从 S（g=0, h=5, f=5）出发：A(f=2+3=5)、B(f=3+4=7)、C(f=5+2=7)，f 最小的是 A。",
+          "展开 A（g=2）：经 A 到 C 得 g=2+3=5、f=7，与直接 S→C 相同，前沿为 B(7)、C(7)。",
+          "按原卷字母序平局规则先展开 B：B(g=3) 产生 D，g=3+3=6、f=6+1=7。",
+          "此时前沿 C(7)、D(7)，按字母序选 C；C 产生 E，g=5+3=8、f=8。",
+          "前沿 D(7)、E(8)：先展开 D，再展开 E（f=8）并停止，故顺序为 S, A, B, C, D, E。"
         ]
       },
       "key": {
@@ -14118,7 +14364,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "challenge"
     },
     {
       "id": "cov26-q1-astar-path",
@@ -14177,7 +14424,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "astar"
+      "stratum": "astar",
+      "level": "exam"
     },
     {
       "id": "cov26-q1-h-consistent",
@@ -14216,8 +14464,8 @@ window.QUIZ_DATA = {
           "text": "Consistency cannot hold for an undirected graph.",
           "correct": false,
           "why": {
-            "en": "Consistency is well-defined on undirected graphs (checked per direction).",
-            "zh": "无向图同样可逐方向检验一致性。"
+            "en": "Consistency is well-defined on undirected graphs (checked per direction). Correct basis: All edges on G26 pass (e.g. S→A equality 5=2+3), so A* is guaranteed cost-optimal.",
+            "zh": "无向图同样可逐方向检验一致性。正确依据：G26 所有边均通过（如 S→A 取等号 5=2+3），故 A* 保证代价最优。"
           }
         }
       ],
@@ -14236,7 +14484,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "edge"
+      "stratum": "edge",
+      "level": "exam"
     },
     {
       "id": "cov26-q1-greedy-vs-astar",
@@ -14259,24 +14508,24 @@ window.QUIZ_DATA = {
           "text": "A* ignores h and uses only g.",
           "correct": false,
           "why": {
-            "en": "A* uses both g and h.",
-            "zh": "A* 同时使用 g 和 h。"
+            "en": "A* uses both g and h. Correct basis: S's successors: A(f=5), B(f=7), C(f=7); A wins under A*, C wins under greedy (h=2).",
+            "zh": "A* 同时使用 g 和 h。正确依据：S 的后继：A 的 f=5、B 的 f=7、C 的 f=7；A* 选 A，贪婪选 h 最小的 C。"
           }
         },
         {
           "text": "Greedy uses f=g+h while A* uses h only.",
           "correct": false,
           "why": {
-            "en": "The roles are reversed: greedy uses h, A* uses f=g+h.",
-            "zh": "两者角色相反：贪婪用 h，A* 用 f=g+h。"
+            "en": "The roles are reversed: greedy uses h, A* uses f=g+h. Correct basis: S's successors: A(f=5), B(f=7), C(f=7); A wins under A*, C wins under greedy (h=2).",
+            "zh": "两者角色相反：贪婪用 h，A* 用 f=g+h。正确依据：S 的后继：A 的 f=5、B 的 f=7、C 的 f=7；A* 选 A，贪婪选 h 最小的 C。"
           }
         },
         {
           "text": "A* always picks the alphabetically first successor regardless of costs.",
           "correct": false,
           "why": {
-            "en": "Alphabetical order only breaks ties in f or h.",
-            "zh": "字母序只用于同分时的平局。"
+            "en": "Alphabetical order only breaks ties in f or h. Correct basis: S's successors: A(f=5), B(f=7), C(f=7); A wins under A*, C wins under greedy (h=2).",
+            "zh": "字母序只用于同分时的平局。正确依据：S 的后继：A 的 f=5、B 的 f=7、C 的 f=7；A* 选 A，贪婪选 h 最小的 C。"
           }
         }
       ],
@@ -14295,7 +14544,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "greedy"
+      "stratum": "greedy",
+      "level": "exam"
     },
     {
       "id": "cov24-q2-topo-order",
@@ -14318,24 +14568,24 @@ window.QUIZ_DATA = {
           "text": "C, A, B, D, E",
           "correct": false,
           "why": {
-            "en": "C cannot appear before its parents A and B.",
-            "zh": "C 不能排在父母 A、B 之前。"
+            "en": "C cannot appear before its parents A and B. Correct basis: A DAG's topological order puts every parent before its children.",
+            "zh": "C 不能排在父母 A、B 之前。正确依据：DAG 的拓扑序要求每条弧的起点在终点之前。"
           }
         },
         {
           "text": "A, B, D, C, E",
           "correct": false,
           "why": {
-            "en": "D needs C as a parent, so D cannot precede C.",
-            "zh": "D 的父母是 C，故 D 不能在 C 前。"
+            "en": "D needs C as a parent, so D cannot precede C. Correct basis: A DAG's topological order puts every parent before its children.",
+            "zh": "D 的父母是 C，故 D 不能在 C 前。正确依据：DAG 的拓扑序要求每条弧的起点在终点之前。"
           }
         },
         {
           "text": "B, E, C, D, A",
           "correct": false,
           "why": {
-            "en": "E needs B and C; A and B are roots and cannot appear after children.",
-            "zh": "E 依赖 B、C；A、B 是根节点，不能出现在子节点之后。"
+            "en": "E needs B and C; A and B are roots and cannot appear after children. Correct basis: A DAG's topological order puts every parent before its children.",
+            "zh": "E 依赖 B、C；A、B 是根节点，不能出现在子节点之后。正确依据：DAG 的拓扑序要求每条弧的起点在终点之前。"
           }
         }
       ],
@@ -14354,7 +14604,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "valid"
+      "stratum": "valid",
+      "level": "exam"
     },
     {
       "id": "cov24-q2-complement-cpt",
@@ -14413,7 +14664,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "exam"
     },
     {
       "id": "cov24-q2-denominator",
@@ -14452,8 +14704,8 @@ window.QUIZ_DATA = {
           "text": "0.0315 × 0.054",
           "correct": false,
           "why": {
-            "en": "Denominator is a SUM over hidden variable A, not a product.",
-            "zh": "分母是对隐变量 A 求和，而不是相乘。"
+            "en": "Denominator is a SUM over hidden variable A, not a product. Correct basis: P(A|B,C,D) = 0.0315 / 0.0855 ≈ 0.368.",
+            "zh": "分母是对隐变量 A 求和，而不是相乘。正确依据：P(A|B,C,D) = 0.0315/0.0855 ≈ 0.368。"
           }
         }
       ],
@@ -14472,7 +14724,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "numerator"
+      "stratum": "numerator",
+      "level": "exam"
     },
     {
       "id": "cov24-q2-joint-term",
@@ -14531,7 +14784,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "joint"
+      "stratum": "joint",
+      "level": "exam"
     },
     {
       "id": "cov26-q2-roots-independent",
@@ -14554,8 +14808,8 @@ window.QUIZ_DATA = {
           "text": "0.2 + 0.6 = 0.8",
           "correct": false,
           "why": {
-            "en": "Joint probability of independent events is a product, not a sum.",
-            "zh": "独立事件的联合概率是乘积，不是求和。"
+            "en": "Joint probability of independent events is a product, not a sum. Correct basis: P(A,B) = P(A)P(B) = 0.2 × 0.6 = 0.12.",
+            "zh": "独立事件的联合概率是乘积，不是求和。正确依据：P(A,B)=P(A)P(B)=0.2×0.6=0.12。"
           }
         },
         {
@@ -14590,7 +14844,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "cov26-q2-denominator",
@@ -14629,8 +14884,8 @@ window.QUIZ_DATA = {
           "text": "0.0168 / 0.096",
           "correct": false,
           "why": {
-            "en": "The denominator is a sum over A, not a ratio.",
-            "zh": "分母是对 A 求和，不是比值。"
+            "en": "The denominator is a sum over A, not a ratio. Correct basis: P(A|B,C,D) = 0.0168 / 0.1128 ≈ 0.149.",
+            "zh": "分母是对 A 求和，不是比值。正确依据：P(A|B,C,D)=0.0168/0.1128≈0.149。"
           }
         }
       ],
@@ -14649,7 +14904,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "denominator"
+      "stratum": "denominator",
+      "level": "exam"
     },
     {
       "id": "cov26-q2-complement-cpt",
@@ -14708,7 +14964,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "exam"
     },
     {
       "id": "covr-q2-joint-factor-order",
@@ -14767,7 +15024,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "factor"
+      "stratum": "factor",
+      "level": "exam"
     },
     {
       "id": "covr-q2-denominator",
@@ -14826,7 +15084,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "denominator"
+      "stratum": "denominator",
+      "level": "exam"
     },
     {
       "id": "covr-q2-complement-cpt",
@@ -14849,8 +15108,8 @@ window.QUIZ_DATA = {
           "text": "0.3 and 0.5",
           "correct": false,
           "why": {
-            "en": "Those are P(B|A) and P(C|A) themselves.",
-            "zh": "它们是 P(B|A)、P(C|A) 本身。"
+            "en": "Those are P(B|A) and P(C|A) themselves. Correct basis: P(¬B|A) = 1 − 0.3 = 0.7; P(¬C|A) = 1 − 0.5 = 0.5.",
+            "zh": "它们是 P(B|A)、P(C|A) 本身。正确依据：P(¬B|A)=1−0.3=0.7；P(¬C|A)=1−0.5=0.5。"
           }
         },
         {
@@ -14885,7 +15144,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "cpt"
+      "stratum": "cpt",
+      "level": "exam"
     },
     {
       "id": "cov24-q3a-vanish-cause",
@@ -14944,7 +15204,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "exam"
     },
     {
       "id": "cov24-q3a-explode-cause",
@@ -14975,16 +15236,16 @@ window.QUIZ_DATA = {
           "text": "Because the dataset is too small.",
           "correct": false,
           "why": {
-            "en": "Dataset size alone does not cause exponential gradient growth.",
-            "zh": "数据集大小本身不会导致梯度指数增大。"
+            "en": "Dataset size alone does not cause exponential gradient growth. Correct basis: Remedies: gradient clipping, careful initialisation, normalisation, residual connections.",
+            "zh": "数据集大小本身不会导致梯度指数增大。正确依据：对策：梯度裁剪、合理初始化、归一化层、残差连接。"
           }
         },
         {
           "text": "Because gradient clipping increases the gradient norm.",
           "correct": false,
           "why": {
-            "en": "Gradient clipping CAPS the norm; it is a remedy, not a cause.",
-            "zh": "梯度裁剪是限制梯度范数的对策，不是成因。"
+            "en": "Gradient clipping CAPS the norm; it is a remedy, not a cause. Correct basis: Remedies: gradient clipping, careful initialisation, normalisation, residual connections.",
+            "zh": "梯度裁剪是限制梯度范数的对策，不是成因。正确依据：对策：梯度裁剪、合理初始化、归一化层、残差连接。"
           }
         }
       ],
@@ -15003,7 +15264,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "explod"
+      "stratum": "explod",
+      "level": "exam"
     },
     {
       "id": "cov24-q3a-residual",
@@ -15026,24 +15288,24 @@ window.QUIZ_DATA = {
           "text": "It replaces all matrix multiplications with additions.",
           "correct": false,
           "why": {
-            "en": "F(x) still contains matrix multiplications.",
-            "zh": "F(x) 内部仍含矩阵乘法。"
+            "en": "F(x) still contains matrix multiplications. Correct basis: The identity term I keeps the Jacobian from shrinking to zero.",
+            "zh": "F(x) 内部仍含矩阵乘法。正确依据：恒等项 I 防止雅可比整体衰减为 0。"
           }
         },
         {
           "text": "It doubles the number of parameters in every layer.",
           "correct": false,
           "why": {
-            "en": "Residual connections add no extra parameters.",
-            "zh": "残差连接不引入额外参数。"
+            "en": "Residual connections add no extra parameters. Correct basis: The identity term I keeps the Jacobian from shrinking to zero.",
+            "zh": "残差连接不引入额外参数。正确依据：恒等项 I 防止雅可比整体衰减为 0。"
           }
         },
         {
           "text": "It makes the loss function convex.",
           "correct": false,
           "why": {
-            "en": "They improve gradient flow but do not make the loss convex.",
-            "zh": "它改善梯度流通，但不保证损失凸性。"
+            "en": "They improve gradient flow but do not make the loss convex. Correct basis: The identity term I keeps the Jacobian from shrinking to zero.",
+            "zh": "它改善梯度流通，但不保证损失凸性。正确依据：恒等项 I 防止雅可比整体衰减为 0。"
           }
         }
       ],
@@ -15062,7 +15324,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "vanish"
+      "stratum": "vanish",
+      "level": "exam"
     },
     {
       "id": "cov24-q3a-clipping",
@@ -15085,24 +15348,24 @@ window.QUIZ_DATA = {
           "text": "It sets all gradients to exactly zero.",
           "correct": false,
           "why": {
-            "en": "Zeroing all gradients stops learning entirely.",
-            "zh": "梯度全置零会让训练完全停止。"
+            "en": "Zeroing all gradients stops learning entirely. Correct basis: This is a standard remedy alongside proper initialisation and normalisation.",
+            "zh": "梯度全置零会让训练完全停止。正确依据：它与合理初始化、归一化层同为常见对策。"
           }
         },
         {
           "text": "It doubles the learning rate when gradients are large.",
           "correct": false,
           "why": {
-            "en": "Increasing the learning rate would worsen instability.",
-            "zh": "增大学习率只会加剧不稳定。"
+            "en": "Increasing the learning rate would worsen instability. Correct basis: This is a standard remedy alongside proper initialisation and normalisation.",
+            "zh": "增大学习率只会加剧不稳定。正确依据：它与合理初始化、归一化层同为常见对策。"
           }
         },
         {
           "text": "It replaces the loss with mean squared error.",
           "correct": false,
           "why": {
-            "en": "The loss function is unchanged by clipping.",
-            "zh": "裁剪不改变损失函数。"
+            "en": "The loss function is unchanged by clipping. Correct basis: This is a standard remedy alongside proper initialisation and normalisation.",
+            "zh": "裁剪不改变损失函数。正确依据：它与合理初始化、归一化层同为常见对策。"
           }
         }
       ],
@@ -15121,7 +15384,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "explod"
+      "stratum": "explod",
+      "level": "exam"
     },
     {
       "id": "cov24-q3b-sigmoid-zero-centered",
@@ -15152,8 +15416,8 @@ window.QUIZ_DATA = {
           "text": "It is not differentiable.",
           "correct": false,
           "why": {
-            "en": "Sigmoid is smooth and differentiable everywhere.",
-            "zh": "sigmoid 处处可微。"
+            "en": "Sigmoid is smooth and differentiable everywhere. Correct basis: All next-layer weight gradients inherit the same sign ⇒ zig-zag updates.",
+            "zh": "sigmoid 处处可微。正确依据：下一层所有权重的梯度符号一致 ⇒ 更新呈锯齿状、收敛慢。"
           }
         },
         {
@@ -15180,7 +15444,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "exam"
     },
     {
       "id": "cov24-q3b-tanh-saturation",
@@ -15219,8 +15484,8 @@ window.QUIZ_DATA = {
           "text": "It can only be used in the output layer.",
           "correct": false,
           "why": {
-            "en": "Tanh is commonly used in hidden layers too.",
-            "zh": "tanh 也常用于隐藏层。"
+            "en": "Tanh is commonly used in hidden layers too. Correct basis: Saturation ⇒ vanishing gradients remains a problem.",
+            "zh": "tanh 也常用于隐藏层。正确依据：饱和导致梯度消失的问题依然存在。"
           }
         }
       ],
@@ -15239,7 +15504,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "sigmoid"
+      "stratum": "sigmoid",
+      "level": "exam"
     },
     {
       "id": "cov24-q3b-relu-cheap",
@@ -15278,8 +15544,8 @@ window.QUIZ_DATA = {
           "text": "It removes the need for a bias term.",
           "correct": false,
           "why": {
-            "en": "Bias terms are still used with ReLU.",
-            "zh": "使用 ReLU 时仍然需要偏置项。"
+            "en": "Bias terms are still used with ReLU. Correct basis: ReLU'(z) = 1 (z>0), 0 (z<0) ⇒ sparse activations and cheap gradients.",
+            "zh": "使用 ReLU 时仍然需要偏置项。正确依据：导数 1（z>0）/0（z<0）⇒ 激活稀疏、计算高效。"
           }
         }
       ],
@@ -15298,7 +15564,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "cov24-q3b-relu-dead",
@@ -15337,8 +15604,8 @@ window.QUIZ_DATA = {
           "text": "ReLU cannot be used with gradient descent.",
           "correct": false,
           "why": {
-            "en": "ReLU works with standard gradient descent and backprop.",
-            "zh": "ReLU 完全适用于梯度下降与反向传播。"
+            "en": "ReLU works with standard gradient descent and backprop. Correct basis: Leaky ReLU(z) = max(αz, z), α≈0.01, keeps a small negative slope.",
+            "zh": "ReLU 完全适用于梯度下降与反向传播。正确依据：Leaky ReLU(z)=max(αz,z)，α≈0.01，保留微小负斜率。"
           }
         }
       ],
@@ -15357,7 +15624,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "cov24-q3c-linear-collapse",
@@ -15380,16 +15648,16 @@ window.QUIZ_DATA = {
           "text": "Linear activations make the loss non-differentiable.",
           "correct": false,
           "why": {
-            "en": "Linear maps are differentiable everywhere.",
-            "zh": "线性映射处处可微。"
+            "en": "Linear maps are differentiable everywhere. Correct basis: Non-linear activations break this collapse and enable universal approximation.",
+            "zh": "线性映射处处可微。正确依据：非线性激活打破塌缩，使通用逼近成为可能。"
           }
         },
         {
           "text": "Linear activations force all weights to zero.",
           "correct": false,
           "why": {
-            "en": "Weights are learned, not forced to zero.",
-            "zh": "权重由训练得到，不会被强制归零。"
+            "en": "Weights are learned, not forced to zero. Correct basis: Non-linear activations break this collapse and enable universal approximation.",
+            "zh": "权重由训练得到，不会被强制归零。正确依据：非线性激活打破塌缩，使通用逼近成为可能。"
           }
         },
         {
@@ -15416,7 +15684,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "cov26-q3a-relu-reason",
@@ -15475,7 +15744,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "relu"
+      "stratum": "relu",
+      "level": "exam"
     },
     {
       "id": "cov26-q3b-optimizers",
@@ -15498,24 +15768,24 @@ window.QUIZ_DATA = {
           "text": "ReLU and sigmoid — one is adaptive, the other is not.",
           "correct": false,
           "why": {
-            "en": "ReLU and sigmoid are activation functions, not optimisers.",
-            "zh": "ReLU、sigmoid 是激活函数，不是优化器。"
+            "en": "ReLU and sigmoid are activation functions, not optimisers. Correct basis: Adam = adaptive moment estimation (per-parameter LR); plain SGD uses one global LR.",
+            "zh": "ReLU、sigmoid 是激活函数，不是优化器。正确依据：Adam 做逐参数自适应学习率；普通 SGD 使用统一学习率。"
           }
         },
         {
           "text": "Backprop and forward pass — one updates weights, the other computes outputs.",
           "correct": false,
           "why": {
-            "en": "Backprop computes gradients; it is not an optimiser.",
-            "zh": "反向传播负责计算梯度，不是优化器。"
+            "en": "Backprop computes gradients; it is not an optimiser. Correct basis: Adam = adaptive moment estimation (per-parameter LR); plain SGD uses one global LR.",
+            "zh": "反向传播负责计算梯度，不是优化器。正确依据：Adam 做逐参数自适应学习率；普通 SGD 使用统一学习率。"
           }
         },
         {
           "text": "SGD and cross-entropy — the latter is an optimiser.",
           "correct": false,
           "why": {
-            "en": "Cross-entropy is a loss function, not an optimiser.",
-            "zh": "交叉熵是损失函数，不是优化器。"
+            "en": "Cross-entropy is a loss function, not an optimiser. Correct basis: Adam = adaptive moment estimation (per-parameter LR); plain SGD uses one global LR.",
+            "zh": "交叉熵是损失函数，不是优化器。正确依据：Adam 做逐参数自适应学习率；普通 SGD 使用统一学习率。"
           }
         }
       ],
@@ -15534,7 +15804,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "optim"
+      "stratum": "optim",
+      "level": "exam"
     },
     {
       "id": "cov26-q3b-momentum",
@@ -15557,8 +15828,8 @@ window.QUIZ_DATA = {
           "text": "It removes the need to compute gradients.",
           "correct": false,
           "why": {
-            "en": "Momentum still uses ∇L at every step.",
-            "zh": "动量每步仍需计算梯度 ∇L。"
+            "en": "Momentum still uses ∇L at every step. Correct basis: β ∈ (0,1) smooths noisy mini-batch gradients.",
+            "zh": "动量每步仍需计算梯度 ∇L。正确依据：β∈(0,1) 平滑小批量梯度的噪声。"
           }
         },
         {
@@ -15573,8 +15844,8 @@ window.QUIZ_DATA = {
           "text": "It makes every parameter update exactly equal in size.",
           "correct": false,
           "why": {
-            "en": "Update sizes vary with the accumulated velocity.",
-            "zh": "更新幅度随累积速度变化，并不相等。"
+            "en": "Update sizes vary with the accumulated velocity. Correct basis: β ∈ (0,1) smooths noisy mini-batch gradients.",
+            "zh": "更新幅度随累积速度变化，并不相等。正确依据：β∈(0,1) 平滑小批量梯度的噪声。"
           }
         }
       ],
@@ -15593,7 +15864,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "exam"
     },
     {
       "id": "covr-q3-1-basecase",
@@ -15632,8 +15904,8 @@ window.QUIZ_DATA = {
           "text": "The function would switch to an iterative loop.",
           "correct": false,
           "why": {
-            "en": "Python does not convert recursion into iteration automatically.",
-            "zh": "Python 不会自动把递归改写成循环。"
+            "en": "Python does not convert recursion into iteration automatically. Correct basis: Here `if not lst: return 0` handles the empty-list subproblem.",
+            "zh": "Python 不会自动把递归改写成循环。正确依据：此处 `if not lst: return 0` 处理空列表子问题。"
           }
         }
       ],
@@ -15652,7 +15924,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "covr-q3-1-trace",
@@ -15711,7 +15984,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "covr-q4-sgd-noise",
@@ -15734,24 +16008,24 @@ window.QUIZ_DATA = {
           "text": "Because SGD computes the exact full-dataset gradient every step.",
           "correct": false,
           "why": {
-            "en": "That describes vanilla (full-batch) GD, not SGD.",
-            "zh": "那是全批量梯度下降，不是 SGD。"
+            "en": "That describes vanilla (full-batch) GD, not SGD. Correct basis: Gradient noise + cheaper iterations help escape shallow minima.",
+            "zh": "那是全批量梯度下降，不是 SGD。正确依据：梯度噪声与更低单步开销有助于跳出浅极小值。"
           }
         },
         {
           "text": "Because SGD never uses a learning rate.",
           "correct": false,
           "why": {
-            "en": "SGD uses a learning rate like any gradient method.",
-            "zh": "SGD 同样需要学习率。"
+            "en": "SGD uses a learning rate like any gradient method. Correct basis: Gradient noise + cheaper iterations help escape shallow minima.",
+            "zh": "SGD 同样需要学习率。正确依据：梯度噪声与更低单步开销有助于跳出浅极小值。"
           }
         },
         {
           "text": "Because SGD makes the loss function convex.",
           "correct": false,
           "why": {
-            "en": "It does not change the convexity of the loss.",
-            "zh": "它不会改变损失函数是否凸。"
+            "en": "It does not change the convexity of the loss. Correct basis: Gradient noise + cheaper iterations help escape shallow minima.",
+            "zh": "它不会改变损失函数是否凸。正确依据：梯度噪声与更低单步开销有助于跳出浅极小值。"
           }
         }
       ],
@@ -15770,7 +16044,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "exam"
     },
     {
       "id": "covr-q4-saddle",
@@ -15801,16 +16076,16 @@ window.QUIZ_DATA = {
           "text": "A saddle point always has the lowest loss in the entire landscape.",
           "correct": false,
           "why": {
-            "en": "That describes a global minimum, not a saddle.",
-            "zh": "那是全局最小值，不是鞍点。"
+            "en": "That describes a global minimum, not a saddle. Correct basis: Local min: all eigenvalues ≥ 0; saddle: both positive and negative eigenvalues.",
+            "zh": "那是全局最小值，不是鞍点。正确依据：局部极小值：特征值全 ≥0；鞍点：有正也有负。"
           }
         },
         {
           "text": "A saddle point cannot occur in neural networks.",
           "correct": false,
           "why": {
-            "en": "Saddle points are common in high-dimensional deep networks.",
-            "zh": "高维深度网络中鞍点很常见。"
+            "en": "Saddle points are common in high-dimensional deep networks. Correct basis: Local min: all eigenvalues ≥ 0; saddle: both positive and negative eigenvalues.",
+            "zh": "高维深度网络中鞍点很常见。正确依据：局部极小值：特征值全 ≥0；鞍点：有正也有负。"
           }
         }
       ],
@@ -15829,7 +16104,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "other"
+      "stratum": "other",
+      "level": "exam"
     },
     {
       "id": "covr-q4-fullbatch-cost",
@@ -15852,24 +16128,24 @@ window.QUIZ_DATA = {
           "text": "Full-batch GD cannot differentiate neural networks.",
           "correct": false,
           "why": {
-            "en": "Full-batch GD uses ordinary backprop just like SGD.",
-            "zh": "全批量 GD 同样使用反向传播。"
+            "en": "Full-batch GD uses ordinary backprop just like SGD. Correct basis: Mini-batch SGD: B examples per update, many updates per epoch.",
+            "zh": "全批量 GD 同样使用反向传播。正确依据：小批量 SGD：每次更新只用 B 个样本，每轮可更新多次。"
           }
         },
         {
           "text": "Full-batch GD always diverges on large datasets.",
           "correct": false,
           "why": {
-            "en": "It is expensive, not guaranteed to diverge.",
-            "zh": "它只是开销大，并不必然发散。"
+            "en": "It is expensive, not guaranteed to diverge. Correct basis: Mini-batch SGD: B examples per update, many updates per epoch.",
+            "zh": "它只是开销大，并不必然发散。正确依据：小批量 SGD：每次更新只用 B 个样本，每轮可更新多次。"
           }
         },
         {
           "text": "SGD requires no gradient computation at all.",
           "correct": false,
           "why": {
-            "en": "SGD computes gradients on a mini-batch, not zero gradients.",
-            "zh": "SGD 仍要计算小批量梯度，不是不算梯度。"
+            "en": "SGD computes gradients on a mini-batch, not zero gradients. Correct basis: Mini-batch SGD: B examples per update, many updates per epoch.",
+            "zh": "SGD 仍要计算小批量梯度，不是不算梯度。正确依据：小批量 SGD：每次更新只用 B 个样本，每轮可更新多次。"
           }
         }
       ],
@@ -15888,7 +16164,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "sgd"
+      "stratum": "sgd",
+      "level": "exam"
     },
     {
       "id": "cov24-q4-grad-at-105",
@@ -15947,7 +16224,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "exam"
     },
     {
       "id": "cov24-q4-exp-forward",
@@ -16006,7 +16284,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "exp"
+      "stratum": "exp",
+      "level": "exam"
     },
     {
       "id": "cov26-q4-inv-deriv",
@@ -16029,8 +16308,8 @@ window.QUIZ_DATA = {
           "text": "+1 / (−1.86)² ≈ +0.289",
           "correct": false,
           "why": {
-            "en": "The reciprocal derivative always carries a minus sign.",
-            "zh": "倒数导数必带负号。"
+            "en": "The reciprocal derivative always carries a minus sign. Correct basis: Multiplying upstream gradient 1.00 gives −0.289 flowing left.",
+            "zh": "倒数导数必带负号。正确依据：上游梯度 1.00 乘以此值，向左传递 −0.289。"
           }
         },
         {
@@ -16065,7 +16344,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "exam"
     },
     {
       "id": "cov26-q4-exp-forward",
@@ -16096,8 +16376,8 @@ window.QUIZ_DATA = {
           "text": "−0.14",
           "correct": false,
           "why": {
-            "en": "exp is increasing everywhere, so its derivative is positive.",
-            "zh": "exp 处处递增，导数为正。"
+            "en": "exp is increasing everywhere, so its derivative is positive. Correct basis: Gradient chain: −0.289 (from 1/x) × 0.14 ≈ −0.0405 ≈ −0.0391 arriving at the first '+' node.",
+            "zh": "exp 处处递增，导数为正。正确依据：梯度链：−0.289 × 0.14 ≈ −0.0405 ≈ −0.0391 到达第一个 '+' 节点。"
           }
         },
         {
@@ -16124,7 +16404,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "exam"
     },
     {
       "id": "cov26-q4-grad-w1",
@@ -16183,7 +16464,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "gradient"
+      "stratum": "gradient",
+      "level": "exam"
     },
     {
       "id": "covr-q5-exp-forward",
@@ -16222,8 +16504,8 @@ window.QUIZ_DATA = {
           "text": "−2.72",
           "correct": false,
           "why": {
-            "en": "exp is increasing; its derivative is positive.",
-            "zh": "exp 递增，导数为正。"
+            "en": "exp is increasing; its derivative is positive. Correct basis: With upstream gradient 1.00, the gradient reaching the input of exp is +2.72.",
+            "zh": "exp 递增，导数为正。正确依据：上游梯度 1.00 经此节点向左传递 +2.72。"
           }
         }
       ],
@@ -16242,7 +16524,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "exam"
     },
     {
       "id": "covr-q5-add-copies",
@@ -16265,8 +16548,8 @@ window.QUIZ_DATA = {
           "text": "+1.36 each (split equally)",
           "correct": false,
           "why": {
-            "en": "Addition does not split the gradient in half; that is not the chain rule.",
-            "zh": "加法不会把梯度平分。"
+            "en": "Addition does not split the gradient in half; that is not the chain rule. Correct basis: Here g_z = +2.72 reaches both branches (then ×(−1) flips one to −2.72).",
+            "zh": "加法不会把梯度平分。正确依据：此处 +2.72 同时到达两条分支（随后 ×(−1) 把梯度变为 −2.72）。"
           }
         },
         {
@@ -16301,7 +16584,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "deriv"
+      "stratum": "deriv",
+      "level": "exam"
     },
     {
       "id": "cov24-q5-a-13",
@@ -16360,7 +16644,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "cov24-q5-b-01",
@@ -16419,7 +16704,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2024/25 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "cov26-q5-a-44",
@@ -16478,7 +16764,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "cov26-q5-b-12",
@@ -16537,7 +16824,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Final",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "covr-q6-12",
@@ -16596,7 +16884,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "covr-q6-20",
@@ -16655,7 +16944,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "2025/26 Resit",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "exam"
     },
     {
       "id": "cov-cnn-formula-35",
@@ -16678,8 +16968,8 @@ window.QUIZ_DATA = {
           "text": "9 with padding 1, 25 with no padding",
           "correct": false,
           "why": {
-            "en": "Padding preserves size; no padding shrinks it — the values are swapped.",
-            "zh": "填充保持尺寸、无填充缩小尺寸，两项被颠倒。"
+            "en": "Padding preserves size; no padding shrinks it — the values are swapped. Correct basis: n=5, k=3, s=1: p=1 → 5×5=25; p=0 → 3×3=9.",
+            "zh": "填充保持尺寸、无填充缩小尺寸，两项被颠倒。正确依据：n=5,k=3,s=1：p=1 → 5×5=25；p=0 → 3×3=9。"
           }
         },
         {
@@ -16714,7 +17004,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     },
     {
       "id": "cov-cnn-pad-zeros-5x5",
@@ -16773,7 +17064,8 @@ window.QUIZ_DATA = {
         "zh": ""
       },
       "paper": "Extended",
-      "stratum": "pad"
+      "stratum": "pad",
+      "level": "foundation"
     }
   ]
 };
