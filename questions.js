@@ -13159,10 +13159,10 @@ window.QUIZ_DATA = {
     },
     {
       "id": "multi-cnnr-cells",
-      "source": "2025/26 Resit · Q5",
+      "source": "2025/26 Resit · Q6(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "Using the 2025/26 Resit input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply.",
+      "stem": "Using the 2025/26 Resit input I and kernel K with stride 1 and NO padding, which output values of the 3×3 feature map are correct? Select all that apply.",
       "code": null,
       "diagram": "cnnr",
       "options": [
@@ -13170,8 +13170,8 @@ window.QUIZ_DATA = {
           "text": "S(0, 0) = 9",
           "correct": true,
           "why": {
-            "en": "The top-left padded window gives 9.",
-            "zh": "左上角填充窗口结果为 9。"
+            "en": "The top-left window gives 9.",
+            "zh": "左上角窗口结果为 9。"
           }
         },
         {
@@ -13186,8 +13186,8 @@ window.QUIZ_DATA = {
           "text": "S(2, 2) = −4",
           "correct": true,
           "why": {
-            "en": "The central window at (2,2) gives −4.",
-            "zh": "中心 (2,2) 处窗口结果为 −4。"
+            "en": "The bottom-right window at (2,2) gives −4.",
+            "zh": "右下角 (2,2) 处窗口结果为 −4。"
           }
         },
         {
@@ -13201,19 +13201,17 @@ window.QUIZ_DATA = {
       ],
       "steps": {
         "en": [
-          "The 5×5 padded output (row by row) is:",
-          "[9, 13, 6, 4, 2]; [10, 16, 10, 0, −1]; [15, 7, −4, 5, 7];",
-          "[2, 6, 9, 10, 0]; [5, 9, 5, 3, −1]."
+          "With stride 1 and no padding, a 5×5 input with a 3×3 kernel gives a 3×3 output:",
+          "[9, 13, 6]; [10, 16, 10]; [15, 7, −4]."
         ],
         "zh": [
-          "5×5 填充输出逐行为：",
-          "[9, 13, 6, 4, 2]；[10, 16, 10, 0, −1]；[15, 7, −4, 5, 7]；",
-          "[2, 6, 9, 10, 0]；[5, 9, 5, 3, −1]。"
+          "stride 1、无填充时，5×5 输入配 3×3 卷积核得到 3×3 输出：",
+          "[9, 13, 6]；[10, 16, 10]；[15, 7, −4]。"
         ]
       },
       "key": {
-        "en": "The Resit kernel K has a 3 in the middle-left entry — check it when computing each window.",
-        "zh": "Resit 卷积核 K 中左中位置是 3，计算每个窗口时别用错。"
+        "en": "Resit Q6 asks for NO padding: output is 3×3, and K's middle-left entry is 3 — do not confuse it with a padded 5×5 map.",
+        "zh": "Resit Q6 要求无填充：输出是 3×3，且 K 的左中元素为 3；不要与填充后的 5×5 输出混淆。"
       },
       "multi": true,
       "paper": "2025/26 Resit",
@@ -13590,6 +13588,3192 @@ window.QUIZ_DATA = {
       "multi": true,
       "paper": "Extended",
       "stratum": "dim"
+    },
+    {
+      "id": "cov24-q1-visited",
+      "source": "2024/25 Final · Q1",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "The 2024/25 Q1 instruction states that in graph search each state is expanded only once. What is the purpose of this rule?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "A visited (closed) set prevents re-expanding cycles such as S–A–S or E–S–E, guaranteeing termination on finite graphs.",
+          "correct": true,
+          "why": {
+            "en": "Graph search keeps a closed set of expanded states; skipping already-expanded states avoids infinite loops on cyclic graphs and bounds work by |V|.",
+            "zh": "图搜索维护已展开集合（closed set），跳过已展开状态可避免环上的死循环，并将展开次数限制在节点数 |V| 内。"
+          }
+        },
+        {
+          "text": "It makes DFS always find the cheapest path.",
+          "correct": false,
+          "why": {
+            "en": "A visited set prevents revisiting but does not make DFS cost-optimal.",
+            "zh": "visited 只防止重复展开，不能让 DFS 保证代价最优。"
+          }
+        },
+        {
+          "text": "It forces every edge weight to be 1.",
+          "correct": false,
+          "why": {
+            "en": "Edge weights are given on the graph and are unchanged by the visited rule.",
+            "zh": "边权由题目给定，与是否已访问无关。"
+          }
+        },
+        {
+          "text": "It removes the need for a priority queue in A*.",
+          "correct": false,
+          "why": {
+            "en": "A* still requires a priority queue ordered by f = g + h.",
+            "zh": "A* 仍需按 f=g+h 排序的优先队列。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Without a visited set, a cycle like S→A→S could be expanded forever.",
+          "With graph search, each state is expanded at most once."
+        ],
+        "zh": [
+          "若没有 visited 集合，S→A→S 这样的环会导致无限展开。",
+          "图搜索中每个状态最多展开一次。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "other"
+    },
+    {
+      "id": "cov24-q1-astar-second",
+      "source": "2024/25 Final · Q1(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "On the 2024/25 campus graph, A* expands S then A. Which node is expanded third (i.e. next after A)?",
+      "code": null,
+      "diagram": "g24",
+      "options": [
+        {
+          "text": "D — after expanding A, the frontier has D (f=7), B (f=8) and C (f=8), so D has the smallest f.",
+          "correct": true,
+          "why": {
+            "en": "g(D)=6, h(D)=1 → f(D)=7; g(B)=3, h(B)=5 → f(B)=8; via A, g(C)=6, h(C)=2 → f(C)=8; E via C is not yet generated when A is expanded. So D (f=7) is next.",
+            "zh": "g(D)=6, h(D)=1 → f(D)=7；g(B)=3, h(B)=5 → f(B)=8；经 A 有 g(C)=6, h(C)=2 → f(C)=8；展开 A 时尚未生成 E。因此 f 最小的 D 先展开。"
+          }
+        },
+        {
+          "text": "B (f = 8)",
+          "correct": false,
+          "why": {
+            "en": "B has f=8, larger than D's 7.",
+            "zh": "B 的 f=8，大于 D 的 7。"
+          }
+        },
+        {
+          "text": "C (f = 8)",
+          "correct": false,
+          "why": {
+            "en": "C via A has f=8, larger than D's 7; ties are only broken when f is equal.",
+            "zh": "经 A 生成的 C 的 f=8；字母序只在 f 相等时才使用。"
+          }
+        },
+        {
+          "text": "E (f = 8)",
+          "correct": false,
+          "why": {
+            "en": "E via C (f=8) is only generated when C is expanded, which is after D.",
+            "zh": "E 需先展开 C 才会生成，而 C 在 D 之后才展开。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "After S and A: frontier = {D: 6+1=7, B: 3+5=8, C: (2+4)+2=8}.",
+          "Minimum f is D (7), so the expansion order begins S, A, D, ..."
+        ],
+        "zh": [
+          "展开 S、A 后，前沿为 {D:7, B:8, C:8}。",
+          "最小 f 为 D(7)，故顺序以 S, A, D 开头。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "astar"
+    },
+    {
+      "id": "cov24-q1-h-admissible",
+      "source": "2024/25 Final · Q1(3)-(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "For the 2024/25 campus graph, is the heuristic h admissible (h(n) ≤ true minimum cost from n to goal E)?",
+      "code": null,
+      "diagram": "g24",
+      "options": [
+        {
+          "text": "Yes — every h(n) is at most the true shortest distance to E (e.g. h(S)=6 ≤ 8, h(A)=2 ≤ 6, h(B)=5 ≤ 9, h(C)=2 ≤ 2, h(D)=1 ≤ 5).",
+          "correct": true,
+          "why": {
+            "en": "Admissibility compares h(n) with the true remaining shortest-path cost h*(n), not with a single edge. Shortest costs to E are S:8, A:6, B:7, C:2, D:5, E:0, all ≥ the given h.",
+            "zh": "可采纳性是拿 h(n) 与到目标的真实最短剩余代价 h*(n) 比较，而不是与单条边权比较。到 E 的真实最短代价为 S:8、A:6、B:7、C:2、D:5、E:0，均不小于给定 h。"
+          }
+        },
+        {
+          "text": "No, because h(S)=6 is larger than the edge cost S→A=2.",
+          "correct": false,
+          "why": {
+            "en": "Comparing h(S) with one edge cost confuses h* with an edge weight.",
+            "zh": "把 h(S) 与单条边权比较是混淆了 h* 与边权。"
+          }
+        },
+        {
+          "text": "No, because h(E)=0 is not positive.",
+          "correct": false,
+          "why": {
+            "en": "A goal must have h(E)=0; this is required, not a violation.",
+            "zh": "目标节点必须满足 h(E)=0，这是要求而非违规。"
+          }
+        },
+        {
+          "text": "Admissibility can only be checked if all edge costs are equal.",
+          "correct": false,
+          "why": {
+            "en": "Admissibility is defined for arbitrary non-negative edge costs.",
+            "zh": "可采纳性适用于任意非负边权，不要求边权相等。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Shortest distances to E: E=0, C=2, D=5, A=2+4+2=6, B=min(4+5=9, 3+2+4+2=11)=9, S=min(2+4+2=8, 6+5=11)=8.",
+          "Compare: h(S)=6≤8, h(A)=2≤6, h(B)=5≤9, h(C)=2≤2, h(D)=1≤5 ⇒ all h(n) ≤ h*(n), so h is admissible."
+        ],
+        "zh": [
+          "到 E 的真实最短距离：E=0，C=2，D=5，A=2+4+2=6，B=min(4+5,3+2+4+2)=9，S=min(2+4+2,6+5)=8。",
+          "逐点比较：h(S)=6≤8、h(A)=2≤6、h(B)=5≤9、h(C)=2≤2、h(D)=1≤5 ⇒ 全部满足 h(n)≤h*(n)，故可采纳。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "heuristic"
+    },
+    {
+      "id": "cov24-q1-h-consistency",
+      "source": "2024/25 Final · Q1(3)-(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "Check consistency h(n) ≤ c(n,n') + h(n') on edge S → A (cost 2) of the 2024/25 graph, where h(S)=6 and h(A)=2. Does consistency hold on this edge?",
+      "code": null,
+      "diagram": "g24",
+      "options": [
+        {
+          "text": "No — 6 > 2 + 2 = 4, so the heuristic is admissible but NOT consistent on this edge.",
+          "correct": true,
+          "why": {
+            "en": "Consistency requires h(S) ≤ c(S,A) + h(A) = 2 + 2 = 4; since 6 > 4 it fails on S→A. Admissibility does not imply consistency.",
+            "zh": "一致性要求 h(S) ≤ c(S,A)+h(A) = 2+2 = 4；因为 6 > 4，该边不满足一致性。可采纳性并不能推出一致性。"
+          }
+        },
+        {
+          "text": "Yes, because 6 ≤ 2 + 2 = 4.",
+          "correct": false,
+          "why": {
+            "en": "6 is greater than 4, not less or equal.",
+            "zh": "6 > 4，不满足 ≤。"
+          }
+        },
+        {
+          "text": "Yes, because h is admissible everywhere.",
+          "correct": false,
+          "why": {
+            "en": "Admissible does not guarantee consistent — S→A is a counterexample.",
+            "zh": "可采纳不保证一致；S→A 正是反例。"
+          }
+        },
+        {
+          "text": "No, because h(A) must equal 0.",
+          "correct": false,
+          "why": {
+            "en": "Only the goal needs h=0; h(A) need not be 0.",
+            "zh": "只有目标节点要求 h=0，h(A) 不必为 0。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Consistency condition: h(n) ≤ c(n,n') + h(n').",
+          "On S→A: 6 ≤ 2 + 2 = 4 is false."
+        ],
+        "zh": [
+          "一致性条件：h(n) ≤ c(n,n')+h(n')。",
+          "在 S→A 上：6 ≤ 2+2=4 不成立。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "edge"
+    },
+    {
+      "id": "cov24-q1-bfs-vs-dfs-cost",
+      "source": "2024/25 Final · Q1(1)-(2)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "On the 2024/25 graph, BFS returns S → D → E (cost 6+5=11) while DFS returns S → A → C → E (cost 2+4+2=8). Which conclusion is correct?",
+      "code": null,
+      "diagram": "g24",
+      "options": [
+        {
+          "text": "BFS is optimal in number of edges (fewest hops) but not in total edge cost on weighted graphs.",
+          "correct": true,
+          "why": {
+            "en": "BFS uses only hop count as depth, so with unequal edge weights it can return a 2-edge path costing 11 while a 3-edge path costs 8. Neither DFS nor BFS guarantees minimum cost on weighted graphs.",
+            "zh": "BFS 只按边数分层，边权不等时可能返回 2 条边却代价 11 的路径，而 3 条边的路径仅需 8。DFS 与 BFS 在带权图上都不保证代价最优。"
+          }
+        },
+        {
+          "text": "DFS is cost-optimal because it returned cost 8.",
+          "correct": false,
+          "why": {
+            "en": "DFS happened to find the cheaper path here, but gives no general guarantee.",
+            "zh": "DFS 这次恰好找到更便宜的路径，但没有一般性保证。"
+          }
+        },
+        {
+          "text": "BFS is always cost-optimal on any graph.",
+          "correct": false,
+          "why": {
+            "en": "Uniform-cost search / A* with admissible h gives cost optimality, not plain BFS.",
+            "zh": "带权图上保证代价最优的是一致代价搜索或可采纳 h 的 A*，不是普通 BFS。"
+          }
+        },
+        {
+          "text": "Both paths have the same total cost.",
+          "correct": false,
+          "why": {
+            "en": "11 ≠ 8; the costs differ.",
+            "zh": "11 ≠ 8，两条路径代价不同。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "BFS path S→D→E: 2 edges, cost 11; DFS path S→A→C→E: 3 edges, cost 8.",
+          "BFS minimises edge count; A* (f=g+h) finds the cost-8 optimal path."
+        ],
+        "zh": [
+          "BFS 的 S→D→E：2 条边、代价 11；DFS 的 S→A→C→E：3 条边、代价 8。",
+          "BFS 最小化边数；A*（f=g+h）才找到代价 8 的最优路径。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "dfs"
+    },
+    {
+      "id": "cov26-q1-dfs-order",
+      "source": "2025/26 Final · Q1(1)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "Using the 2025/26 campus graph and alphabetical tie-breaking, what is the expansion order of depth-first search (DFS), starting at S and stopping at goal E?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "S, A, C, D, B, E",
+          "correct": true,
+          "why": {
+            "en": "DFS from S picks A first; from A it picks C; from C alphabetical order gives D before E, so D is expanded; D's new neighbour B is expanded; finally E.",
+            "zh": "DFS 从 S 先到 A，再到 C；在 C 处按字母序先展开 D（而非直接到 E）；D 引出 B，最后展开 E。"
+          }
+        },
+        {
+          "text": "S, A, C, E, B, D",
+          "correct": false,
+          "why": {
+            "en": "S, A, C, E, B, D skips D at C — alphabetical order puts D before E.",
+            "zh": "S, A, C, E, B, D 在 C 处跳过了 D；字母序 D 在 E 之前。"
+          }
+        },
+        {
+          "text": "S, A, B, C, D, E",
+          "correct": false,
+          "why": {
+            "en": "S, A, B, C, D, E expands B before C, but A's successor is only C.",
+            "zh": "S, A, B, C, D, E 在 A 处选了 B，但 A 的后继只有 C。"
+          }
+        },
+        {
+          "text": "S, C, A, B, D, E",
+          "correct": false,
+          "why": {
+            "en": "S, C, A, B, D, E does not follow alphabetical order at S (A < C).",
+            "zh": "S, C, A, B, D, E 在 S 处违反字母序（A < C）。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Neighbours sorted alphabetically: S:[A,B,C], A:[C], C:[A,D,E,S], D:[B,C,E], B:[D,S].",
+          "DFS expands S, A, C, D, B in that order, then backtracks to expand E."
+        ],
+        "zh": [
+          "按字母序排列邻居：S:[A,B,C]，A:[C]，C:[A,D,E,S]，D:[B,C,E]，B:[D,S]。",
+          "DFS 依次展开 S、A、C、D、B，回溯后再展开 E。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "dfs"
+    },
+    {
+      "id": "cov26-q1-dfs-path",
+      "source": "2025/26 Final · Q1(1)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "Which path does DFS return on the 2025/26 campus graph (alphabetical tie-breaking, start S, goal E)?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "S → A → C → D → E",
+          "correct": true,
+          "why": {
+            "en": "DFS reaches E for the first time while expanding D's neighbours (after B), so the parent chain is E ← D ← C ← A ← S, giving S → A → C → D → E.",
+            "zh": "DFS 在展开 D 的邻居时才首次到达 E，父指针链为 E ← D ← C ← A ← S，因此返回 S → A → C → D → E。"
+          }
+        },
+        {
+          "text": "S → C → E",
+          "correct": false,
+          "why": {
+            "en": "S → C → E is the greedy/A* path, not DFS (D is alphabetically before E at C).",
+            "zh": "S → C → E 是贪婪/A* 的路径；在 C 处 D 的字母序在 E 之前。"
+          }
+        },
+        {
+          "text": "S → A → C → E",
+          "correct": false,
+          "why": {
+            "en": "S → A → C → E treats E as chosen before D at C, violating alphabetical order.",
+            "zh": "S → A → C → E 在 C 处先选 E 而跳过 D，违反字母序。"
+          }
+        },
+        {
+          "text": "S → B → D → E",
+          "correct": false,
+          "why": {
+            "en": "S → B → D → E is not DFS since A < B at S.",
+            "zh": "S → B → D → E 不符合 S 处 A < B 的字母序。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "DFS expansion order is S, A, C, D, B, E; E is discovered from D.",
+          "Parent chain: S→A→C→D→E."
+        ],
+        "zh": [
+          "DFS 展开顺序为 S, A, C, D, B, E；E 由 D 发现。",
+          "父指针链即 S→A→C→D→E。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "dfs"
+    },
+    {
+      "id": "cov26-q1-greedy-order",
+      "source": "2025/26 Final · Q1(2)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "On the 2025/26 campus graph, what is the expansion order of greedy best-first search (priority h only, alphabetical tie-break, stop at E)?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "S, C, E",
+          "correct": true,
+          "why": {
+            "en": "From S, successors have h(A)=3, h(B)=4, h(C)=2, so C (smallest h) is chosen; C's successor E has h=0, so E is next.",
+            "zh": "从 S 出发，后继的 h 值为 h(A)=3、h(B)=4、h(C)=2，故选 h 最小的 C；C 的后继 E 的 h=0，随即展开 E。"
+          }
+        },
+        {
+          "text": "S, A, B, C, D, E",
+          "correct": false,
+          "why": {
+            "en": "S, A, B, C, D, E is not greedy (A has h=3 > C's 2).",
+            "zh": "S, A, B, C, D, E 不是贪婪顺序（A 的 h=3 大于 C 的 2）。"
+          }
+        },
+        {
+          "text": "S, A, C, D, B, E",
+          "correct": false,
+          "why": {
+            "en": "S, A, C, D, B, E is DFS's order, not greedy's.",
+            "zh": "S, A, C, D, B, E 是 DFS 的顺序。"
+          }
+        },
+        {
+          "text": "S, B, C, D, E",
+          "correct": false,
+          "why": {
+            "en": "S, B, C, D, E puts B (h=4) before C (h=2).",
+            "zh": "S, B, C, D, E 把 h=4 的 B 排在 h=2 的 C 前面。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "h values on G26: S=5, A=3, B=4, C=2, D=1, E=0.",
+          "Greedy: S → C (h=2 smallest among A/B/C) → E (h=0)."
+        ],
+        "zh": [
+          "G26 的 h 值：S=5, A=3, B=4, C=2, D=1, E=0。",
+          "贪婪：S → C（A/B/C 中 h=2 最小）→ E（h=0）。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "greedy"
+    },
+    {
+      "id": "cov26-q1-astar-order",
+      "source": "2025/26 Final · Q1(3)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "On the 2025/26 campus graph, what is the expansion order of A* (priority f = g + h, alphabetical tie-break, stop at E)?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "S, A, B, C, D, E",
+          "correct": true,
+          "why": {
+            "en": "f(A)=2+3=5 is smallest → A. Frontier then B(3+4=7), C(5+2=7), C via A(2+3+2=7); alphabetical tie-break picks B, then C, then D, then E.",
+            "zh": "f(A)=2+3=5 最小 → A；前沿 B(7)、C(7) 同分按字母序先 B 再 C，随后 D(6+1=7) 与 E(8+0=8)（经 C 到 E 时 g=8）。"
+          }
+        },
+        {
+          "text": "S, C, E",
+          "correct": false,
+          "why": {
+            "en": "S, C, E is greedy's order (ignores g).",
+            "zh": "S, C, E 是贪婪顺序（忽略 g）。"
+          }
+        },
+        {
+          "text": "S, A, C, D, B, E",
+          "correct": false,
+          "why": {
+            "en": "S, A, C, D, B, E is DFS's order (ignores f).",
+            "zh": "S, A, C, D, B, E 是 DFS 顺序（忽略 f）。"
+          }
+        },
+        {
+          "text": "S, A, D, B, C, E",
+          "correct": false,
+          "why": {
+            "en": "S, A, D, B, C, E is the 2024/25 A* order, not the 2025/26 one.",
+            "zh": "S, A, D, B, C, E 是 2024/25 卷的 A* 顺序，不是 2025/26 卷。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "From S: f(A)=2+3=5, f(B)=3+4=7, f(C)=5+2=7 → expand A.",
+          "Then B(f=7), C(f=7, via S or A), D(f=6+1=7), E(f=8+0=8) in alphabetical order on ties."
+        ],
+        "zh": [
+          "从 S：f(A)=5, f(B)=7, f(C)=7 → 先展开 A。",
+          "之后按 f 与字母序依次 B(7)、C(7)、D(7)、E(8)。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "astar"
+    },
+    {
+      "id": "cov26-q1-astar-path",
+      "source": "2025/26 Final · Q1(3)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "Which path does A* return on the 2025/26 campus graph?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "S → C → E",
+          "correct": true,
+          "why": {
+            "en": "A* first reaches E from C with g=5+3=8 and f=8; expanding E terminates with parent chain E ← C ← S. Note S→A→C→E also costs 8, but C's first parent is S (f=7 ties resolved alphabetically before A→C is generated).",
+            "zh": "A* 从 C 首次到达 E（g=5+3=8，f=8）；父指针链为 E ← C ← S。尽管 S→A→C→E 代价同为 8，C 的首次生成来自 S，且 A* 在到 E 前不会重开已关闭节点。"
+          }
+        },
+        {
+          "text": "S → A → C → D → E",
+          "correct": false,
+          "why": {
+            "en": "S → A → C → D → E is DFS's path (cost 2+3+2+4=11).",
+            "zh": "S → A → C → D → E 是 DFS 路径（代价 11）。"
+          }
+        },
+        {
+          "text": "S → A → C → E",
+          "correct": false,
+          "why": {
+            "en": "S → A → C → E has the same cost 8, but C is generated via S first, so E's parent is C via S.",
+            "zh": "S → A → C → E 虽同为代价 8，但 C 先由 S 生成，故 E 的父链经 S→C。"
+          }
+        },
+        {
+          "text": "S → B → D → E",
+          "correct": false,
+          "why": {
+            "en": "S → B → D → E costs 3+3+4=10, not chosen.",
+            "zh": "S → B → D → E 代价 10，不是 A* 结果。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "A* expansion order on G26: S, A, B, C, D, E; E is reached from C.",
+          "C's parent is S (g=5), so the returned path is S → C → E (cost 8)."
+        ],
+        "zh": [
+          "G26 上 A* 顺序为 S, A, B, C, D, E；E 由 C 到达。",
+          "C 的父节点为 S（g=5），所以返回 S → C → E（代价 8）。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "astar"
+    },
+    {
+      "id": "cov26-q1-h-consistent",
+      "source": "2025/26 Final · Q1(3)-(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "On the 2025/26 campus graph, does h satisfy consistency h(n) ≤ c(n,n') + h(n') on every edge?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "Yes — e.g. S→A: 5 ≤ 2+3=5, S→B: 5 ≤ 3+4=7, A→C: 3 ≤ 3+2=5, C→D: 2 ≤ 2+1=3, D→E: 1 ≤ 4+0=4.",
+          "correct": true,
+          "why": {
+            "en": "Checking every directed edge of the undirected graph gives h(u) ≤ c(u,v)+h(v) in all cases, so h is consistent (and therefore also admissible). A* with a consistent h never needs to reopen a closed node.",
+            "zh": "逐条检查无向图的两个方向均满足 h(u) ≤ c(u,v)+h(v)，故 h 是一致的（从而也可采纳）；一致启发式下 A* 无需重开已关闭节点。"
+          }
+        },
+        {
+          "text": "No, because S→A has 5 > 2+3=5.",
+          "correct": false,
+          "why": {
+            "en": "5 ≤ 5 holds with equality.",
+            "zh": "5 ≤ 5 取等号成立。"
+          }
+        },
+        {
+          "text": "No, because h(E)=0 violates consistency.",
+          "correct": false,
+          "why": {
+            "en": "A goal node must have h(E)=0; that is required.",
+            "zh": "目标节点必须 h(E)=0。"
+          }
+        },
+        {
+          "text": "Consistency cannot hold for an undirected graph.",
+          "correct": false,
+          "why": {
+            "en": "Consistency is well-defined on undirected graphs (checked per direction).",
+            "zh": "无向图同样可逐方向检验一致性。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Consistency: h(n) ≤ c(n,n') + h(n') for every edge.",
+          "All edges on G26 pass (e.g. S→A equality 5=2+3), so A* is guaranteed cost-optimal."
+        ],
+        "zh": [
+          "一致性要求每条边满足 h(n) ≤ c(n,n')+h(n')。",
+          "G26 所有边均通过（如 S→A 取等号 5=2+3），故 A* 保证代价最优。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "edge"
+    },
+    {
+      "id": "cov26-q1-greedy-vs-astar",
+      "source": "2025/26 Final · Q1(2)-(4)",
+      "topic": "Graph Search",
+      "origin": "past",
+      "stem": "On the 2025/26 graph, greedy search expands C immediately after S while A* expands A first. Why?",
+      "code": null,
+      "diagram": "g26",
+      "options": [
+        {
+          "text": "Greedy ranks only by h (C has h=2, smallest), whereas A* ranks by f=g+h (A has 2+3=5 < C's 5+2=7).",
+          "correct": true,
+          "why": {
+            "en": "From S: greedy picks min h among A(3), B(4), C(2) → C. A* picks min f: A(2+3=5), B(3+4=7), C(5+2=7) → A.",
+            "zh": "从 S 出发：贪婪按最小 h 选 A(3)、B(4)、C(2) 中的 C；A* 按最小 f 选 A(5)、B(7)、C(7) 中的 A。"
+          }
+        },
+        {
+          "text": "A* ignores h and uses only g.",
+          "correct": false,
+          "why": {
+            "en": "A* uses both g and h.",
+            "zh": "A* 同时使用 g 和 h。"
+          }
+        },
+        {
+          "text": "Greedy uses f=g+h while A* uses h only.",
+          "correct": false,
+          "why": {
+            "en": "The roles are reversed: greedy uses h, A* uses f=g+h.",
+            "zh": "两者角色相反：贪婪用 h，A* 用 f=g+h。"
+          }
+        },
+        {
+          "text": "A* always picks the alphabetically first successor regardless of costs.",
+          "correct": false,
+          "why": {
+            "en": "Alphabetical order only breaks ties in f or h.",
+            "zh": "字母序只用于同分时的平局。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Greedy priority = h(n); A* priority = g(n) + h(n).",
+          "S's successors: A(f=5), B(f=7), C(f=7); A wins under A*, C wins under greedy (h=2)."
+        ],
+        "zh": [
+          "贪婪优先级为 h(n)，A* 优先级为 g(n)+h(n)。",
+          "S 的后继：A 的 f=5、B 的 f=7、C 的 f=7；A* 选 A，贪婪选 h 最小的 C。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "greedy"
+    },
+    {
+      "id": "cov24-q2-topo-order",
+      "source": "2024/25 Final · Q2.1(a)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "For the factorisation P(A) P(B) P(C | A, B) P(D | C) P(E | B, C), which is a valid topological order of the resulting Bayesian Network?",
+      "code": null,
+      "diagram": "bn24",
+      "options": [
+        {
+          "text": "A, B, C, D, E",
+          "correct": true,
+          "why": {
+            "en": "Parents must precede children: A,B are roots; C needs A,B; D needs C; E needs B,C. So A,B → C → D,E is topological; A, B, C, D, E is one valid linearisation.",
+            "zh": "父母必须在子女之前：A、B 为根；C 依赖 A、B；D 依赖 C；E 依赖 B、C。因此 A,B → C → D,E，A, B, C, D, E 是合法拓扑序。"
+          }
+        },
+        {
+          "text": "C, A, B, D, E",
+          "correct": false,
+          "why": {
+            "en": "C cannot appear before its parents A and B.",
+            "zh": "C 不能排在父母 A、B 之前。"
+          }
+        },
+        {
+          "text": "A, B, D, C, E",
+          "correct": false,
+          "why": {
+            "en": "D needs C as a parent, so D cannot precede C.",
+            "zh": "D 的父母是 C，故 D 不能在 C 前。"
+          }
+        },
+        {
+          "text": "B, E, C, D, A",
+          "correct": false,
+          "why": {
+            "en": "E needs B and C; A and B are roots and cannot appear after children.",
+            "zh": "E 依赖 B、C；A、B 是根节点，不能出现在子节点之后。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Arcs: A→C, B→C, C→D, B→E, C→E.",
+          "A DAG's topological order puts every parent before its children."
+        ],
+        "zh": [
+          "弧为 A→C、B→C、C→D、B→E、C→E。",
+          "DAG 的拓扑序要求每条弧的起点在终点之前。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "valid"
+    },
+    {
+      "id": "cov24-q2-complement-cpt",
+      "source": "2024/25 Final · Q2.2(c)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "In the 2024/25 network, P(C | A) = 0.7 and P(C | ¬A) = 0.2. What are P(¬C | A) and P(¬C | ¬A)?",
+      "code": null,
+      "diagram": "bn24",
+      "options": [
+        {
+          "text": "P(¬C | A) = 0.3 and P(¬C | ¬A) = 0.8",
+          "correct": true,
+          "why": {
+            "en": "For a Boolean variable, complementary probabilities in each CPT row sum to 1: P(¬C | A) = 1 − 0.7 = 0.3; P(¬C | ¬A) = 1 − 0.2 = 0.8.",
+            "zh": "布尔变量在每一 CPT 行中互补概率之和为 1：P(¬C|A)=1−0.7=0.3，P(¬C|¬A)=1−0.2=0.8。"
+          }
+        },
+        {
+          "text": "0.7 and 0.2",
+          "correct": false,
+          "why": {
+            "en": "0.7 and 0.2 are P(C|A) and P(C|¬A), the given values.",
+            "zh": "0.7 和 0.2 是题目给定的 P(C|A)、P(C|¬A)。"
+          }
+        },
+        {
+          "text": "0.2 and 0.3",
+          "correct": false,
+          "why": {
+            "en": "0.2 is P(C|¬A), not a complement of P(C|A).",
+            "zh": "0.2 是 P(C|¬A)，不是 P(C|A) 的补。"
+          }
+        },
+        {
+          "text": "0.5 and 0.5",
+          "correct": false,
+          "why": {
+            "en": "The two rows need not be equal; only complements within a row sum to 1.",
+            "zh": "两行不必相等；只需同一行内互补项之和为 1。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Every conditional probability table row sums to 1.",
+          "1 − 0.7 = 0.3; 1 − 0.2 = 0.8."
+        ],
+        "zh": [
+          "CPT 每一行概率之和为 1。",
+          "1−0.7=0.3；1−0.2=0.8。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "cpt"
+    },
+    {
+      "id": "cov24-q2-denominator",
+      "source": "2024/25 Final · Q2.2(d)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "For P(A | B, C, D) in the 2024/25 network, the numerator P(A,B,C,D) = 0.0315 and P(¬A,B,C,D) = 0.054. What is the normalising denominator P(B,C,D)?",
+      "code": null,
+      "diagram": "bn24",
+      "options": [
+        {
+          "text": "0.0315 + 0.054 = 0.0855",
+          "correct": true,
+          "why": {
+            "en": "By marginalisation, P(B,C,D) = P(A,B,C,D) + P(¬A,B,C,D) = 0.0315 + 0.054 = 0.0855; then P(A|B,C,D)=0.0315/0.0855≈0.368.",
+            "zh": "边缘化得 P(B,C,D)=P(A,B,C,D)+P(¬A,B,C,D)=0.0315+0.054=0.0855；于是 P(A|B,C,D)=0.0315/0.0855≈0.368。"
+          }
+        },
+        {
+          "text": "0.0315",
+          "correct": false,
+          "why": {
+            "en": "0.0315 is only the numerator (A=true term).",
+            "zh": "0.0315 只是分子（A 为真的项）。"
+          }
+        },
+        {
+          "text": "0.054",
+          "correct": false,
+          "why": {
+            "en": "0.054 is only the ¬A term.",
+            "zh": "0.054 只是 ¬A 的项。"
+          }
+        },
+        {
+          "text": "0.0315 × 0.054",
+          "correct": false,
+          "why": {
+            "en": "Denominator is a SUM over hidden variable A, not a product.",
+            "zh": "分母是对隐变量 A 求和，而不是相乘。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "P(B,C,D) = Σ_A P(A,B,C,D) = 0.0315 + 0.054 = 0.0855.",
+          "P(A|B,C,D) = 0.0315 / 0.0855 ≈ 0.368."
+        ],
+        "zh": [
+          "P(B,C,D) = Σ_A P(A,B,C,D) = 0.0315+0.054 = 0.0855。",
+          "P(A|B,C,D) = 0.0315/0.0855 ≈ 0.368。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "numerator"
+    },
+    {
+      "id": "cov24-q2-joint-term",
+      "source": "2024/25 Final · Q2.2(c)-(d)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "In the 2024/25 network, what is the joint term P(A, B, C, D) = P(A)P(B)P(C|A)P(D|A,B)?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "0.1 × 0.5 × 0.7 × 0.9 = 0.0315",
+          "correct": true,
+          "why": {
+            "en": "With A=true, B=true, C=true, D=true: P(A)=0.1, P(B)=0.5, P(C|A)=0.7, P(D|A,B)=0.9 ⇒ 0.0315.",
+            "zh": "取 A、B、C、D 均为真：P(A)=0.1、P(B)=0.5、P(C|A)=0.7、P(D|A,B)=0.9，乘积为 0.0315。"
+          }
+        },
+        {
+          "text": "0.1 × 0.5 × 0.7 × 0.6 = 0.021",
+          "correct": false,
+          "why": {
+            "en": "0.6 is P(D|¬A,B), used when A=false.",
+            "zh": "0.6 是 P(D|¬A,B)，只在 A 为假时使用。"
+          }
+        },
+        {
+          "text": "0.9 × 0.5 × 0.2 × 0.6 = 0.054",
+          "correct": false,
+          "why": {
+            "en": "0.9×0.5×0.2×0.6 = 0.054 is P(¬A,B,C,D), not P(A,B,C,D).",
+            "zh": "0.9×0.5×0.2×0.6=0.054 是 P(¬A,B,C,D)，不是 P(A,B,C,D)。"
+          }
+        },
+        {
+          "text": "0.1 × 0.5 × 0.7 × 0.7 = 0.0245",
+          "correct": false,
+          "why": {
+            "en": "0.7 is P(D|A,¬B), not P(D|A,B)=0.9.",
+            "zh": "0.7 是 P(D|A,¬B)，而 P(D|A,B)=0.9。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Bayes chain rule: P(A,B,C,D) = P(A)P(B)P(C|A)P(D|A,B).",
+          "= 0.1 × 0.5 × 0.7 × 0.9 = 0.0315."
+        ],
+        "zh": [
+          "链式法则：P(A,B,C,D)=P(A)P(B)P(C|A)P(D|A,B)。",
+          "= 0.1×0.5×0.7×0.9 = 0.0315。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "joint"
+    },
+    {
+      "id": "cov26-q2-roots-independent",
+      "source": "2025/26 Final · Q2.2(c)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "In the 2025/26 network, A and B are root nodes with P(A)=0.2 and P(B)=0.6. What is P(A, B)?",
+      "code": null,
+      "diagram": "bn26",
+      "options": [
+        {
+          "text": "0.2 × 0.6 = 0.12",
+          "correct": true,
+          "why": {
+            "en": "A and B have no parents (separate root factors P(A) and P(B)), so they are marginally independent and P(A,B)=P(A)P(B)=0.12.",
+            "zh": "A、B 都是无父母的根节点（因子分别为 P(A)、P(B)），故边缘独立，P(A,B)=0.2×0.6=0.12。"
+          }
+        },
+        {
+          "text": "0.2 + 0.6 = 0.8",
+          "correct": false,
+          "why": {
+            "en": "Joint probability of independent events is a product, not a sum.",
+            "zh": "独立事件的联合概率是乘积，不是求和。"
+          }
+        },
+        {
+          "text": "0.2 × 0.4 = 0.08",
+          "correct": false,
+          "why": {
+            "en": "0.4 = P(¬B), giving P(A,¬B)=0.08.",
+            "zh": "0.4=P(¬B)，算的是 P(A,¬B)=0.08。"
+          }
+        },
+        {
+          "text": "0.8 × 0.6 = 0.48",
+          "correct": false,
+          "why": {
+            "en": "0.8 = P(¬A), giving P(¬A,B)=0.48.",
+            "zh": "0.8=P(¬A)，算的是 P(¬A,B)=0.48。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Root nodes in a BN have independent factors.",
+          "P(A,B) = P(A)P(B) = 0.2 × 0.6 = 0.12."
+        ],
+        "zh": [
+          "BN 中不同根节点对应独立因子。",
+          "P(A,B)=P(A)P(B)=0.2×0.6=0.12。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "other"
+    },
+    {
+      "id": "cov26-q2-denominator",
+      "source": "2025/26 Final · Q2.2(d)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "For P(A | B, C, D) in the 2025/26 network, P(A,B,C,D) = 0.0168 and P(¬A,B,C,D) = 0.096. What is P(B,C,D)?",
+      "code": null,
+      "diagram": "bn26",
+      "options": [
+        {
+          "text": "0.0168 + 0.096 = 0.1128",
+          "correct": true,
+          "why": {
+            "en": "P(B,C,D) = Σ_A P(A,B,C,D) = 0.0168 + 0.096 = 0.1128, so P(A|B,C,D) = 0.0168/0.1128 ≈ 0.149.",
+            "zh": "P(B,C,D)=Σ_A P(A,B,C,D)=0.0168+0.096=0.1128，从而 P(A|B,C,D)=0.0168/0.1128≈0.149。"
+          }
+        },
+        {
+          "text": "0.0168",
+          "correct": false,
+          "why": {
+            "en": "0.0168 is only the A=true joint term.",
+            "zh": "0.0168 只是 A 为真的联合项。"
+          }
+        },
+        {
+          "text": "0.096",
+          "correct": false,
+          "why": {
+            "en": "0.096 is only the ¬A joint term.",
+            "zh": "0.096 只是 ¬A 的联合项。"
+          }
+        },
+        {
+          "text": "0.0168 / 0.096",
+          "correct": false,
+          "why": {
+            "en": "The denominator is a sum over A, not a ratio.",
+            "zh": "分母是对 A 求和，不是比值。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "P(B,C,D) = P(A,B,C,D) + P(¬A,B,C,D) = 0.1128.",
+          "P(A|B,C,D) = 0.0168 / 0.1128 ≈ 0.149."
+        ],
+        "zh": [
+          "P(B,C,D)=P(A,B,C,D)+P(¬A,B,C,D)=0.1128。",
+          "P(A|B,C,D)=0.0168/0.1128≈0.149。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "denominator"
+    },
+    {
+      "id": "cov26-q2-complement-cpt",
+      "source": "2025/26 Final · Q2.2(c)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "In the 2025/26 CPT, P(C | ¬A, B) = 0.4. What is P(¬C | ¬A, B)?",
+      "code": null,
+      "diagram": "bn26",
+      "options": [
+        {
+          "text": "0.6",
+          "correct": true,
+          "why": {
+            "en": "Complementary entries in the same CPT row sum to 1: 1 − 0.4 = 0.6.",
+            "zh": "CPT 同一行的互补概率之和为 1：1 − 0.4 = 0.6。"
+          }
+        },
+        {
+          "text": "0.4",
+          "correct": false,
+          "why": {
+            "en": "0.4 is P(C|¬A,B), not its complement.",
+            "zh": "0.4 是 P(C|¬A,B) 本身。"
+          }
+        },
+        {
+          "text": "0.2",
+          "correct": false,
+          "why": {
+            "en": "0.2 is P(C|A,B), a different row.",
+            "zh": "0.2 是另一行 P(C|A,B) 的值。"
+          }
+        },
+        {
+          "text": "0.5",
+          "correct": false,
+          "why": {
+            "en": "0.5 is P(C|A,¬B) and P(C|¬A,¬B).",
+            "zh": "0.5 是 P(C|A,¬B) 与 P(C|¬A,¬B)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Each conditional distribution over Boolean C sums to 1.",
+          "P(¬C|¬A,B) = 1 − P(C|¬A,B) = 0.6."
+        ],
+        "zh": [
+          "布尔变量 C 的条件分布每行和为 1。",
+          "P(¬C|¬A,B) = 1 − 0.4 = 0.6。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "cpt"
+    },
+    {
+      "id": "covr-q2-joint-factor-order",
+      "source": "2025/26 Resit · Q2.2(c)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "In the 2025/26 Resit network, compute P(¬A, B, C) = P(¬A) P(B | ¬A) P(C | ¬A).",
+      "code": null,
+      "diagram": "bnr",
+      "options": [
+        {
+          "text": "0.8 × 0.2 × 0.2 = 0.032",
+          "correct": true,
+          "why": {
+            "en": "Since ¬A is observed, read the ¬A row of every conditional: P(¬A)=1−0.2=0.8, P(B|¬A)=0.2, P(C|¬A)=0.2 ⇒ 0.032.",
+            "zh": "条件为 ¬A 时，每行都读 ¬A 对应的那一行：P(¬A)=1−0.2=0.8，P(B|¬A)=0.2，P(C|¬A)=0.2，乘积 0.032。"
+          }
+        },
+        {
+          "text": "0.2 × 0.3 × 0.5 = 0.03",
+          "correct": false,
+          "why": {
+            "en": "0.2×0.3×0.5=0.03 uses the A=true rows, giving P(A,B,C).",
+            "zh": "0.2×0.3×0.5=0.03 用的是 A 为真那一行，算的是 P(A,B,C)。"
+          }
+        },
+        {
+          "text": "0.8 × 0.3 × 0.5 = 0.12",
+          "correct": false,
+          "why": {
+            "en": "0.3 and 0.5 are the A=true rows, inconsistent with ¬A.",
+            "zh": "0.3、0.5 都是 A 为真时的条件概率，与 ¬A 不符。"
+          }
+        },
+        {
+          "text": "0.8 × 0.2 × 0.5 = 0.08",
+          "correct": false,
+          "why": {
+            "en": "0.5 is P(C|A), not P(C|¬A)=0.2.",
+            "zh": "0.5 是 P(C|A)，而 P(C|¬A)=0.2。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "P(¬A) = 1 − P(A) = 0.8.",
+          "P(¬A,B,C) = 0.8 × 0.2 × 0.2 = 0.032."
+        ],
+        "zh": [
+          "P(¬A)=1−0.2=0.8。",
+          "P(¬A,B,C)=0.8×0.2×0.2=0.032。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "factor"
+    },
+    {
+      "id": "covr-q2-denominator",
+      "source": "2025/26 Resit · Q2.2(d)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "For P(A | B, C) in the 2025/26 Resit network, P(A,B,C) = 0.03 and P(¬A,B,C) = 0.032. What is P(B,C)?",
+      "code": null,
+      "diagram": "bnr",
+      "options": [
+        {
+          "text": "0.03 + 0.032 = 0.062",
+          "correct": true,
+          "why": {
+            "en": "P(B,C) = Σ_A P(A,B,C) = 0.03 + 0.032 = 0.062; hence P(A|B,C) = 0.03/0.062 ≈ 0.484.",
+            "zh": "P(B,C)=Σ_A P(A,B,C)=0.03+0.032=0.062；故 P(A|B,C)=0.03/0.062≈0.484。"
+          }
+        },
+        {
+          "text": "0.03",
+          "correct": false,
+          "why": {
+            "en": "0.03 is only the A=true term (the numerator).",
+            "zh": "0.03 只是 A 为真的项（分子）。"
+          }
+        },
+        {
+          "text": "0.032",
+          "correct": false,
+          "why": {
+            "en": "0.032 is only the ¬A term.",
+            "zh": "0.032 只是 ¬A 的项。"
+          }
+        },
+        {
+          "text": "0.03 / 0.062",
+          "correct": false,
+          "why": {
+            "en": "0.03/0.062≈0.484 is the final conditional probability, not the denominator.",
+            "zh": "0.03/0.062≈0.484 是最终条件概率，不是分母。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "P(B,C) = P(A,B,C) + P(¬A,B,C) = 0.062.",
+          "P(A|B,C) = 0.03 / 0.062 ≈ 0.484."
+        ],
+        "zh": [
+          "P(B,C)=0.03+0.032=0.062。",
+          "P(A|B,C)=0.03/0.062≈0.484。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "denominator"
+    },
+    {
+      "id": "covr-q2-complement-cpt",
+      "source": "2025/26 Resit · Q2.2(c)",
+      "topic": "Bayesian Networks",
+      "origin": "past",
+      "stem": "In the 2025/26 Resit CPTs, P(B | A) = 0.3 and P(C | A) = 0.5. What are P(¬B | A) and P(¬C | A)?",
+      "code": null,
+      "diagram": "bnr",
+      "options": [
+        {
+          "text": "P(¬B | A) = 0.7 and P(¬C | A) = 0.5",
+          "correct": true,
+          "why": {
+            "en": "Conditional complements in the A=true row are 1 − 0.3 = 0.7 and 1 − 0.5 = 0.5.",
+            "zh": "A 为真这一行的互补概率为 1−0.3=0.7 与 1−0.5=0.5。"
+          }
+        },
+        {
+          "text": "0.3 and 0.5",
+          "correct": false,
+          "why": {
+            "en": "Those are P(B|A) and P(C|A) themselves.",
+            "zh": "它们是 P(B|A)、P(C|A) 本身。"
+          }
+        },
+        {
+          "text": "0.2 and 0.2",
+          "correct": false,
+          "why": {
+            "en": "0.2 and 0.2 are P(B|¬A) and P(C|¬A).",
+            "zh": "0.2、0.2 是 ¬A 行的 P(B|¬A)、P(C|¬A)。"
+          }
+        },
+        {
+          "text": "0.7 and 0.8",
+          "correct": false,
+          "why": {
+            "en": "0.8 is P(¬C|¬A)=1−0.2, the ¬A row.",
+            "zh": "0.8 是 ¬A 行的 P(¬C|¬A)=1−0.2。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "P(¬B|A) = 1 − 0.3 = 0.7; P(¬C|A) = 1 − 0.5 = 0.5.",
+          "Always read complements within the same conditioning row."
+        ],
+        "zh": [
+          "P(¬B|A)=1−0.3=0.7；P(¬C|A)=1−0.5=0.5。",
+          "补概率必须在同一个条件行内取 1−p。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "cpt"
+    },
+    {
+      "id": "cov24-q3a-vanish-cause",
+      "source": "2024/25 Final · Q3(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Why does gradient vanishing occur in deep networks with sigmoid/tanh activations?",
+      "code": null,
+      "diagram": "grad24",
+      "options": [
+        {
+          "text": "Back-propagation multiplies many local derivatives smaller than 1 (sigmoid's max is 0.25), so the gradient shrinks exponentially with depth.",
+          "correct": true,
+          "why": {
+            "en": "By the chain rule, a gradient crossing L layers is a product of L Jacobian factors. When these factors are < 1 (e.g. saturated sigmoid ≤ 0.25), the product → 0, leaving early layers almost untrained.",
+            "zh": "链式法则下，跨 L 层的梯度是 L 个局部导数的乘积；当各因子小于 1（如 sigmoid 饱和时 ≤0.25）时乘积指数衰减趋近 0，前层几乎无法更新。"
+          }
+        },
+        {
+          "text": "Because the learning rate is set to 0.",
+          "correct": false,
+          "why": {
+            "en": "A zero learning rate freezes all layers equally, not just early ones.",
+            "zh": "学习率为 0 会让所有层都停止更新，不是仅前层梯度消失。"
+          }
+        },
+        {
+          "text": "Because the loss function is differentiable.",
+          "correct": false,
+          "why": {
+            "en": "Differentiability is required for backprop; it is not the cause of vanishing.",
+            "zh": "可微是反向传播的前提，不是梯度消失的原因。"
+          }
+        },
+        {
+          "text": "Because weights are always initialised to 1.",
+          "correct": false,
+          "why": {
+            "en": "Initialising weights to 1 would tend to increase, not shrink, activations/gradients.",
+            "zh": "权重全初始化为 1 反而容易增大激活/梯度。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Gradient at layer 1 ≈ ∂L/∂y × ∏ᵢ fᵢ'(zᵢ).",
+          "If |fᵢ'| < 1 for many layers (sigmoid ≤ 0.25), the product decays exponentially."
+        ],
+        "zh": [
+          "第 1 层梯度 ≈ ∂L/∂y × ∏ᵢ fᵢ'(zᵢ)。",
+          "多层 |fᵢ'|<1（sigmoid 最大 0.25）时乘积指数级变小。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "sigmoid"
+    },
+    {
+      "id": "cov24-q3a-explode-cause",
+      "source": "2024/25 Final · Q3(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Why does gradient explosion occur during back-propagation?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "Repeated multiplication by Jacobian/weight factors greater than 1 makes gradients grow exponentially, causing unstable or NaN updates.",
+          "correct": true,
+          "why": {
+            "en": "The same chain-rule product can blow up when |local derivatives| or weight magnitudes exceed 1; large updates overshoot minima and may overflow to NaN.",
+            "zh": "同一链式乘积中若局部导数或权重幅值持续大于 1，梯度会指数放大；参数更新步长过大，可能越过极小值甚至溢出为 NaN。"
+          }
+        },
+        {
+          "text": "Because activations are bounded in [0,1].",
+          "correct": false,
+          "why": {
+            "en": "Bounded activations are associated with saturation/vanishing, not explosion.",
+            "zh": "有界激活通常与饱和/梯度消失相关，不是爆炸原因。"
+          }
+        },
+        {
+          "text": "Because the dataset is too small.",
+          "correct": false,
+          "why": {
+            "en": "Dataset size alone does not cause exponential gradient growth.",
+            "zh": "数据集大小本身不会导致梯度指数增大。"
+          }
+        },
+        {
+          "text": "Because gradient clipping increases the gradient norm.",
+          "correct": false,
+          "why": {
+            "en": "Gradient clipping CAPS the norm; it is a remedy, not a cause.",
+            "zh": "梯度裁剪是限制梯度范数的对策，不是成因。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "If most factors in ∏ᵢ ∂z_{i+1}/∂zᵢ exceed 1, gradients explode.",
+          "Remedies: gradient clipping, careful initialisation, normalisation, residual connections."
+        ],
+        "zh": [
+          "若 ∏ᵢ ∂z_{i+1}/∂zᵢ 中多数因子大于 1，梯度就会爆炸。",
+          "对策：梯度裁剪、合理初始化、归一化层、残差连接。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "explod"
+    },
+    {
+      "id": "cov24-q3a-residual",
+      "source": "2024/25 Final · Q3(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "How does a residual (skip) connection y = x + F(x) help with gradient vanishing?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "Its identity path contributes ∂y/∂x = 1 + ∂F/∂x, giving gradients a direct route through deep stacks.",
+          "correct": true,
+          "why": {
+            "en": "The '+ x' identity branch has derivative 1, so even if F's Jacobian is small, the gradient is at least roughly 1 along the skip path and can flow to earlier layers.",
+            "zh": "恒等分支 '+ x' 的导数为 1，即使 F 的雅可比很小，梯度仍可沿跳跃路径近似原样传回前层。"
+          }
+        },
+        {
+          "text": "It replaces all matrix multiplications with additions.",
+          "correct": false,
+          "why": {
+            "en": "F(x) still contains matrix multiplications.",
+            "zh": "F(x) 内部仍含矩阵乘法。"
+          }
+        },
+        {
+          "text": "It doubles the number of parameters in every layer.",
+          "correct": false,
+          "why": {
+            "en": "Residual connections add no extra parameters.",
+            "zh": "残差连接不引入额外参数。"
+          }
+        },
+        {
+          "text": "It makes the loss function convex.",
+          "correct": false,
+          "why": {
+            "en": "They improve gradient flow but do not make the loss convex.",
+            "zh": "它改善梯度流通，但不保证损失凸性。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "y = x + F(x) ⇒ ∂y/∂x = I + ∂F/∂x.",
+          "The identity term I keeps the Jacobian from shrinking to zero."
+        ],
+        "zh": [
+          "y = x + F(x) ⇒ ∂y/∂x = I + ∂F/∂x。",
+          "恒等项 I 防止雅可比整体衰减为 0。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "vanish"
+    },
+    {
+      "id": "cov24-q3a-clipping",
+      "source": "2024/25 Final · Q3(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "What does gradient clipping do when gradients explode?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "It rescales or caps the gradient norm at a threshold before the optimiser step, preventing huge parameter updates.",
+          "correct": true,
+          "why": {
+            "en": "By norm clipping g ← g · min(1, τ/‖g‖) (or value clipping to [−τ,τ]), update magnitude stays bounded, stabilising training.",
+            "zh": "按范数裁剪 g ← g·min(1, τ/‖g‖)（或逐元素截断到 [−τ,τ]），可限制更新幅度，使训练稳定。"
+          }
+        },
+        {
+          "text": "It sets all gradients to exactly zero.",
+          "correct": false,
+          "why": {
+            "en": "Zeroing all gradients stops learning entirely.",
+            "zh": "梯度全置零会让训练完全停止。"
+          }
+        },
+        {
+          "text": "It doubles the learning rate when gradients are large.",
+          "correct": false,
+          "why": {
+            "en": "Increasing the learning rate would worsen instability.",
+            "zh": "增大学习率只会加剧不稳定。"
+          }
+        },
+        {
+          "text": "It replaces the loss with mean squared error.",
+          "correct": false,
+          "why": {
+            "en": "The loss function is unchanged by clipping.",
+            "zh": "裁剪不改变损失函数。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Norm clipping: if ‖g‖ > τ, rescale g to τ · g/‖g‖.",
+          "This is a standard remedy alongside proper initialisation and normalisation."
+        ],
+        "zh": [
+          "范数裁剪：若 ‖g‖ > τ，则令 g = τ·g/‖g‖。",
+          "它与合理初始化、归一化层同为常见对策。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "explod"
+    },
+    {
+      "id": "cov24-q3b-sigmoid-zero-centered",
+      "source": "2024/25 Final · Q3(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Besides saturation, what is another disadvantage of sigmoid cited in deep learning?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "Its outputs are always positive (0,1), so gradients for all weights of the next layer share the same sign, causing zig-zag slow convergence.",
+          "correct": true,
+          "why": {
+            "en": "If upstream input x > 0 for every neuron, ∂L/∂W = g·xᵀ has all entries of the same sign; weight updates oscillate in the same direction across dimensions, slowing optimisation. Tanh is zero-centred and avoids this particular issue.",
+            "zh": "若上一层输出恒为正，则 ∂L/∂W = g·xᵀ 各元素符号相同，所有权重只能同向增减，造成锯齿式缓慢收敛；tanh 零均值可缓解这一点。"
+          }
+        },
+        {
+          "text": "Its output range is (−1, 1).",
+          "correct": false,
+          "why": {
+            "en": "(−1,1) is tanh's range; sigmoid outputs (0,1).",
+            "zh": "(−1,1) 是 tanh 的输出范围；sigmoid 是 (0,1)。"
+          }
+        },
+        {
+          "text": "It is not differentiable.",
+          "correct": false,
+          "why": {
+            "en": "Sigmoid is smooth and differentiable everywhere.",
+            "zh": "sigmoid 处处可微。"
+          }
+        },
+        {
+          "text": "Its derivative is always 1.",
+          "correct": false,
+          "why": {
+            "en": "Its derivative σ(z)(1−σ(z)) ≤ 0.25, not constantly 1.",
+            "zh": "其导数 σ(z)(1−σ(z)) ≤ 0.25，并非常为 1。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Sigmoid: σ(z) ∈ (0,1), not zero-centred.",
+          "All next-layer weight gradients inherit the same sign ⇒ zig-zag updates."
+        ],
+        "zh": [
+          "sigmoid 输出 (0,1)，不以 0 为中心。",
+          "下一层所有权重的梯度符号一致 ⇒ 更新呈锯齿状、收敛慢。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "sigmoid"
+    },
+    {
+      "id": "cov24-q3b-tanh-saturation",
+      "source": "2024/25 Final · Q3(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Tanh is zero-centred, yet what key drawback does it share with sigmoid in deep networks?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "It saturates for large |z| (output → ±1, derivative → 0), causing vanishing gradients.",
+          "correct": true,
+          "why": {
+            "en": "tanh'(z) = 1 − tanh²(z), which approaches 0 as |z| grows; saturated neurons pass almost no gradient backwards despite zero-centring.",
+            "zh": "tanh'(z)=1−tanh²(z)，当 |z| 增大时趋近 0；尽管零均值，饱和神经元几乎无法回传梯度。"
+          }
+        },
+        {
+          "text": "Its output is always positive.",
+          "correct": false,
+          "why": {
+            "en": "Tanh outputs (−1,1) and is zero-centred; sigmoid is always positive.",
+            "zh": "tanh 输出 (−1,1)、零均值；恒为正的是 sigmoid。"
+          }
+        },
+        {
+          "text": "It has no derivative at z = 0.",
+          "correct": false,
+          "why": {
+            "en": "tanh'(0) = 1, perfectly differentiable at 0.",
+            "zh": "tanh'(0)=1，在 0 处完全可微。"
+          }
+        },
+        {
+          "text": "It can only be used in the output layer.",
+          "correct": false,
+          "why": {
+            "en": "Tanh is commonly used in hidden layers too.",
+            "zh": "tanh 也常用于隐藏层。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "tanh'(z) = 1 − tanh²(z) → 0 as |z| → ∞.",
+          "Saturation ⇒ vanishing gradients remains a problem."
+        ],
+        "zh": [
+          "tanh'(z)=1−tanh²(z)，当 |z|→∞ 时趋于 0。",
+          "饱和导致梯度消失的问题依然存在。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "sigmoid"
+    },
+    {
+      "id": "cov24-q3b-relu-cheap",
+      "source": "2024/25 Final · Q3(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Which computational advantage does ReLU(z) = max(0, z) have over sigmoid and tanh?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "It needs only a comparison (no exp), is cheap to evaluate/differentiate, and yields sparse activations (0 for z < 0).",
+          "correct": true,
+          "why": {
+            "en": "ReLU and its derivative (1 for z>0, 0 for z<0) avoid exponential evaluations and make many activations exactly zero, giving sparse, efficient representations.",
+            "zh": "ReLU 及其导数（z>0 为 1，z<0 为 0）无需指数运算，且大量激活恰好为 0，带来稀疏且高效的表示。"
+          }
+        },
+        {
+          "text": "It always keeps a gradient of 1 for negative inputs.",
+          "correct": false,
+          "why": {
+            "en": "ReLU's gradient is 0 for z < 0 (dead ReLU).",
+            "zh": "z<0 时 ReLU 导数为 0（神经元死亡）。"
+          }
+        },
+        {
+          "text": "It produces outputs in (0,1) without normalisation.",
+          "correct": false,
+          "why": {
+            "en": "ReLU's output is [0, ∞), not (0,1).",
+            "zh": "ReLU 输出 [0,∞)，不是 (0,1)。"
+          }
+        },
+        {
+          "text": "It removes the need for a bias term.",
+          "correct": false,
+          "why": {
+            "en": "Bias terms are still used with ReLU.",
+            "zh": "使用 ReLU 时仍然需要偏置项。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "ReLU(z) = max(0,z): one comparison, no exp().",
+          "ReLU'(z) = 1 (z>0), 0 (z<0) ⇒ sparse activations and cheap gradients."
+        ],
+        "zh": [
+          "ReLU(z)=max(0,z) 只需比较，无需 exp()。",
+          "导数 1（z>0）/0（z<0）⇒ 激活稀疏、计算高效。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "relu"
+    },
+    {
+      "id": "cov24-q3b-relu-dead",
+      "source": "2024/25 Final · Q3(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "What is the 'dying ReLU' caveat when discussing ReLU's advantages?",
+      "code": null,
+      "diagram": "grad26",
+      "options": [
+        {
+          "text": "If z < 0 persistently, ReLU outputs 0 and its gradient is 0, so that neuron stops updating; Leaky ReLU can mitigate it.",
+          "correct": true,
+          "why": {
+            "en": "For z<0, ReLU'(z)=0; once a unit falls into that regime for all training examples, its weights receive no gradient and it stays dead. Leaky ReLU uses a small negative slope (e.g. 0.01) to keep a gradient alive.",
+            "zh": "z<0 时 ReLU'(z)=0；若某单元对所有样本都处于该区间，其权重不再获得梯度而「死亡」。Leaky ReLU 用小的负斜率（如 0.01）保留梯度。"
+          }
+        },
+        {
+          "text": "ReLU saturates at +1 for large positive z.",
+          "correct": false,
+          "why": {
+            "en": "ReLU is unbounded above; it does not saturate at +1.",
+            "zh": "ReLU 上方无界，不会饱和在 +1。"
+          }
+        },
+        {
+          "text": "ReLU's derivative exceeds 1 for positive z.",
+          "correct": false,
+          "why": {
+            "en": "ReLU's slope on the positive side is exactly 1.",
+            "zh": "正半轴斜率恰为 1。"
+          }
+        },
+        {
+          "text": "ReLU cannot be used with gradient descent.",
+          "correct": false,
+          "why": {
+            "en": "ReLU works with standard gradient descent and backprop.",
+            "zh": "ReLU 完全适用于梯度下降与反向传播。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Dying ReLU: z<0 ⇒ output 0 and local derivative 0 ⇒ no weight update.",
+          "Leaky ReLU(z) = max(αz, z), α≈0.01, keeps a small negative slope."
+        ],
+        "zh": [
+          "死亡 ReLU：z<0 ⇒ 输出 0、局部导数为 0 ⇒ 权重不更新。",
+          "Leaky ReLU(z)=max(αz,z)，α≈0.01，保留微小负斜率。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "relu"
+    },
+    {
+      "id": "cov24-q3c-linear-collapse",
+      "source": "2024/25 Final · Q3(c)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Why would a deep network with ONLY linear activation functions fail to benefit from depth?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "A composition of linear maps is still a single linear map: W₂(W₁x) = (W₂W₁)x, so any depth collapses to one affine layer.",
+          "correct": true,
+          "why": {
+            "en": "Without non-linearity, stacked layers compose into one matrix (plus folded biases), so depth adds no representational power; non-linear activations let networks approximate complex, non-linear functions (e.g. XOR).",
+            "zh": "没有非线性时，多层线性变换可合并为一个矩阵（偏置也可合并），深度不增加表达能力；非线性激活才使网络能拟合复杂非线性函数（如 XOR）。"
+          }
+        },
+        {
+          "text": "Linear activations make the loss non-differentiable.",
+          "correct": false,
+          "why": {
+            "en": "Linear maps are differentiable everywhere.",
+            "zh": "线性映射处处可微。"
+          }
+        },
+        {
+          "text": "Linear activations force all weights to zero.",
+          "correct": false,
+          "why": {
+            "en": "Weights are learned, not forced to zero.",
+            "zh": "权重由训练得到，不会被强制归零。"
+          }
+        },
+        {
+          "text": "Linear layers cannot be trained with back-propagation.",
+          "correct": false,
+          "why": {
+            "en": "Backprop works fine through linear layers; the issue is representational capacity.",
+            "zh": "反向传播可正常穿过线性层；问题在于表达能力。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "W₂(W₁x) = (W₂W₁)x; depth collapses to one linear transformation.",
+          "Non-linear activations break this collapse and enable universal approximation."
+        ],
+        "zh": [
+          "W₂(W₁x)=(W₂W₁)x；深度塌缩成单层线性变换。",
+          "非线性激活打破塌缩，使通用逼近成为可能。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "other"
+    },
+    {
+      "id": "cov26-q3a-relu-reason",
+      "source": "2025/26 Final · Q3.2(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Give a second reason (besides avoiding sigmoid saturation) why ReLU is preferred in modern deep networks.",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "Its positive branch has a constant gradient of 1, so gradients flow without attenuation on that branch and computation is cheap.",
+          "correct": true,
+          "why": {
+            "en": "ReLU'(z)=1 for z>0 (no exponential evaluation and no saturation on the positive side), which accelerates gradient flow; note it does have zero gradient for z<0.",
+            "zh": "z>0 时 ReLU'(z)=1（无饱和且无需指数运算），梯度顺畅通过并加速训练；但 z<0 时梯度为 0。"
+          }
+        },
+        {
+          "text": "Its output is always centred around zero.",
+          "correct": false,
+          "why": {
+            "en": "ReLU outputs [0,∞), not zero-centred.",
+            "zh": "ReLU 输出 [0,∞)，并非零均值。"
+          }
+        },
+        {
+          "text": "It guarantees convergence to the global minimum.",
+          "correct": false,
+          "why": {
+            "en": "No activation function guarantees a global minimum for non-convex deep nets.",
+            "zh": "非凸深度网络没有激活函数能保证全局最优。"
+          }
+        },
+        {
+          "text": "It never has zero gradient anywhere.",
+          "correct": false,
+          "why": {
+            "en": "ReLU's gradient is 0 for z<0 (dying ReLU).",
+            "zh": "z<0 时 ReLU 梯度为 0（死亡 ReLU）。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "ReLU: no saturation for z>0 with local derivative exactly 1; cheap max(0,z).",
+          "Common counterpart reasons: avoids vanishing gradient, sparse activations, faster computation."
+        ],
+        "zh": [
+          "ReLU 在 z>0 无饱和、导数恒为 1，且 max(0,z) 计算开销低。",
+          "常见理由：缓解梯度消失、激活稀疏、计算更快。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "relu"
+    },
+    {
+      "id": "cov26-q3b-optimizers",
+      "source": "2025/26 Final · Q3.2(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "The 2025/26 Q3.2(b) asks for two common optimisers. Which pair is correct, and what is a key difference between them?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "SGD (with momentum) and Adam — Adam adapts the learning rate per parameter using running estimates of first and second gradient moments.",
+          "correct": true,
+          "why": {
+            "en": "An optimiser updates parameters using gradients. SGD takes steps proportional to a shared learning rate (optionally with momentum), while Adam maintains per-parameter adaptive learning rates from moment estimates.",
+            "zh": "优化器依据梯度更新参数：SGD 使用统一学习率（可加动量），Adam 则利用梯度的一阶、二阶动量估计为每个参数自适应调整学习率。"
+          }
+        },
+        {
+          "text": "ReLU and sigmoid — one is adaptive, the other is not.",
+          "correct": false,
+          "why": {
+            "en": "ReLU and sigmoid are activation functions, not optimisers.",
+            "zh": "ReLU、sigmoid 是激活函数，不是优化器。"
+          }
+        },
+        {
+          "text": "Backprop and forward pass — one updates weights, the other computes outputs.",
+          "correct": false,
+          "why": {
+            "en": "Backprop computes gradients; it is not an optimiser.",
+            "zh": "反向传播负责计算梯度，不是优化器。"
+          }
+        },
+        {
+          "text": "SGD and cross-entropy — the latter is an optimiser.",
+          "correct": false,
+          "why": {
+            "en": "Cross-entropy is a loss function, not an optimiser.",
+            "zh": "交叉熵是损失函数，不是优化器。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Common optimisers: SGD, SGD+momentum, Adam, RMSprop, Adagrad.",
+          "Adam = adaptive moment estimation (per-parameter LR); plain SGD uses one global LR."
+        ],
+        "zh": [
+          "常见优化器：SGD、带动量的 SGD、Adam、RMSprop、Adagrad。",
+          "Adam 做逐参数自适应学习率；普通 SGD 使用统一学习率。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "optim"
+    },
+    {
+      "id": "cov26-q3b-momentum",
+      "source": "2025/26 Final · Q3.2(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "What does adding momentum to SGD change?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "It accumulates a velocity from past gradients, accelerating along consistent directions and damping oscillation in steep/flat directions.",
+          "correct": true,
+          "why": {
+            "en": "vₜ = βv_{t−1} + η∇L, θ ← θ − vₜ; repeated same-sign gradients build speed, while changing-sign gradients cancel, smoothing the trajectory and helping cross shallow barriers.",
+            "zh": "vₜ = βv_{t−1} + η∇L，θ ← θ − vₜ；同向梯度累积加速，方向反复的梯度相互抵消，使轨迹更平滑并有助于越过浅势垒。"
+          }
+        },
+        {
+          "text": "It removes the need to compute gradients.",
+          "correct": false,
+          "why": {
+            "en": "Momentum still uses ∇L at every step.",
+            "zh": "动量每步仍需计算梯度 ∇L。"
+          }
+        },
+        {
+          "text": "It sets the learning rate to zero.",
+          "correct": false,
+          "why": {
+            "en": "A zero learning rate would freeze training.",
+            "zh": "学习率为 0 会冻结训练。"
+          }
+        },
+        {
+          "text": "It makes every parameter update exactly equal in size.",
+          "correct": false,
+          "why": {
+            "en": "Update sizes vary with the accumulated velocity.",
+            "zh": "更新幅度随累积速度变化，并不相等。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Velocity: vₜ = βv_{t−1} + ηgₜ; parameter update θ ← θ − vₜ.",
+          "β ∈ (0,1) smooths noisy mini-batch gradients."
+        ],
+        "zh": [
+          "速度 vₜ = βv_{t−1} + ηgₜ；参数更新 θ ← θ − vₜ。",
+          "β∈(0,1) 平滑小批量梯度的噪声。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "sgd"
+    },
+    {
+      "id": "covr-q3-1-basecase",
+      "source": "2025/26 Resit · Q3.1(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "In the Resit `my_sum(lst)` code, `if not lst: return 0` is the base case. What would happen without it?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "The recursion would never terminate on an empty list, causing infinite recursive calls and a RecursionError.",
+          "correct": true,
+          "why": {
+            "en": "The base case stops recursion when the list is empty; without it, slicing an empty list gives [] again and the function calls itself forever until Python raises RecursionError.",
+            "zh": "基准情形在列表为空时终止递归；若缺少它，空列表切片仍为 []，函数无限自我调用，最终触发 RecursionError。"
+          }
+        },
+        {
+          "text": "`lst[0]` would return 0 automatically.",
+          "correct": false,
+          "why": {
+            "en": "Indexing an empty list raises IndexError, it does not return 0.",
+            "zh": "空列表索引会抛 IndexError，不会自动返回 0。"
+          }
+        },
+        {
+          "text": "`my_sum(lst[1:])` would stop at the last element by itself.",
+          "correct": false,
+          "why": {
+            "en": "Slicing [] yields [], so recursion would not stop by itself.",
+            "zh": "[][1:] 仍是 []，递归不会自行停止。"
+          }
+        },
+        {
+          "text": "The function would switch to an iterative loop.",
+          "correct": false,
+          "why": {
+            "en": "Python does not convert recursion into iteration automatically.",
+            "zh": "Python 不会自动把递归改写成循环。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Every recursive function needs a base case to terminate.",
+          "Here `if not lst: return 0` handles the empty-list subproblem."
+        ],
+        "zh": [
+          "递归函数必须有基准情形才能终止。",
+          "此处 `if not lst: return 0` 处理空列表子问题。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "other"
+    },
+    {
+      "id": "covr-q3-1-trace",
+      "source": "2025/26 Resit · Q3.1(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "With the correct recursive line `return lst[0] + my_sum(lst[1:])`, what does `my_sum([2, 3, 4])` return?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "9",
+          "correct": true,
+          "why": {
+            "en": "2 + my_sum([3,4]) = 2 + (3 + my_sum([4])) = 2 + (3 + (4 + my_sum([]))) = 2+3+4+0 = 9.",
+            "zh": "2 + my_sum([3,4]) = 2 + (3 + my_sum([4])) = 2 + (3 + (4 + 0)) = 9。"
+          }
+        },
+        {
+          "text": "6",
+          "correct": false,
+          "why": {
+            "en": "6 would be 2+4, skipping 3.",
+            "zh": "6 漏掉了 3。"
+          }
+        },
+        {
+          "text": "14",
+          "correct": false,
+          "why": {
+            "en": "14 would be 2+3+4 doubled.",
+            "zh": "14 把结果翻倍了。"
+          }
+        },
+        {
+          "text": "24",
+          "correct": false,
+          "why": {
+            "en": "24 would be the product 2×3×4.",
+            "zh": "24 是乘积 2×3×4。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Unwind: my_sum([])=0, my_sum([4])=4, my_sum([3,4])=7, my_sum([2,3,4])=9.",
+          "Recursion reduces the list by one element each call."
+        ],
+        "zh": [
+          "回溯：my_sum([])=0，my_sum([4])=4，my_sum([3,4])=7，my_sum([2,3,4])=9。",
+          "每次递归把列表缩小一个元素。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "other"
+    },
+    {
+      "id": "covr-q4-sgd-noise",
+      "source": "2025/26 Resit · Q4(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Why can SGD's mini-batch noise help with local minima?",
+      "code": null,
+      "diagram": "grad26",
+      "options": [
+        {
+          "text": "Estimating the gradient from one mini-batch adds randomness, so updates can jitter out of shallow minima or flat regions that full-batch descent would get stuck in.",
+          "correct": true,
+          "why": {
+            "en": "Mini-batch gradients are unbiased but noisy estimates of ∇L; the noise perturbs the trajectory away from shallow basins and saddle points, in addition to being much cheaper per step than full-batch GD.",
+            "zh": "小批量梯度是 ∇L 的无偏但带噪声的估计；噪声可把轨迹从浅极小值或鞍点附近扰动出来，同时每步计算量远小于全批量梯度下降。"
+          }
+        },
+        {
+          "text": "Because SGD computes the exact full-dataset gradient every step.",
+          "correct": false,
+          "why": {
+            "en": "That describes vanilla (full-batch) GD, not SGD.",
+            "zh": "那是全批量梯度下降，不是 SGD。"
+          }
+        },
+        {
+          "text": "Because SGD never uses a learning rate.",
+          "correct": false,
+          "why": {
+            "en": "SGD uses a learning rate like any gradient method.",
+            "zh": "SGD 同样需要学习率。"
+          }
+        },
+        {
+          "text": "Because SGD makes the loss function convex.",
+          "correct": false,
+          "why": {
+            "en": "It does not change the convexity of the loss.",
+            "zh": "它不会改变损失函数是否凸。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "SGD: θ ← θ − η ∇L_batch with a random mini-batch each step.",
+          "Gradient noise + cheaper iterations help escape shallow minima."
+        ],
+        "zh": [
+          "SGD：每步随机取一个小批量，θ ← θ − η∇L_batch。",
+          "梯度噪声与更低单步开销有助于跳出浅极小值。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "sgd"
+    },
+    {
+      "id": "covr-q4-saddle",
+      "source": "2025/26 Resit · Q4(a)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "In high-dimensional loss landscapes, how does a saddle point differ from a local minimum?",
+      "code": null,
+      "diagram": "grad26",
+      "options": [
+        {
+          "text": "At a saddle point the gradient is zero but the curvature is positive in some directions and negative in others, so it is not a minimum along every direction.",
+          "correct": true,
+          "why": {
+            "en": "A local minimum has non-negative curvature in all directions (loss rises in every direction); a saddle point has both upward and downward directions, so escaping along a negative-curvature direction lowers the loss. SGD noise and momentum help.",
+            "zh": "局部极小值在所有方向曲率非负（各方向损失都上升）；鞍点同时存在上升与下降方向，沿负曲率方向即可降低损失；SGD 噪声与动量有助于逃离。"
+          }
+        },
+        {
+          "text": "At a saddle point the gradient is never zero.",
+          "correct": false,
+          "why": {
+            "en": "Both saddle points and local minima have ∇L = 0 (stationary points).",
+            "zh": "鞍点与局部极小值都是驻点，∇L=0。"
+          }
+        },
+        {
+          "text": "A saddle point always has the lowest loss in the entire landscape.",
+          "correct": false,
+          "why": {
+            "en": "That describes a global minimum, not a saddle.",
+            "zh": "那是全局最小值，不是鞍点。"
+          }
+        },
+        {
+          "text": "A saddle point cannot occur in neural networks.",
+          "correct": false,
+          "why": {
+            "en": "Saddle points are common in high-dimensional deep networks.",
+            "zh": "高维深度网络中鞍点很常见。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Stationary point: ∇L = 0. Hessian eigenvalues distinguish them.",
+          "Local min: all eigenvalues ≥ 0; saddle: both positive and negative eigenvalues."
+        ],
+        "zh": [
+          "驻点满足 ∇L=0，用 Hessian 特征值区分。",
+          "局部极小值：特征值全 ≥0；鞍点：有正也有负。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "other"
+    },
+    {
+      "id": "covr-q4-fullbatch-cost",
+      "source": "2025/26 Resit · Q4(b)",
+      "topic": "Deep Learning Fundamentals",
+      "origin": "past",
+      "stem": "Why is vanilla (full-batch) gradient descent preferred less than SGD for large datasets?",
+      "code": null,
+      "diagram": null,
+      "options": [
+        {
+          "text": "Each full-batch step evaluates the gradient over the entire dataset, making every update expensive; SGD uses a small mini-batch per step for much faster progress.",
+          "correct": true,
+          "why": {
+            "en": "Full-batch GD pays O(N) per step for N samples and makes only one update; mini-batch SGD pays O(B) with B ≪ N and makes many updates per epoch, which is far more compute-efficient (and its noise aids escape).",
+            "zh": "全批量 GD 每步需遍历 N 个样本却只更新一次；小批量 SGD 每步只算 B≪N 个样本、每轮可多次更新，计算效率更高（且噪声有助于跳出局部极小）。"
+          }
+        },
+        {
+          "text": "Full-batch GD cannot differentiate neural networks.",
+          "correct": false,
+          "why": {
+            "en": "Full-batch GD uses ordinary backprop just like SGD.",
+            "zh": "全批量 GD 同样使用反向传播。"
+          }
+        },
+        {
+          "text": "Full-batch GD always diverges on large datasets.",
+          "correct": false,
+          "why": {
+            "en": "It is expensive, not guaranteed to diverge.",
+            "zh": "它只是开销大，并不必然发散。"
+          }
+        },
+        {
+          "text": "SGD requires no gradient computation at all.",
+          "correct": false,
+          "why": {
+            "en": "SGD computes gradients on a mini-batch, not zero gradients.",
+            "zh": "SGD 仍要计算小批量梯度，不是不算梯度。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Full-batch: one gradient over all N examples per update.",
+          "Mini-batch SGD: B examples per update, many updates per epoch."
+        ],
+        "zh": [
+          "全批量：每次更新遍历全部 N 个样本。",
+          "小批量 SGD：每次更新只用 B 个样本，每轮可更新多次。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "sgd"
+    },
+    {
+      "id": "cov24-q4-grad-at-105",
+      "source": "2024/25 Final · Q4",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2024/25 computation graph (`exp(−3) = 0.05 → +1.00 = 1.05 → 1/x = 0.95 → out`), dL/dout = 1.00. What is the gradient arriving at the node with forward value 1.05?",
+      "code": null,
+      "diagram": "grad24",
+      "options": [
+        {
+          "text": "1.00 × (−1/(1.05)²) ≈ −0.907",
+          "correct": true,
+          "why": {
+            "en": "The last operation is 1/x with input 1.05 and local derivative −1/x² ≈ −0.907, so the gradient passed to the 1.05 node is 1.00 × (−0.907) ≈ −0.907.",
+            "zh": "最后一步是 1/x，输入为 1.05，局部导数 −1/x²≈−0.907，因此传给 1.05 节点的梯度为 1.00×(−0.907)≈−0.907。"
+          }
+        },
+        {
+          "text": "1.00 × 0.95 = 0.95",
+          "correct": false,
+          "why": {
+            "en": "0.95 is the forward output, not a derivative.",
+            "zh": "0.95 是前向输出，不是导数。"
+          }
+        },
+        {
+          "text": "1.00 × 1.05 = 1.05",
+          "correct": false,
+          "why": {
+            "en": "1.05 is the input value, not a derivative.",
+            "zh": "1.05 是输入值，不是导数。"
+          }
+        },
+        {
+          "text": "1.00 × (+1/(1.05)²) ≈ +0.907",
+          "correct": false,
+          "why": {
+            "en": "d(1/x)/dx is negative; the minus sign is essential.",
+            "zh": "d(1/x)/dx 带负号，不能漏掉。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "∂L/∂(1.05) = ∂L/∂out × d(1/x)/dx|x=1.05 = 1.00 × (−1/1.05²) ≈ −0.907.",
+          "Then the '+1.00' node copies this −0.907 to the 0.05 branch."
+        ],
+        "zh": [
+          "∂L/∂(1.05) = 1.00 × (−1/1.05²) ≈ −0.907。",
+          "随后 '+1.00' 节点把 −0.907 原样复制到 0.05 分支。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "exp"
+    },
+    {
+      "id": "cov24-q4-exp-forward",
+      "source": "2024/25 Final · Q4",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2024/25 graph, the exp node has input −3.00. What is its forward output (rounded to 2 decimals)?",
+      "code": null,
+      "diagram": "grad24",
+      "options": [
+        {
+          "text": "exp(−3.00) ≈ 0.05",
+          "correct": true,
+          "why": {
+            "en": "e⁻³ ≈ 0.0498 ≈ 0.05, which is the value shown on the 2024/25 graph just before '+1.00'.",
+            "zh": "e⁻³ ≈ 0.0498 ≈ 0.05，即原卷图中 '+1.00' 之前的数值。"
+          }
+        },
+        {
+          "text": "exp(3.00) ≈ 20.09",
+          "correct": false,
+          "why": {
+            "en": "exp(3) is the reciprocal e³, not e⁻³.",
+            "zh": "exp(3)=e³ 是 e⁻³ 的倒数。"
+          }
+        },
+        {
+          "text": "−3.00",
+          "correct": false,
+          "why": {
+            "en": "−3.00 is the input, not exp(−3.00).",
+            "zh": "−3.00 是输入值，不是 exp(−3.00)。"
+          }
+        },
+        {
+          "text": "1/3 ≈ 0.33",
+          "correct": false,
+          "why": {
+            "en": "1/3 is a reciprocal of the input, not an exponential.",
+            "zh": "1/3 是对输入取倒数，不是指数运算。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "e⁻³ = 1/e³ ≈ 1/20.0855 ≈ 0.0498 ≈ 0.05.",
+          "Also d(exp(u))/du = exp(u) ≈ 0.05 at u = −3."
+        ],
+        "zh": [
+          "e⁻³ = 1/e³ ≈ 0.0498 ≈ 0.05。",
+          "且在该点 d(exp(u))/du = exp(u) ≈ 0.05。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "exp"
+    },
+    {
+      "id": "cov26-q4-inv-deriv",
+      "source": "2025/26 Final · Q4",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2025/26 graph, the last operation is `1/x` with input −1.86 and output −0.54. What is its local derivative d(1/x)/dx at x = −1.86?",
+      "code": null,
+      "diagram": "grad26",
+      "options": [
+        {
+          "text": "−1 / (−1.86)² ≈ −0.289",
+          "correct": true,
+          "why": {
+            "en": "d(x⁻¹)/dx = −x⁻² is always negative; at x = −1.86 it is −1/3.4596 ≈ −0.289.",
+            "zh": "d(x⁻¹)/dx = −x⁻² 恒为负；x=−1.86 时为 −1/3.4596≈−0.289。"
+          }
+        },
+        {
+          "text": "+1 / (−1.86)² ≈ +0.289",
+          "correct": false,
+          "why": {
+            "en": "The reciprocal derivative always carries a minus sign.",
+            "zh": "倒数导数必带负号。"
+          }
+        },
+        {
+          "text": "−1.86",
+          "correct": false,
+          "why": {
+            "en": "−1.86 is the input value, not its derivative.",
+            "zh": "−1.86 是输入值，不是导数。"
+          }
+        },
+        {
+          "text": "−0.54",
+          "correct": false,
+          "why": {
+            "en": "−0.54 is the forward output 1/(−1.86), not the derivative.",
+            "zh": "−0.54 是前向输出 1/(−1.86)，不是导数。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "d(1/x)/dx = −1/x²; (−1.86)² = 3.4596 ⇒ −0.289.",
+          "Multiplying upstream gradient 1.00 gives −0.289 flowing left."
+        ],
+        "zh": [
+          "d(1/x)/dx = −1/x²；(−1.86)²=3.4596 ⇒ −0.289。",
+          "上游梯度 1.00 乘以此值，向左传递 −0.289。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "deriv"
+    },
+    {
+      "id": "cov26-q4-exp-forward",
+      "source": "2025/26 Final · Q4",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2025/26 computation graph, exp(−2.00) ≈ 0.14. What is the local derivative of this exp node at input −2.00?",
+      "code": null,
+      "diagram": "grad26",
+      "options": [
+        {
+          "text": "0.14 — the derivative of exp equals its own forward output.",
+          "correct": true,
+          "why": {
+            "en": "d(eᵘ)/du = eᵘ, so at u = −2.00 the local derivative is e⁻² ≈ 0.135 ≈ 0.14 (positive, not negative).",
+            "zh": "d(eᵘ)/du = eᵘ，故 u=−2.00 处局部导数为 e⁻²≈0.135≈0.14（为正，不是负值）。"
+          }
+        },
+        {
+          "text": "−2.00",
+          "correct": false,
+          "why": {
+            "en": "−2.00 is the input u, not the derivative.",
+            "zh": "−2.00 是输入 u，不是导数。"
+          }
+        },
+        {
+          "text": "−0.14",
+          "correct": false,
+          "why": {
+            "en": "exp is increasing everywhere, so its derivative is positive.",
+            "zh": "exp 处处递增，导数为正。"
+          }
+        },
+        {
+          "text": "1 / 0.14 ≈ 7.14",
+          "correct": false,
+          "why": {
+            "en": "1/0.14 is the derivative of 1/x, not of exp.",
+            "zh": "1/0.14 是 1/x 的导数，不是 exp 的。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "exp'(u) = exp(u) = 0.14 at u = −2.00.",
+          "Gradient chain: −0.289 (from 1/x) × 0.14 ≈ −0.0405 ≈ −0.0391 arriving at the first '+' node."
+        ],
+        "zh": [
+          "exp'(−2.00)=exp(−2.00)≈0.14。",
+          "梯度链：−0.289 × 0.14 ≈ −0.0405 ≈ −0.0391 到达第一个 '+' 节点。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "deriv"
+    },
+    {
+      "id": "cov26-q4-grad-w1",
+      "source": "2025/26 Final · Q4",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2025/26 graph, p1 = w1 · x1 = 1.00 × 3.00 = 3.00, and the gradient g ≈ −0.0391 arriving at p1 is copied from the first '+' node. What is ∂L/∂w1?",
+      "code": null,
+      "diagram": "grad26",
+      "options": [
+        {
+          "text": "g · x1 = −0.0391 × 3.00 ≈ −0.117",
+          "correct": true,
+          "why": {
+            "en": "For p = w1·x1, ∂p/∂w1 = x1 = 3.00, so ∂L/∂w1 = g · x1 ≈ (−0.0391)(3.00) ≈ −0.117 (same rule as ∂L/∂w0 = g·x0 ≈ −0.0782).",
+            "zh": "对 p=w1·x1，∂p/∂w1=x1=3.00，故 ∂L/∂w1 = g·x1 ≈ (−0.0391)×3.00 ≈ −0.117（与 ∂L/∂w0=g·x0≈−0.0782 同理）。"
+          }
+        },
+        {
+          "text": "g · w1 = −0.0391 × 1.00 ≈ −0.0391",
+          "correct": false,
+          "why": {
+            "en": "g·w1 is ∂L/∂x1, the gradient with respect to the input x1.",
+            "zh": "g·w1 是 ∂L/∂x1（对输入 x1 的梯度）。"
+          }
+        },
+        {
+          "text": "g / x1 = −0.0391 / 3.00 ≈ −0.0130",
+          "correct": false,
+          "why": {
+            "en": "Multiplication's local derivative is the OTHER factor, so we multiply by x1, not divide.",
+            "zh": "乘法节点的局部导数是另一个因子，应乘 x1 而非除。"
+          }
+        },
+        {
+          "text": "+0.117",
+          "correct": false,
+          "why": {
+            "en": "The sign stays negative: g<0 and x1=+3.00.",
+            "zh": "g<0 且 x1=+3.00，结果仍为负。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "For p = w1·x1: ∂L/∂w1 = g_p · x1 and ∂L/∂x1 = g_p · w1.",
+          "g_p ≈ −0.0391, x1 = 3.00 ⇒ ∂L/∂w1 ≈ −0.117."
+        ],
+        "zh": [
+          "对 p=w1·x1：∂L/∂w1 = g_p·x1，∂L/∂x1 = g_p·w1。",
+          "g_p≈−0.0391，x1=3.00 ⇒ ∂L/∂w1≈−0.117。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "gradient"
+    },
+    {
+      "id": "covr-q5-exp-forward",
+      "source": "2025/26 Resit · Q5",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the 2025/26 Resit computation graph, exp(1.00) = 2.72. What is the local derivative of this exp node with respect to its input?",
+      "code": null,
+      "diagram": "gradr",
+      "options": [
+        {
+          "text": "2.72 — exp'(u) = exp(u) = 2.72 at u = 1.00.",
+          "correct": true,
+          "why": {
+            "en": "The derivative of eᵘ is eᵘ itself, so at u=1.00 the local derivative equals the forward output e ≈ 2.718 ≈ 2.72.",
+            "zh": "eᵘ 的导数是它本身，因此在 u=1.00 处局部导数等于前向输出 e≈2.718≈2.72。"
+          }
+        },
+        {
+          "text": "1.00",
+          "correct": false,
+          "why": {
+            "en": "1.00 is the input value, not the derivative.",
+            "zh": "1.00 是输入值，不是导数。"
+          }
+        },
+        {
+          "text": "1 / 2.72 ≈ 0.368",
+          "correct": false,
+          "why": {
+            "en": "1/2.72 would come from a 1/x node, not exp.",
+            "zh": "1/2.72 是 1/x 的导数形式，不属于 exp。"
+          }
+        },
+        {
+          "text": "−2.72",
+          "correct": false,
+          "why": {
+            "en": "exp is increasing; its derivative is positive.",
+            "zh": "exp 递增，导数为正。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "exp'(u) = exp(u) ⇒ exp'(1.00) = e ≈ 2.72.",
+          "With upstream gradient 1.00, the gradient reaching the input of exp is +2.72."
+        ],
+        "zh": [
+          "exp'(u)=exp(u) ⇒ exp'(1.00)=e≈2.72。",
+          "上游梯度 1.00 经此节点向左传递 +2.72。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "deriv"
+    },
+    {
+      "id": "covr-q5-add-copies",
+      "source": "2025/26 Resit · Q5",
+      "topic": "Backpropagation",
+      "origin": "past",
+      "stem": "In the Resit graph, the '+' node has local derivative 1 for each input. If gradient +2.72 arrives at its output, what gradient does each of its two input branches receive?",
+      "code": null,
+      "diagram": "gradr",
+      "options": [
+        {
+          "text": "+2.72 each — addition copies the upstream gradient unchanged to every branch.",
+          "correct": true,
+          "why": {
+            "en": "For z = a + b, ∂z/∂a = ∂z/∂b = 1, so g_a = g_b = g_z = +2.72, independent of branch magnitudes.",
+            "zh": "对 z=a+b，∂z/∂a=∂z/∂b=1，故 g_a=g_b=g_z=+2.72，与两条分支的数值大小无关。"
+          }
+        },
+        {
+          "text": "+1.36 each (split equally)",
+          "correct": false,
+          "why": {
+            "en": "Addition does not split the gradient in half; that is not the chain rule.",
+            "zh": "加法不会把梯度平分。"
+          }
+        },
+        {
+          "text": "+2.72 to one branch and 0 to the other",
+          "correct": false,
+          "why": {
+            "en": "Both inputs receive the gradient unless a local derivative is 0.",
+            "zh": "除非局部导数为 0，否则两条输入分支都会收到梯度。"
+          }
+        },
+        {
+          "text": "−2.72 each",
+          "correct": false,
+          "why": {
+            "en": "The sign is preserved: addition's local derivative is +1.",
+            "zh": "加法局部导数为 +1，符号不变。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "z = a + b ⇒ g_a = g_z · ∂z/∂a = g_z, g_b = g_z · ∂z/∂b = g_z.",
+          "Here g_z = +2.72 reaches both branches (then ×(−1) flips one to −2.72)."
+        ],
+        "zh": [
+          "z=a+b ⇒ g_a=g_z，g_b=g_z。",
+          "此处 +2.72 同时到达两条分支（随后 ×(−1) 把梯度变为 −2.72）。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "deriv"
+    },
+    {
+      "id": "cov24-q5-a-13",
+      "source": "2024/25 Final · Q5(a)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "For the 2024/25 convolution (stride 1, padding 1), what is S(1, 3) of the padded 5×5 output?",
+      "code": null,
+      "diagram": "cnn24",
+      "options": [
+        {
+          "text": "−1",
+          "correct": true,
+          "why": {
+            "en": "The window at (1,3) of I (no zero-padding terms) gives 0·1+3·0+(−1)·1 + 1·(−1)+2·1+1·2 + (−2)·1+1·2+1·1 = −1.",
+            "zh": "(1,3) 窗口不越界，计算 0·1+3·0+(−1)·1 + 1·(−1)+2·1+1·2 + (−2)·1+1·2+1·1 = −1。"
+          }
+        },
+        {
+          "text": "7",
+          "correct": false,
+          "why": {
+            "en": "7 is S(0,2), S(1,2) and S(2,1), not S(1,3).",
+            "zh": "7 是 S(0,2)、S(1,2)、S(2,1)，不是 S(1,3)。"
+          }
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "why": {
+            "en": "5 is S(3,2), not S(1,3).",
+            "zh": "5 是 S(3,2)。"
+          }
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "why": {
+            "en": "0 is S(0,4), not S(1,3).",
+            "zh": "0 是 S(0,4)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Padded 5×5 output row 1 is [11, 15, 7, −1, −1], so S(1,3) = −1.",
+          "Only windows touching the border contain padded zeros."
+        ],
+        "zh": [
+          "填充后输出第 1 行为 [11, 15, 7, −1, −1]，故 S(1,3)=−1。",
+          "只有靠边界的窗口才含填充 0。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "pad"
+    },
+    {
+      "id": "cov24-q5-b-01",
+      "source": "2024/25 Final · Q5(b)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "For the 2024/25 convolution with stride 1 and NO padding, what is S(0, 1) of the 3×3 output?",
+      "code": null,
+      "diagram": "cnn24",
+      "options": [
+        {
+          "text": "12",
+          "correct": true,
+          "why": {
+            "en": "The top-middle 3×3 window of I with kernel K gives 12 (same as the padded map's S(0,1), since row 0 col 1 does not touch the padded border).",
+            "zh": "I 的顶部中间 3×3 窗口与 K 的相关和为 12（与填充输出的 S(0,1) 相同，因为该位置不触及填充边界）。"
+          }
+        },
+        {
+          "text": "8",
+          "correct": false,
+          "why": {
+            "en": "8 is S(0,0), the top-left cell.",
+            "zh": "8 是左上角 S(0,0)。"
+          }
+        },
+        {
+          "text": "7",
+          "correct": false,
+          "why": {
+            "en": "7 is S(0,2), the top-right cell.",
+            "zh": "7 是右上角 S(0,2)。"
+          }
+        },
+        {
+          "text": "15",
+          "correct": false,
+          "why": {
+            "en": "15 is S(1,1), the centre cell.",
+            "zh": "15 是中心 S(1,1)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "No-pad 3×3 output: [[8,12,7],[11,15,7],[12,7,−1]].",
+          "Hence S(0,1) = 12."
+        ],
+        "zh": [
+          "无填充 3×3 输出：[[8,12,7],[11,15,7],[12,7,−1]]。",
+          "故 S(0,1)=12。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2024/25 Final",
+      "stratum": "pad"
+    },
+    {
+      "id": "cov26-q5-a-44",
+      "source": "2025/26 Final · Q5(a)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "For the 2025/26 convolution (stride 1, padding 1), what is S(4, 4) of the padded 5×5 output?",
+      "code": null,
+      "diagram": "cnn26",
+      "options": [
+        {
+          "text": "9",
+          "correct": true,
+          "why": {
+            "en": "The bottom-right window has 4 real input cells and 5 padded zeros; summing the non-zero products gives 9.",
+            "zh": "右下角窗口含 4 个真实输入和 5 个填充 0；非零项求和得 9。"
+          }
+        },
+        {
+          "text": "−3",
+          "correct": false,
+          "why": {
+            "en": "−3 is S(4,3), not S(4,4).",
+            "zh": "−3 是 S(4,3)。"
+          }
+        },
+        {
+          "text": "7",
+          "correct": false,
+          "why": {
+            "en": "7 is S(3,2), not the bottom-right value.",
+            "zh": "7 是 S(3,2)。"
+          }
+        },
+        {
+          "text": "13",
+          "correct": false,
+          "why": {
+            "en": "13 is S(2,4) and S(3,3).",
+            "zh": "13 是 S(2,4) 与 S(3,3)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Padded 5×5 output last row is [7, 13, −10, −3, 9], so S(4,4) = 9.",
+          "Border windows multiply out-of-range positions by 0."
+        ],
+        "zh": [
+          "填充输出最后一行为 [7, 13, −10, −3, 9]，故 S(4,4)=9。",
+          "边界窗口对越界位置按 0 相乘。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pad"
+    },
+    {
+      "id": "cov26-q5-b-12",
+      "source": "2025/26 Final · Q5(b)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "For the 2025/26 convolution with stride 1 and NO padding, what is S(1, 2) of the 3×3 output?",
+      "code": null,
+      "diagram": "cnn26",
+      "options": [
+        {
+          "text": "4",
+          "correct": true,
+          "why": {
+            "en": "The no-pad 3×3 output is [[−1,14,7],[5,8,4],[3,12,−3]], so S(1,2) = 4 (interior cells equal the padded map's corresponding cells).",
+            "zh": "无填充 3×3 输出为 [[−1,14,7],[5,8,4],[3,12,−3]]，故 S(1,2)=4（内部单元与填充输出的对应值相同）。"
+          }
+        },
+        {
+          "text": "8",
+          "correct": false,
+          "why": {
+            "en": "8 is the centre S(1,1).",
+            "zh": "8 是中心 S(1,1)。"
+          }
+        },
+        {
+          "text": "19",
+          "correct": false,
+          "why": {
+            "en": "19 is the padded map's S(1,3), outside the no-pad 3×3 output.",
+            "zh": "19 是填充输出 S(1,3)，不在无填充 3×3 输出内。"
+          }
+        },
+        {
+          "text": "−3",
+          "correct": false,
+          "why": {
+            "en": "−3 is S(2,2), the bottom-right cell.",
+            "zh": "−3 是右下角 S(2,2)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "No-pad 3×3 matrix: [[−1,14,7],[5,8,4],[3,12,−3]].",
+          "S(1,2) = 4."
+        ],
+        "zh": [
+          "无填充 3×3 矩阵：[[−1,14,7],[5,8,4],[3,12,−3]]。",
+          "S(1,2)=4。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Final",
+      "stratum": "pad"
+    },
+    {
+      "id": "covr-q6-12",
+      "source": "2025/26 Resit · Q6(a)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "For the 2025/26 Resit convolution (stride 1, NO padding), what is S(1, 2) of the 3×3 output?",
+      "code": null,
+      "diagram": "cnnr",
+      "options": [
+        {
+          "text": "10",
+          "correct": true,
+          "why": {
+            "en": "The no-pad 3×3 output is [[9,13,6],[10,16,10],[15,7,−4]], so S(1,2) = 10.",
+            "zh": "无填充 3×3 输出为 [[9,13,6],[10,16,10],[15,7,−4]]，故 S(1,2)=10。"
+          }
+        },
+        {
+          "text": "9",
+          "correct": false,
+          "why": {
+            "en": "9 is S(0,0), the top-left cell.",
+            "zh": "9 是左上角 S(0,0)。"
+          }
+        },
+        {
+          "text": "6",
+          "correct": false,
+          "why": {
+            "en": "6 is S(0,2), the top-right cell.",
+            "zh": "6 是右上角 S(0,2)。"
+          }
+        },
+        {
+          "text": "16",
+          "correct": false,
+          "why": {
+            "en": "16 is the centre S(1,1).",
+            "zh": "16 是中心 S(1,1)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Resit no-pad 3×3 output: [[9,13,6],[10,16,10],[15,7,−4]].",
+          "S(1,2) = 10; note the distractor 9 is S(0,0)."
+        ],
+        "zh": [
+          "Resit 无填充 3×3 输出：[[9,13,6],[10,16,10],[15,7,−4]]。",
+          "S(1,2)=10；干扰项 9 其实是 S(0,0)。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "pad"
+    },
+    {
+      "id": "covr-q6-20",
+      "source": "2025/26 Resit · Q6(a)",
+      "topic": "CNN & Convolution",
+      "origin": "past",
+      "stem": "For the 2025/26 Resit convolution (stride 1, NO padding), what is S(2, 0) of the 3×3 output?",
+      "code": null,
+      "diagram": "cnnr",
+      "options": [
+        {
+          "text": "15",
+          "correct": true,
+          "why": {
+            "en": "The bottom-left window of I with kernel K gives 15; row 2 of the no-pad output is [15, 7, −4].",
+            "zh": "I 的左下窗口与 K 的相关和为 15；无填充输出第 2 行为 [15, 7, −4]。"
+          }
+        },
+        {
+          "text": "10",
+          "correct": false,
+          "why": {
+            "en": "10 is S(1,0) and S(1,2).",
+            "zh": "10 是 S(1,0) 与 S(1,2)。"
+          }
+        },
+        {
+          "text": "7",
+          "correct": false,
+          "why": {
+            "en": "7 is S(2,1), bottom-middle.",
+            "zh": "7 是下中 S(2,1)。"
+          }
+        },
+        {
+          "text": "−4",
+          "correct": false,
+          "why": {
+            "en": "−4 is S(2,2), bottom-right.",
+            "zh": "−4 是右下 S(2,2)。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "No-pad output rows: [9,13,6]; [10,16,10]; [15,7,−4].",
+          "S(2,0) = 15."
+        ],
+        "zh": [
+          "无填充输出逐行：[9,13,6]；[10,16,10]；[15,7,−4]。",
+          "S(2,0)=15。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "2025/26 Resit",
+      "stratum": "pad"
+    },
+    {
+      "id": "cov-cnn-formula-35",
+      "source": "Extended",
+      "topic": "CNN & Convolution",
+      "origin": "extended",
+      "stem": "For a 5×5 input with a 3×3 kernel, stride 1, how many output cells are produced with padding 1 and with NO padding respectively?",
+      "code": null,
+      "diagram": "cnn24",
+      "options": [
+        {
+          "text": "25 (5×5) with padding 1, and 9 (3×3) with no padding",
+          "correct": true,
+          "why": {
+            "en": "Output size per dimension = (n + 2p − k)/s + 1. With p=1: (5+2−3)+1=5 → 25 cells; with p=0: (5−3)+1=3 → 9 cells.",
+            "zh": "每维输出尺寸 = (n+2p−k)/s + 1。p=1 时 (5+2−3)+1=5 → 25 格；p=0 时 (5−3)+1=3 → 9 格。"
+          }
+        },
+        {
+          "text": "9 with padding 1, 25 with no padding",
+          "correct": false,
+          "why": {
+            "en": "Padding preserves size; no padding shrinks it — the values are swapped.",
+            "zh": "填充保持尺寸、无填充缩小尺寸，两项被颠倒。"
+          }
+        },
+        {
+          "text": "16 with padding 1, 4 with no padding",
+          "correct": false,
+          "why": {
+            "en": "16 and 4 come from a 4×4 kernel, not 3×3.",
+            "zh": "16、4 对应 4×4 卷积核，不是 3×3。"
+          }
+        },
+        {
+          "text": "25 in both cases",
+          "correct": false,
+          "why": {
+            "en": "Only padding 1 preserves 5×5; no padding gives 3×3.",
+            "zh": "只有 p=1 保持 5×5；p=0 得到 3×3。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Formula: (n + 2p − k)/s + 1.",
+          "n=5, k=3, s=1: p=1 → 5×5=25; p=0 → 3×3=9."
+        ],
+        "zh": [
+          "公式：(n+2p−k)/s+1。",
+          "n=5,k=3,s=1：p=1 → 5×5=25；p=0 → 3×3=9。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "Extended",
+      "stratum": "pad"
+    },
+    {
+      "id": "cov-cnn-pad-zeros-5x5",
+      "source": "Extended",
+      "topic": "CNN & Convolution",
+      "origin": "extended",
+      "stem": "With a 5×5 input, padding 1 adds a border of zeros. How many zero-padded cells are added around the input?",
+      "code": null,
+      "diagram": "cnn24",
+      "options": [
+        {
+          "text": "16 (7×7 − 5×5)",
+          "correct": true,
+          "why": {
+            "en": "Padding 1 increases each dimension from 5 to 7, giving a 7×7 padded grid; 7×7 − 5×5 = 49 − 25 = 16 border cells are zeros.",
+            "zh": "填充 1 使每维从 5 变为 7，得到 7×7 网格；7×7 − 5×5 = 49 − 25 = 16 个边界格为 0。"
+          }
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "why": {
+            "en": "5 is the input size, not the number of border cells.",
+            "zh": "5 是输入尺寸，不是边界格数。"
+          }
+        },
+        {
+          "text": "9",
+          "correct": false,
+          "why": {
+            "en": "9 is the number of kernel entries (3×3).",
+            "zh": "9 是卷积核 3×3 的元素个数。"
+          }
+        },
+        {
+          "text": "24",
+          "correct": false,
+          "why": {
+            "en": "24 would correspond to a larger padding or wrong arithmetic.",
+            "zh": "24 与填充 1 的几何不符。"
+          }
+        }
+      ],
+      "steps": {
+        "en": [
+          "Padded dimensions: (5+2) × (5+2) = 7×7 = 49.",
+          "Original cells = 25 ⇒ 49 − 25 = 16 padded zeros."
+        ],
+        "zh": [
+          "填充后尺寸 (5+2)×(5+2)=7×7=49。",
+          "原输入 25 格 ⇒ 新增 49−25=16 个 0。"
+        ]
+      },
+      "key": {
+        "en": "",
+        "zh": ""
+      },
+      "paper": "Extended",
+      "stratum": "pad"
     }
   ]
 };
