@@ -561,7 +561,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "g24-h-values",
-      "source": "2024/25 Final · Q1 Q1(3)",
+      "source": "2024/25 Final · Q1(3)",
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In the campus graph, what is the heuristic value h(D) shown inside node D?",
@@ -671,7 +671,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "g24-greedy-first",
-      "source": "2024/25 Final · Q1 Q1(3)",
+      "source": "2024/25 Final · Q1(3)",
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Which state does greedy best-first search expand immediately after S in the campus graph?",
@@ -726,7 +726,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "g24-astar-f-A",
-      "source": "2024/25 Final · Q1 Q1(4)",
+      "source": "2024/25 Final · Q1(4)",
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In A* on the campus graph, what is the f-value of node A when it is generated from S? (f = g + h)",
@@ -783,7 +783,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "g24-astar-f-D",
-      "source": "2024/25 Final · Q1 Q1(4)",
+      "source": "2024/25 Final · Q1(4)",
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In A* on the campus graph, what is the f-value of node D when generated directly from S?",
@@ -2742,7 +2742,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-21-arcs-true",
-      "source": "2024/25 Final · Q2 Q2.1(a)",
+      "source": "2024/25 Final · Q2.1(a)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Consider the factorisation P(A) P(B) P(C | A, B) P(D | C) P(E | B, C). Which set of directed arcs does this Bayesian network contain?",
@@ -2797,7 +2797,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-21-statement",
-      "source": "2024/25 Final · Q2 Q2.1(a)",
+      "source": "2024/25 Final · Q2.1(a)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: The Bayesian Network for P(A) P(B) P(C | A, B) P(D | C) P(E | B, C) has arcs A→C, B→C, B→E, C→D, C→E and no other arcs.",
@@ -2852,7 +2852,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-21-cycle",
-      "source": "2024/25 Final · Q2 Q2.1(b)",
+      "source": "2024/25 Final · Q2.1(b)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: P(A | B) P(B | C) P(C | D) P(D | A) corresponds to a valid Bayesian Network over A, B, C, D.",
@@ -2860,11 +2860,11 @@ window.QUIZ_DATA = {
       "diagram": null,
       "options": [
         {
-          "text": "False — the implied arcs A→B→C→D→A form a directed cycle.",
+          "text": "False — the implied arcs A→D→C→B→A form a directed cycle.",
           "correct": true,
           "why": {
-            "en": "The factors imply B→A, C→B, D→C and A→D, giving the directed cycle A→B→C→D→A; a BN must be a directed acyclic graph (DAG).",
-            "zh": "这些因子意味着 B→A、C→B、D→C、A→D，构成有向环 A→B→C→D→A；贝叶斯网络必须是有向无环图（DAG）。"
+            "en": "The factors imply B→A, C→B, D→C and A→D, giving the directed cycle A→D→C→B→A; a BN must be a directed acyclic graph (DAG).",
+            "zh": "这些因子意味着 B→A、C→B、D→C、A→D，构成有向环 A→D→C→B→A；贝叶斯网络必须是有向无环图（DAG）。"
           }
         },
         {
@@ -2895,11 +2895,11 @@ window.QUIZ_DATA = {
       "steps": {
         "en": [
           "P(A|B) ⇒ B→A; P(B|C) ⇒ C→B; P(C|D) ⇒ D→C; P(D|A) ⇒ A→D.",
-          "Cycle: A → B → C → D → A. A BN must be acyclic."
+          "Cycle: A → D → C → B → A. A BN must be acyclic."
         ],
         "zh": [
           "P(A|B) ⇒ B→A；P(B|C) ⇒ C→B；P(C|D) ⇒ D→C；P(D|A) ⇒ A→D。",
-          "形成环 A → B → C → D → A；BN 必须是无环图。"
+          "形成环 A → D → C → B → A；BN 必须是无环图。"
         ]
       },
       "key": {
@@ -2909,7 +2909,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-c-prior",
-      "source": "2024/25 Final · Q2 Q2.2(c)",
+      "source": "2024/25 Final · Q2.2(c)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "In the 2024/25 Bayesian network, what is P(¬A)?",
@@ -2964,7 +2964,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-c-D-factor",
-      "source": "2024/25 Final · Q2 Q2.2(c)",
+      "source": "2024/25 Final · Q2.2(c)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(¬A, B, C, ¬D) in the 2024/25 network, which factor gives P(¬D | ¬A, B)?",
@@ -3021,7 +3021,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-c-joint",
-      "source": "2024/25 Final · Q2 Q2.2(c)",
+      "source": "2024/25 Final · Q2.2(c)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(¬A, B, C, ¬D) for the 2024/25 Bayesian network.",
@@ -3078,7 +3078,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-d-numerator",
-      "source": "2024/25 Final · Q2 Q2.2(d)",
+      "source": "2024/25 Final · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2024/25 network, what is the numerator P(A, B, C, D)?",
@@ -3133,7 +3133,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-d-denominator",
-      "source": "2024/25 Final · Q2 Q2.2(d)",
+      "source": "2024/25 Final · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2024/25 network, what is P(B, C, D) (the denominator)?",
@@ -3192,7 +3192,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn24-d-final",
-      "source": "2024/25 Final · Q2 Q2.2(d)",
+      "source": "2024/25 Final · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(A | B, C, D) for the 2024/25 Bayesian network (to 3 decimal places).",
@@ -3249,7 +3249,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn26-21-valid",
-      "source": "2025/26 Final · Q2 Q2.1",
+      "source": "2025/26 Final · Q2.1",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: P(C | A, B) P(D | B) P(A) P(B) P(E) P(A | C, D, E) is a valid Bayesian Network over A, B, C, D, E.",
@@ -3257,7 +3257,7 @@ window.QUIZ_DATA = {
       "diagram": null,
       "options": [
         {
-          "text": "False — the factors imply the directed cycles A → C → A and A → D → A.",
+          "text": "False — the factors imply the directed cycle A → C → A.",
           "correct": true,
           "why": {
             "en": "P(C|A,B) gives A→C, while P(A|C,D,E) gives C→A and D→A; together they form a cycle, so no DAG exists for this factorisation.",
@@ -3306,7 +3306,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn26-c-prior",
-      "source": "2025/26 Final · Q2 Q2.2(c)",
+      "source": "2025/26 Final · Q2.2(c)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "In the 2025/26 Bayesian network, what is P(¬A) × P(¬B)?",
@@ -3363,7 +3363,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn26-c-joint",
-      "source": "2025/26 Final · Q2 Q2.2(c)",
+      "source": "2025/26 Final · Q2.2(c)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(¬A, ¬B, C, D) for the 2025/26 Bayesian network.",
@@ -3420,7 +3420,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn26-d-numerator",
-      "source": "2025/26 Final · Q2 Q2.2(d)",
+      "source": "2025/26 Final · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2025/26 network, what is the numerator P(A, B, C, D)?",
@@ -3475,7 +3475,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn26-d-denominator",
-      "source": "2025/26 Final · Q2 Q2.2(d)",
+      "source": "2025/26 Final · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2025/26 network, what is P(B, C, D)?",
@@ -3532,7 +3532,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bn26-d-final",
-      "source": "2025/26 Final · Q2 Q2.2(d)",
+      "source": "2025/26 Final · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(A | B, C, D) for the 2025/26 Bayesian network (to 3 decimal places).",
@@ -3589,7 +3589,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bnr-21-a",
-      "source": "2025/26 Resit · Q2 Q2.1(a)",
+      "source": "2025/26 Resit · Q2.1(a)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: The Bayesian Network for P(A) P(B) P(C | A, B) P(D | C) P(A | C) has arcs A→C, B→D, D→A and no other arcs.",
@@ -3646,7 +3646,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bnr-21-b",
-      "source": "2025/26 Resit · Q2 Q2.1(b)",
+      "source": "2025/26 Resit · Q2.1(b)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: P(A | B) P(B | C) is a valid joint distribution / Bayesian Network over the four variables A, B, C and D.",
@@ -3681,19 +3681,19 @@ window.QUIZ_DATA = {
           "text": "False — because P(A|B) creates a directed cycle with P(B|C).",
           "correct": false,
           "why": {
-            "en": "B→C and C→A (from P(B|C), P(A|B)) form an acyclic chain B→C→A; the real issue is the missing D.",
-            "zh": "B→C→A 是一条无环链；真正的问题是漏掉变量 D。"
+            "en": "P(B|C) gives C→B and P(A|B) gives B→A, forming the acyclic chain C→B→A; the real issue is the missing D.",
+            "zh": "P(B|C) 给出 C→B、P(A|B) 给出 B→A，构成无环链 C→B→A；真正的问题是漏掉变量 D。"
           }
         }
       ],
       "steps": {
         "en": [
           "A BN over A,B,C,D factorises into one conditional per variable: P(A|pa) P(B|pa) P(C|pa) P(D|pa).",
-          "Here no factor involves D, so Σ_{A,B,C,D} P(A|B)P(B|C) = 2 ≠ 1 (for Boolean D)."
+          "Here no factor involves D, so Σ_{A,B,C,D} P(A|B)P(B|C) = 4 ≠ 1 (for Boolean D: 2 from A,B,C times 2 values of D)."
         ],
         "zh": [
           "A,B,C,D 上的 BN 应为每个变量各有一个条件因子。",
-          "此处没有任何因子含 D，对四个变量求和得到 2 ≠ 1（D 为布尔），因此不是合法联合分布。"
+          "此处没有任何因子含 D，对四个变量求和得到 4 ≠ 1（布尔 D：A,B,C 求和得 2，再乘 D 的 2 个取值），因此不是合法联合分布。"
         ]
       },
       "key": {
@@ -3703,7 +3703,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bnr-c-joint",
-      "source": "2025/26 Resit · Q2 Q2.2(c)",
+      "source": "2025/26 Resit · Q2.2(c)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(¬A, B, C) for the 2025/26 Resit Bayesian network.",
@@ -3760,7 +3760,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bnr-d-numerator",
-      "source": "2025/26 Resit · Q2 Q2.2(d)",
+      "source": "2025/26 Resit · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C) in the 2025/26 Resit network, what is P(A, B, C)?",
@@ -3815,7 +3815,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "bnr-d-final",
-      "source": "2025/26 Resit · Q2 Q2.2(d)",
+      "source": "2025/26 Resit · Q2.2(d)",
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(A | B, C) for the 2025/26 Resit Bayesian network (to 3 decimal places).",
@@ -5031,7 +5031,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-pytorch-mode",
-      "source": "2025/26 Final · Q3 Q3.1(a)",
+      "source": "2025/26 Final · Q3.1(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "In this PyTorch training function, `model.eval()` is called at the start of `train(epoch)`. What is the correct replacement?",
@@ -5086,7 +5086,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-pytorch-zerograd",
-      "source": "2025/26 Final · Q3 Q3.1(a)",
+      "source": "2025/26 Final · Q3.1(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Besides the mode error, what line is missing between `loss = criterion(...)` and `loss.backward()` in the 2025/26 training loop?",
@@ -5141,7 +5141,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-impact-eval",
-      "source": "2025/26 Final · Q3 Q3.1(b)",
+      "source": "2025/26 Final · Q3.1(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the impact of leaving `model.eval()` during training?",
@@ -5196,7 +5196,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-impact-nograd",
-      "source": "2025/26 Final · Q3 Q3.1(b)",
+      "source": "2025/26 Final · Q3.1(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What happens if `optimizer.zero_grad()` is omitted in the training loop?",
@@ -5251,7 +5251,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-relu-vs-sigmoid",
-      "source": "2025/26 Final · Q3 Q3.2(a)",
+      "source": "2025/26 Final · Q3.2(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Give one reason why ReLU is more commonly used than sigmoid in modern deep networks.",
@@ -5306,7 +5306,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-optimizer-role",
-      "source": "2025/26 Final · Q3 Q3.2(b)",
+      "source": "2025/26 Final · Q3.2(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the role of an optimiser in training a neural network?",
@@ -5361,7 +5361,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dl26-sgd-vs-adam",
-      "source": "2025/26 Final · Q3 Q3.2(b)",
+      "source": "2025/26 Final · Q3.2(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is one key difference between SGD and Adam?",
@@ -5416,7 +5416,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dlr-recursion-blank",
-      "source": "2025/26 Resit · Q3 Q3.1(a)",
+      "source": "2025/26 Resit · Q3.1(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "In this recursive function, what fills the blank so that it sums the elements of `lst`?",
@@ -5473,7 +5473,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dlr-recursion-role",
-      "source": "2025/26 Resit · Q3 Q3.1(b)",
+      "source": "2025/26 Resit · Q3.1(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the role of recursion in `my_sum`?",
@@ -5530,7 +5530,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dlr-pytorch-mistake",
-      "source": "2025/26 Resit · Q3 Q3.2(a)",
+      "source": "2025/26 Resit · Q3.2(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "The Resit training loop calls `model.train()`, computes loss, `loss.backward()` and `optimizer.step()`, but omits one line. Which line must be added?",
@@ -5585,7 +5585,7 @@ window.QUIZ_DATA = {
     },
     {
       "id": "dlr-pytorch-consequence",
-      "source": "2025/26 Resit · Q3 Q3.2(b)",
+      "source": "2025/26 Resit · Q3.2(b)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the likely consequence of the missing line in the Resit training loop?",
@@ -7191,7 +7191,7 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q5",
       "topic": "Backpropagation",
       "origin": "past",
-      "stem": "Immediately left of `exp` in the Resit graph is a multiplication by −1.00 (input 1.00, output −1.00). What is the gradient on the left of that '×' node?",
+      "stem": "Immediately left of `exp` in the Resit graph is a '×' node with two inputs −1.00 and −1.00, producing 1.00 before `exp(1.00) = 2.72`. What is the gradient on the left branch of that '×' node?",
       "code": null,
       "diagram": "gradr",
       "options": [
@@ -7246,16 +7246,16 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q5",
       "topic": "Backpropagation",
       "origin": "past",
-      "stem": "In the Resit graph, after the '+' node (1.00) there is ReLU(1.00) = 1.00, preceded by another '+' node. What is the gradient at the output of that earlier '+' node?",
+      "stem": "In the Resit graph, ReLU receives 1.00 and outputs 1.00, and the gradient arriving at its output from the right is −2.72. What is the gradient at the output of the '+' node immediately before ReLU?",
       "code": null,
       "diagram": "gradr",
       "options": [
         {
-          "text": "−2.72 — ReLU'(1.00) = 1 (positive branch) and the following '+' copies the gradient unchanged.",
+          "text": "−2.72 — ReLU'(1.00) = 1 (positive branch) and the '+' immediately before it copies the gradient unchanged.",
           "correct": true,
           "why": {
-            "en": "The gradient −2.72 passes unchanged through the '+' node (derivative 1) and through ReLU at input 1.00 > 0 (derivative 1), so it remains −2.72.",
-            "zh": "梯度 −2.72 经过 '+' 节点（导数 1）与输入为 1.00>0 的 ReLU（导数 1）均不缩放，保持 −2.72。"
+            "en": "Going backwards: ReLU at input 1.00 > 0 has derivative 1, leaving −2.72 unchanged; the '+' immediately before ReLU has derivative 1, so its output gradient is also −2.72.",
+            "zh": "反向传播：输入 1.00>0 的 ReLU 导数为 1，−2.72 不变；它前面的 '+' 节点导数也是 1，故该 '+' 的输出梯度仍为 −2.72。"
           }
         },
         {
@@ -7285,10 +7285,10 @@ window.QUIZ_DATA = {
       ],
       "steps": {
         "en": [
-          "g = −2.72 → through '+' (×1) → −2.72 → through ReLU(1.00>0) (×1) → −2.72."
+          "g = −2.72 → through ReLU(1.00>0) (×1) → −2.72 → through '+' (×1) → −2.72."
         ],
         "zh": [
-          "−2.72 → 经 '+' (×1) → −2.72 → 经 ReLU(1>0) (×1) → −2.72。"
+          "−2.72 → 经 ReLU(1>0) (×1) → −2.72 → 经 '+' (×1) → −2.72。"
         ]
       },
       "key": {
@@ -9675,10 +9675,10 @@ window.QUIZ_DATA = {
       ],
       "steps": {
         "en": [
-          "For S(0,0) with p=1, only I[0,0]·K[1,1] survives; the other 8 terms multiply 0."
+          "Using S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n] with p=1, the window for S(0,0) has 5 padded cells contributing 0; only the four in-bounds products I[0,0]·K[1,1], I[0,1]·K[1,2], I[1,0]·K[2,1] and I[1,1]·K[2,2] survive."
         ],
         "zh": [
-          "例如 p=1 时 S(0,0) 只有 I[0,0]·K[1,1] 非零，其余 8 项乘以 0。"
+          "按本题约定 S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n]，p=1 时 S(0,0) 的窗口有 5 个填充格贡献 0，只有 I[0,0]·K[1,1]、I[0,1]·K[1,2]、I[1,0]·K[2,1]、I[1,1]·K[2,2] 这 4 项非零。"
         ]
       },
       "key": {
@@ -10027,7 +10027,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "CNN & Convolution",
       "origin": "extended",
-      "stem": "In the 2024/25 paper, S(0,0) with padding 1 uses only one non-zero input×kernel term. Which one is it?",
+      "stem": "Using the padded-convolution convention S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n] with one pixel of zero padding, which input element multiplies the centre kernel weight K[1,1] at output S(0,0) in the 2024/25 problem?",
       "code": null,
       "diagram": "cnn24",
       "options": [
@@ -10035,41 +10035,41 @@ window.QUIZ_DATA = {
           "text": "I[0,0] · K[1,1]",
           "correct": true,
           "why": {
-            "en": "At output (0,0) with p = 1, the 3×3 window covers padded cells except I[0,0], which aligns with the centre kernel weight K[1,1] = 1.",
-            "zh": "有填充时输出 S(0,0) 的 3×3 窗口除 I[0,0] 外全是填充 0；I[0,0] 对齐核中心 K[1,1]=1。"
+            "en": "With p = 1, I'[1,1] = I[0,0] sits at the centre of the 3×3 window for S(0,0), so it pairs with K[1,1] = 1. The four non-zero terms are I[0,0]·K[1,1] + I[0,1]·K[1,2] + I[1,0]·K[2,1] + I[1,1]·K[2,2] = 8.",
+            "zh": "有填充时，S(0,0) 的 3×3 窗口中心是 I'[1,1] = I[0,0]，与核中心 K[1,1]=1 相乘；4 个非零项为 I[0,0]·K[1,1] + I[0,1]·K[1,2] + I[1,0]·K[2,1] + I[1,1]·K[2,2] = 8。"
           }
         },
         {
           "text": "I[0,0] · K[0,0]",
           "correct": false,
           "why": {
-            "en": "K[0,0] aligns with the padded cell at (−1,−1), i.e. 0·K[0,0].",
-            "zh": "K[0,0] 对齐的是 (−1,−1) 处的填充 0。"
+            "en": "K[0,0] pairs with I'[0,0], which is a padded zero (0·K[0,0]).",
+            "zh": "K[0,0] 与 I'[0,0]（填充 0）相乘，即 0·K[0,0]。"
           }
         },
         {
           "text": "I[2,2] · K[1,1]",
           "correct": false,
           "why": {
-            "en": "I[2,2] belongs to output S(2,2), not S(0,0).",
-            "zh": "I[2,2] 属于输出 S(2,2) 的窗口。"
+            "en": "I[2,2] is not inside the 3×3 window I'[0..2,0..2] used for S(0,0).",
+            "zh": "I[2,2] 不在 S(0,0) 所用的窗口 I'[0..2,0..2] 内。"
           }
         },
         {
           "text": "I[0,0] · K[2,2]",
           "correct": false,
           "why": {
-            "en": "K[2,2] aligns with the padded cell at (1,1) around output (0,0).",
-            "zh": "K[2,2] 对齐的是输出 (0,0) 周围 (1,1) 处的填充格。"
+            "en": "K[2,2] pairs with I'[2,2] = I[1,1] at S(0,0), not with I[0,0].",
+            "zh": "S(0,0) 中 K[2,2] 对齐的是 I'[2,2] = I[1,1]，不是 I[0,0]。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Padded input coordinates: I'[i,j] = 0 unless 0 ≤ i,j ≤ 4; I'[1,1] = I[0,0] pairs with K[1,1]."
+          "Padded input: I'[r,c] = 0 outside 1..5, otherwise I[r−1,c−1]. For S(0,0) the window is I'[0..2,0..2], whose centre I'[1,1] = I[0,0] pairs with K[1,1]."
         ],
         "zh": [
-          "填充后 I'[1,1] = I[0,0]，与 K[1,1] 对齐；其余 8 格为 0。"
+          "填充矩阵 I'[r,c] 在 1..5 外为 0，其余等于 I[r−1,c−1]；S(0,0) 的窗口为 I'[0..2,0..2]，中心 I'[1,1] = I[0,0] 与 K[1,1] 对齐。"
         ]
       },
       "key": {
