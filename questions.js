@@ -11017,7 +11017,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "Bayesian Networks",
       "origin": "extended",
-      "stem": "Two unnormalised weights for A=true and A=false given evidence E are 0.03 and 0.06. What is P(A | E)?",
+      "stem": "Given evidence E, the unnormalised joint weights for A=true and A=false are w(A, E) = P(A)·P(E|A) = 0.03 and w(¬A, E) = P(¬A)·P(E|¬A) = 0.06. What is P(A | E)?",
       "code": null,
       "diagram": null,
       "options": [
@@ -11026,45 +11026,49 @@ window.QUIZ_DATA = {
           "correct": true,
           "why": {
             "en": "Normalise by their sum: 0.03 / (0.03 + 0.06) = 0.03/0.09 = 1/3.",
-            "zh": "归一化：0.03 / (0.03 + 0.06) = 1/3。"
+            "zh": "除以两者之和归一化：0.03 / (0.03 + 0.06) = 1/3。"
           }
         },
         {
           "text": "0.5",
           "correct": false,
           "why": {
-            "en": "0.5 would ignore the unequal weights.",
-            "zh": "0.5 忽略了两个权重不相等。"
+            "en": "0.5 would ignore the unequal weights (it assumes w(A,E) = w(¬A,E)).",
+            "zh": "0.5 忽略了两个权重不相等（相当于假设两者都是 0.045）。"
           }
         },
         {
           "text": "0.03",
           "correct": false,
           "why": {
-            "en": "0.03 is the unnormalised numerator.",
-            "zh": "0.03 是未归一化的分子。"
+            "en": "0.03 is the unnormalised joint weight w(A,E) = P(A,E), not yet divided by P(E) = 0.09.",
+            "zh": "0.03 只是未归一化的联合权重 w(A,E)=P(A,E)，还没除以 P(E)=0.09。"
           }
         },
         {
           "text": "2/3 ≈ 0.667",
           "correct": false,
           "why": {
-            "en": "2/3 ≈ 0.667 is P(¬A | E), the complement.",
-            "zh": "2/3 ≈ 0.667 是 P(¬A|E)，取反了。"
+            "en": "2/3 ≈ 0.667 = 0.06/0.09 is P(¬A | E), the complement.",
+            "zh": "2/3 ≈ 0.667 = 0.06/0.09 是 P(¬A|E)，取反了。"
           }
         }
       ],
       "steps": {
         "en": [
-          "P(A|E) = w_A / (w_A + w_¬A) = 0.03/0.09 = 1/3."
+          "The priors are already inside these weights: w(A,E) = P(A)P(E|A) = 0.03 and w(¬A,E) = P(¬A)P(E|¬A) = 0.06, so no separate P(A) or P(¬A) is needed.",
+          "P(E) = w(A,E) + w(¬A,E) = 0.03 + 0.06 = 0.09 (the normalising constant).",
+          "P(A|E) = w(A,E) / P(E) = 0.03 / 0.09 = 1/3 ≈ 0.333."
         ],
         "zh": [
-          "P(A|E) = w_A/(w_A+w_¬A) = 0.03/0.09 = 1/3。"
+          "先验已经乘进权重里了：w(A,E)=P(A)P(E|A)=0.03，w(¬A,E)=P(¬A)P(E|¬A)=0.06，因此不需要另外知道 P(A) 或 P(¬A)。",
+          "P(E)=w(A,E)+w(¬A,E)=0.03+0.06=0.09（归一化常数）。",
+          "P(A|E)=w(A,E)/P(E)=0.03/0.09=1/3≈0.333。"
         ]
       },
       "key": {
-        "en": "",
-        "zh": ""
+        "en": "Unnormalised joint weights already contain P(A)·P(E|A); divide w(A,E) by their sum P(E) — no separate P(A) or P(¬A) is required.",
+        "zh": "未归一化联合权重已包含 P(A)·P(E|A)，无需另求 P(A) 或 P(¬A)；用 w(A,E) 除以两者之和 P(E) 即可。"
       }
     },
     {
