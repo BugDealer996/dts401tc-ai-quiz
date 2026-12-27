@@ -181,16 +181,21 @@ h1 {
   margin: 0 0 26px;
   display: flex; justify-content: center;
 }
-.diagram-wrap svg { width: 100%; max-width: 620px; height: auto; }
+.diagram-wrap svg { width: 100%; max-width: 680px; height: auto; }
 .g-node { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.6; }
-.g-label { fill: var(--ink); font: 600 13px var(--font); text-anchor: middle; dominant-baseline: middle; }
-.g-sub { fill: var(--ink-3); font: 600 10px var(--font); text-anchor: middle; }
-.g-edge { stroke: var(--ink-2); stroke-width: 1.4; }
+.g-label { fill: var(--ink); font: 600 14px var(--font); text-anchor: middle; dominant-baseline: middle; }
+.g-sub { fill: var(--ink-3); font: 600 11px var(--font); text-anchor: middle; }
+.g-formula { fill: var(--ink-3); font: 600 11px var(--mono); text-anchor: start; }
+.g-edge { stroke: var(--ink-2); stroke-width: 1.5; }
 .g-arrow { fill: var(--ink-2); }
-.g-cost { fill: var(--accent); font: 700 12px var(--mono); text-anchor: middle; }
+.g-cost {
+  fill: var(--accent); font: 700 12px var(--mono); text-anchor: middle;
+  paint-order: stroke; stroke: var(--surface-soft); stroke-width: 4px; stroke-linejoin: round;
+}
 .g-box { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1; }
-.g-code { fill: var(--ink-2); font: 600 11px var(--mono); }
-.g-mat { fill: var(--ink); font: 600 13px var(--mono); }
+.g-code { fill: var(--ink-2); font: 600 12px var(--mono); }
+.g-bracket { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.g-mat { fill: var(--ink); font: 600 14px var(--mono); }
 
 .q-stem {
   font-size: 20px; line-height: 1.6; font-weight: 600;
