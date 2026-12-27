@@ -394,27 +394,27 @@ window.QUIZ_DATA = {
       "diagram": "g24",
       "options": [
         {
-          "text": "S, A, B, D, C, E",
+          "text": "S, A, D, B, C, E",
           "correct": true,
           "why": {
-            "en": "A* orders by f = g + h with alphabetical tie-breaking: after S, A(f=4) then B(f=8, tie with C(f=8) broken alphabetically), then D(f=7), C(f=8), E(f=8).",
-            "zh": "A* 按 f = g + h 排序，同分按字母序：S 之后是 A(f=4)，然后 B(f=8，与 C 同分但 B 字母靠前)，再 D(f=7)、C(f=8)、E(f=8)。"
+            "en": "A* orders by f = g + h with alphabetical tie-breaking: after S pick A (f=4), then D (f=7) before the f=8 tie B/C (B before C), then C (f=8), then E (f=8 via C).",
+            "zh": "A* 按 f = g + h 排序，同分按字母序：S 之后选 A(f=4)，再选 D(f=7)，然后处理 f=8 的 B/C（B 先于 C），最后 E(f=8)。"
+          }
+        },
+        {
+          "text": "S, A, B, D, C, E",
+          "correct": false,
+          "why": {
+            "en": "This picks B (f=8) before D (f=7) immediately after A; A* must always expand the smallest f next, so D comes first.",
+            "zh": "展开 A 后先选了 B(f=8) 而跳过 D(f=7)；A* 必须优先展开 f 最小的 D。"
           }
         },
         {
           "text": "S, A, C, D, B, E",
           "correct": false,
           "why": {
-            "en": "That is DFS order; A* must use f = g + h, so after A it selects B (f=8) before C (f=8) only by tie-break, then D (f=7).",
-            "zh": "这是 DFS 顺序；A* 按 f 值排序，A 之后 D 的 f=7 小于 C 的 f=8，顺序不同。"
-          }
-        },
-        {
-          "text": "S, A, C, E",
-          "correct": false,
-          "why": {
-            "en": "That stops at E without expanding the frontier nodes with smaller f; D(f=7) and C(f=8) are expanded before E(f=8) via C.",
-            "zh": "过早停在 E；E 最初 f=11，必须先展开 f 更小的 D(7) 和 C(8) 得到更优路径。"
+            "en": "This follows a DFS-like branch after A (C before D), ignoring that D has f=7 < f(C)=8.",
+            "zh": "在 A 之后沿 DFS 走了 C，却忽略了 D 的 f=7 小于 C 的 f=8。"
           }
         },
         {
@@ -428,23 +428,23 @@ window.QUIZ_DATA = {
       ],
       "steps": {
         "en": [
-          "1. S: g=0, f=h(S)=6. Expand S → A(g=2,f=4), B(g=3,f=8), D(g=6,f=7). Pick A.",
-          "2. Expand A → C(g=2+4=6, f=6+2=8). Frontier: D(7), B(8), C(8); tie B/C → pick B.",
-          "3. Expand B → D via B costs 3+4=7 > 6, no update. Pick D(f=7).",
-          "4. Expand D → E via D = 6+5=11 (f=11). Pick C(f=8).",
-          "5. Expand C → E via C = 6+2=8 (f=8, improved). Pick E → goal."
+          "1. S: g=0, f=h(S)=6. Expand S → A(g=2,f=4), B(g=3,f=8), D(g=6,f=7). Pick A (smallest f).",
+          "2. Expand A → C(g=6,f=8). Frontier: D(7), B(8), C(8) → pick D (7).",
+          "3. Expand D → E via D: g=11 (f=11); B via D costs 10 > 3, no update. Frontier: B(8), C(8), E(11); tie B/C → pick B.",
+          "4. Expand B → no improvement. Pick C(f=8).",
+          "5. Expand C → E via C improves g from 11 to 8 (f=8). Pick E → goal. Order: S, A, D, B, C, E."
         ],
         "zh": [
-          "1. S：g=0，f=h(S)=6。展开 S 得到 A(g=2,f=4)、B(g=3,f=8)、D(g=6,f=7)，选 A。",
-          "2. 展开 A 得 C(g=6,f=8)。前沿 D(7)、B(8)、C(8)；B/C 同分按字母序选 B。",
-          "3. 展开 B：经 B 到 D 代价 7 > 6，不更新。选 D(f=7)。",
-          "4. 展开 D：经 D 到 E 为 g=11 (f=11)。选 C(f=8)。",
-          "5. 展开 C：经 C 到 E 改进为 g=8 (f=8)。选 E → 到达目标。"
+          "1. S：g=0，f=h(S)=6。展开 S 得 A(g=2,f=4)、B(g=3,f=8)、D(g=6,f=7)，选 f 最小的 A。",
+          "2. 展开 A 得 C(g=6,f=8)。前沿 D(7)、B(8)、C(8) → 选 D(7)。",
+          "3. 展开 D：经 D 到 E 为 g=11 (f=11)，经 D 到 B 代价 10 > 3 不更新。前沿 B(8)、C(8)、E(11)，B/C 同分按字母序选 B。",
+          "4. 展开 B 无改进，选 C(f=8)。",
+          "5. 展开 C：经 C 到 E 将 g 从 11 改进为 8 (f=8)。选 E → 到达目标。顺序：S, A, D, B, C, E。"
         ]
       },
       "key": {
-        "en": "A* search: S, A, B, D, C, E",
-        "zh": "A* search 的展开顺序：S, A, B, D, C, E"
+        "en": "A* search: S, A, D, B, C, E",
+        "zh": "A* search 的展开顺序：S, A, D, B, C, E"
       }
     },
     {
@@ -1066,44 +1066,46 @@ window.QUIZ_DATA = {
       "diagram": "g26",
       "options": [
         {
-          "text": "A",
+          "text": "C",
           "correct": true,
           "why": {
-            "en": "Greedy minimises h: h(A)=3 < h(B)=4 < h(C)=5.",
-            "zh": "贪婪搜索最小化 h：h(A)=3 < h(B)=4 < h(C)=5。"
+            "en": "Greedy minimises h only: S's successors are A (h=3), B (h=4) and C (h=2), so C wins. Note that 5 is the edge cost S–C, not h(C).",
+            "zh": "贪婪搜索只比较 h：S 的后继为 A(h=3)、B(h=4)、C(h=2)，因此选 C。注意 5 是边 S–C 的代价，不是 h(C)。"
+          }
+        },
+        {
+          "text": "A",
+          "correct": false,
+          "why": {
+            "en": "h(A)=3 > h(C)=2; greedy does not break ties by alphabet when h values differ.",
+            "zh": "h(A)=3 大于 h(C)=2；h 不同时贪婪搜索不按字母序优先。"
           }
         },
         {
           "text": "B",
           "correct": false,
           "why": {
-            "en": "h(B)=4 > h(A)=3.",
-            "zh": "h(B)=4 大于 h(A)=3。"
-          }
-        },
-        {
-          "text": "C",
-          "correct": false,
-          "why": {
-            "en": "h(C)=5 is the largest at S.",
-            "zh": "h(C)=5 在 S 的后继中最大。"
+            "en": "h(B)=4 > h(C)=2.",
+            "zh": "h(B)=4 大于 h(C)=2。"
           }
         },
         {
           "text": "D",
           "correct": false,
           "why": {
-            "en": "D is not a successor of S.",
-            "zh": "D 不是 S 的直接后继。"
+            "en": "D is not a successor of S (it is reached through B or C).",
+            "zh": "D 不是 S 的直接后继（需经 B 或 C 到达）。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Greedy minimises h: h(A)=3 < h(B)=4 < h(C)=5."
+          "Successors of S: A (h=3), B (h=4), C (h=2).",
+          "Smallest h is C (h=2) — edge costs such as c(S,C)=5 are ignored by greedy search."
         ],
         "zh": [
-          "贪婪搜索最小化 h：h(A)=3 < h(B)=4 < h(C)=5。"
+          "S 的后继：A(h=3)、B(h=4)、C(h=2)。",
+          "最小 h 为 C(h=2)；贪婪搜索忽略边代价（如 c(S,C)=5）。"
         ]
       },
       "key": {
@@ -1112,55 +1114,57 @@ window.QUIZ_DATA = {
       }
     },
     {
-      "id": "g26-greedy-after-A",
+      "id": "g26-greedy-path",
       "source": "2025/26 Final · Q1(2)",
       "topic": "Graph Search",
       "origin": "past",
-      "stem": "After expanding S and A on the 2025/26 graph, which node does greedy best-first search expand next?",
+      "stem": "Using the 2025/26 graph and alphabetical tie-breaking, which path does greedy best-first search return?",
       "code": null,
       "diagram": "g26",
       "options": [
         {
-          "text": "C",
+          "text": "S → C → E",
           "correct": true,
           "why": {
-            "en": "After S and A, the frontier holds B (h=4) and C (h=2); C has the lowest h and is expanded next.",
-            "zh": "展开 S 和 A 后，前沿为 B(h=4) 与 C(h=2)；C 的 h 最小，因此下一个展开 C。"
+            "en": "Greedy minimises h: from S, C (h=2) beats A (h=3) and B (h=4); from C, the goal E (h=0) beats D (h=1), giving S → C → E.",
+            "zh": "贪婪搜索最小化 h：从 S 选 C(h=2)（优于 A 的 3、B 的 4）；从 C 选目标 E(h=0)（优于 D 的 1），得到 S → C → E。"
           }
         },
         {
-          "text": "B",
+          "text": "S → A → C → E",
           "correct": false,
           "why": {
-            "en": "B has h=4, larger than C's h=2.",
-            "zh": "B 的 h=4 大于 C 的 h=2。"
+            "en": "A has h=3 > h(C)=2, so greedy never expands A at the first step.",
+            "zh": "A 的 h=3 大于 C 的 h=2，贪婪搜索第一步不会选 A。"
           }
         },
         {
-          "text": "D",
+          "text": "S → B → D → E",
           "correct": false,
           "why": {
-            "en": "D is not yet in the frontier (it needs B or C expanded first).",
-            "zh": "D 还未进入前沿（需要先展开 B 或 C）。"
+            "en": "B has h=4 > h(C)=2, so B is never chosen at S.",
+            "zh": "B 的 h=4 大于 C 的 h=2，在 S 处不会选 B。"
           }
         },
         {
-          "text": "E",
+          "text": "S → A → C → D → E",
           "correct": false,
           "why": {
-            "en": "E is not yet in the frontier (it needs C or D expanded first).",
-            "zh": "E 还未进入前沿（需要先展开 C 或 D）。"
+            "en": "A is skipped at S; from C the goal E (h=0) is chosen immediately over D (h=1).",
+            "zh": "S 处跳过 A；从 C 出发目标 E(h=0) 优于 D(h=1)，不会绕到 D。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Expand S → frontier {A(3), B(4), C(5)}; pick A.",
-          "Expand A → C is discovered with h(C)=2; frontier {B(4), C(2)}; pick C."
+          "1. Expand S → frontier A(h=3), B(h=4), C(h=2) → pick C (parent[C]=S).",
+          "2. Expand C → E(h=0), D(h=1) → pick E (goal, parent[E]=C).",
+          "3. Returned path: S → C → E (cost 5 + 3 = 8)."
         ],
         "zh": [
-          "展开 S → 前沿 {A(3), B(4), C(5)}，选 A。",
-          "展开 A → 发现 C(h=2)；前沿 {B(4), C(2)}，选 C。"
+          "1. 展开 S → 前沿 A(h=3)、B(h=4)、C(h=2) → 选 C（parent[C]=S）。",
+          "2. 展开 C → E(h=0)、D(h=1) → 选目标 E（parent[E]=C）。",
+          "3. 返回路径：S → C → E（代价 5+3=8）。"
         ]
       },
       "key": {
