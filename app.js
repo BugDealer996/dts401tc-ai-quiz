@@ -13,6 +13,9 @@
     quizSize: 20,
     pointsCorrect: 1,
     pointsWrong: 0,
+    multiMin: 3,
+    multiMax: 4,
+    pastRatio: 0.7,       // ~70% of every quiz comes from the three exam papers
     letters: ["A", "B", "C", "D"],
     storage: { theme: "dts401tc.theme", history: "dts401tc.history" },
   });
@@ -47,6 +50,91 @@
     sample(array, n) {
       return this.shuffle(array).slice(0, Math.min(n, array.length));
     },
+
+    /**
+     * Stratified coverage sampler: every quiz spans all 5 topics, all 3 past papers,
+     * extended practice items, 3–4 select-all-that-apply questions and as many
+     * distinct sub-topics (strata) as possible. Past-paper items stay dominant.
+     */
+    buildQuiz(bank, size = Config.quizSize) {
+      const topics = [...new Set(bank.map((q) => q.topic))];
+      const byTopic = Object.fromEntries(topics.map((t) => [t, bank.filter((q) => q.topic === t)]));
+      const pastPapers = [...new Set(bank.map((q) => q.paper).filter((p) => p && p !== "Extended"))];
+      const multiQuota = Config.multiMin + Math.floor(Math.random() * (Config.multiMax - Config.multiMin + 1));
+
+      // Equal base quota per topic, distribute the remainder randomly.
+      const base = Math.floor(size / topics.length);
+      const quota = Object.fromEntries(topics.map((t) => [t, base]));
+      for (const t of this.shuffle(topics)) {
+        if (size - Object.values(quota).reduce((a, b) => a + b, 0) <= 0) break;
+        quota[t] += 1;
+      }
+
+      const chosen = [];
+      const usedIds = new Set();
+      const usedStrata = new Set();
+      const paperCount = {};
+      const take = (candidates, wantPaper, wantMulti) => {
+        const avail = candidates.filter((q) => !usedIds.has(q.id) && Boolean(q.multi) === Boolean(wantMulti));
+        if (!avail.length) return null;
+        const scored = avail.map((q) => ({
+          q,
+          s: (usedStrata.has(q.stratum) ? 0 : 100)
+           + (q.paper === "Extended" ? 0 : 30)
+           + (wantPaper && q.paper === wantPaper ? 120 : 0)
+           + (pastPapers.includes(q.paper) && !paperCount[q.paper] ? 160 : 0)
+           + Math.random() * 20,
+        }));
+        scored.sort((a, b) => b.s - a.s);
+        const q = scored[0].q;
+        usedIds.add(q.id);
+        usedStrata.add(q.stratum);
+        paperCount[q.paper] = (paperCount[q.paper] || 0) + 1;
+        quota[q.topic] -= 1;
+        chosen.push(q);
+        return q;
+      };
+      const room = () => topics.filter((t) => quota[t] > 0);
+
+      // Pass 1: one multi-select in as many distinct topics as the quota allows.
+      for (const t of this.shuffle(topics).slice(0, multiQuota)) {
+        if (quota[t] > 0) take(byTopic[t], "2024/25 Final", true)
+          || take(byTopic[t], null, true);
+      }
+      // Pass 2: guarantee every past paper is represented at least once.
+      for (const p of this.shuffle(pastPapers)) {
+        if (!paperCount[p]) {
+          const topicsWithRoom = this.shuffle(room());
+          for (const t of topicsWithRoom) {
+            if (take(byTopic[t], p, false)) break;
+          }
+        }
+      }
+      // Pass 3: fill remaining slots, keeping past papers near pastRatio.
+      const pastTarget = Math.round(size * Config.pastRatio);
+      let guard = size * 5;
+      while (chosen.length < size && guard-- > 0) {
+        const pastNow = chosen.filter((q) => q.paper !== "Extended").length;
+        const needPast = pastNow < pastTarget && chosen.length - pastNow < size - pastTarget;
+        const wantPaper = needPast
+          ? this.shuffle(pastPapers).sort((a, b) => (paperCount[a] || 0) - (paperCount[b] || 0))[0]
+          : "Extended";
+        const ts = this.shuffle(room());
+        let added = false;
+        for (const t of ts) {
+          if (take(byTopic[t], wantPaper, false) || take(byTopic[t], null, false)) {
+            added = true;
+            break;
+          }
+        }
+        if (!added) break;
+      }
+
+      return this.shuffle(chosen).slice(0, size).map((q) => ({
+        ...q,
+        options: this.shuffle(q.options.map((o) => ({ ...o }))),
+      }));
+    },
   };
 
   /* ------------------------------------------------------------------------
@@ -54,17 +142,14 @@
    * ---------------------------------------------------------------------- */
   class QuizSession {
     constructor(bank, diagrams, size = Config.quizSize) {
-      const selected = Sampler.sample(bank, size);
       this.diagrams = diagrams;
-      this.items = selected.map((q) => ({
-        ...q,
-        options: Sampler.shuffle(q.options.map((o) => ({ ...o }))),
-      }));
+      this.items = Sampler.buildQuiz(bank, size);
       this.index = 0;
       this.score = 0;
       this.streak = 0;
       this.bestStreak = 0;
-      this.answers = [];          // { question, selectedIndex, correct }
+      this.answers = [];          // { question, selected: number[], correct }
+      this.pending = new Set();   // selections awaiting Check answer on multi-select
       this.startedAt = Date.now();
       this.endedAt = null;
       this.finished = false;
@@ -73,11 +158,23 @@
     get current() { return this.items[this.index]; }
     get answered() { return this.answers.length > this.index; }
     get lastAnswer() { return this.answers[this.index] || null; }
+    get multiOpen() { return Boolean(this.current.multi) && !this.answered; }
 
-    answer(optionIndex) {
+    togglePending(optionIndex) {
+      if (this.finished || this.answered || !this.current.multi) return false;
+      if (optionIndex < 0 || optionIndex >= this.current.options.length) return false;
+      if (this.pending.has(optionIndex)) this.pending.delete(optionIndex);
+      else this.pending.add(optionIndex);
+      return true;
+    }
+
+    answer(optionIndices) {
       if (this.answered || this.finished) return null;
       const item = this.current;
-      const correct = Boolean(item.options[optionIndex] && item.options[optionIndex].correct);
+      const chosen = [...new Set(optionIndices)].sort((a, b) => a - b);
+      const correctIndices = item.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+      const correct = chosen.length === correctIndices.length
+        && chosen.every((i, k) => i === correctIndices[k] && Boolean(item.options[i]));
       if (correct) {
         this.score += Config.pointsCorrect;
         this.streak += 1;
@@ -86,8 +183,9 @@
         this.score += Config.pointsWrong;
         this.streak = 0;
       }
-      const record = { question: item, selectedIndex: optionIndex, correct };
+      const record = { question: item, selected: chosen, correct };
       this.answers.push(record);
+      this.pending.clear();
       return record;
     }
 
@@ -110,6 +208,7 @@
       const total = this.items.length;
       const past = this.answers.filter((a) => a.question.origin === "past");
       const ext = this.answers.filter((a) => a.question.origin === "extended");
+      const multi = this.answers.filter((a) => a.question.multi);
       return {
         score: this.score,
         total,
@@ -120,6 +219,8 @@
         pastTotal: past.length,
         extCorrect: ext.filter((a) => a.correct).length,
         extTotal: ext.length,
+        multiCorrect: multi.filter((a) => a.correct).length,
+        multiTotal: multi.length,
         missed: this.answers.filter((a) => !a.correct),
       };
     }
@@ -243,8 +344,9 @@
       const ids = [
         "start-view", "quiz-view", "result-view", "start-facts", "start-history",
         "start-btn", "theme-toggle", "home-btn", "hud-progress", "hud-score",
-        "hud-streak", "hud-time", "progress-fill", "q-topic", "q-source",
-        "q-diagram", "q-stem", "q-options", "explain-panel", "next-row", "next-btn",
+        "hud-streak", "hud-time", "progress-fill", "q-topic", "q-source", "q-multi",
+        "q-diagram", "q-stem", "q-options", "check-row", "check-btn",
+        "explain-panel", "next-row", "next-btn",
         "res-score", "res-sub", "res-stats", "again-btn", "res-home-btn",
         "review-section", "review-count", "review-list",
       ];
@@ -268,12 +370,13 @@
       const best = history.length ? Math.max(...history.map((h) => h.score)) : null;
       this.el["start-facts"].innerHTML = [
         `<strong>${total}</strong> questions`,
-        `<strong>${Config.quizSize}</strong> per run, fully random`,
+        `<strong>${Config.quizSize}</strong> per run, all 5 topics covered`,
+        `<strong>3–4</strong> select-all-that-apply`,
         `<strong>+1 / 0</strong> scoring`,
         `English &amp; 中文 explanations`,
       ].join('<span class="sep">·</span>');
       this.el["start-history"].textContent = best === null
-        ? "Question order and answer order are shuffled on every run. No account needed."
+        ? "Past-paper-led stratified sampling; question and option order are shuffled on every run. No account needed."
         : `Best score: ${best}/${Config.quizSize} · ${history.length} quiz${history.length === 1 ? "" : "zes"} completed on this browser.`;
     },
 
@@ -298,39 +401,57 @@
       this.el["q-topic"].textContent = q.topic;
       this.el["q-source"].textContent = q.source;
       this.el["q-source"].classList.toggle("source-extended", q.origin === "extended");
+      this.el["q-multi"].hidden = !q.multi;
 
       const diagram = session.diagrams[q.diagram];
       this.el["q-diagram"].hidden = !diagram;
       this.el["q-diagram"].innerHTML = diagram || "";
       this.el["q-stem"].innerHTML = fmt(q.stem) + codeBlock(q.code);
       this.el["q-options"].innerHTML = q.options.map((opt, i) => `
-        <button class="option" type="button" data-index="${i}">
+        <button class="option${q.multi ? " multi" : ""}" type="button" data-index="${i}" aria-pressed="false">
           <span class="opt-key">${Config.letters[i]}</span>
           <span class="opt-text">${fmt(opt.text)}</span>
         </button>`).join("");
+      this.el["check-row"].hidden = !q.multi;
+      this.el["check-btn"].disabled = true;
       this.el["explain-panel"].hidden = true;
       this.el["explain-panel"].innerHTML = "";
       this.el["next-row"].hidden = true;
     },
 
+    /** Update checkbox visuals and Check answer button state while selecting. */
+    pending(session) {
+      const buttons = this.el["q-options"].querySelectorAll(".option");
+      buttons.forEach((btn, i) => {
+        const on = session.pending.has(i);
+        btn.classList.toggle("selected", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+      this.el["check-btn"].disabled = session.pending.size === 0;
+    },
+
     reveal(record, isLast) {
-      const { question: q, selectedIndex, correct } = record;
+      const { question: q, selected, correct } = record;
       const buttons = this.el["q-options"].querySelectorAll(".option");
       buttons.forEach((btn, i) => {
         btn.disabled = true;
         const opt = q.options[i];
         if (opt.correct) btn.classList.add("correct");
-        else if (i === selectedIndex) btn.classList.add("wrong");
+        else if (selected.includes(i)) btn.classList.add("wrong");
         else btn.classList.add("dimmed");
+        btn.setAttribute("aria-pressed", String(selected.includes(i)));
       });
-      const target = buttons[selectedIndex];
+      const wrongPicked = [...buttons].filter((_, i) => selected.includes(i) && !q.options[i].correct);
       if (correct) {
-        const r = target.getBoundingClientRect();
+        const r = buttons[selected[0]].getBoundingClientRect();
         Effects.burst(r.left + r.width / 2, r.top + r.height / 2);
+      } else if (wrongPicked.length) {
+        wrongPicked.forEach((el) => Effects.drawRedX(el));
       } else {
-        Effects.drawRedX(target);
+        Effects.drawRedX(this.el["check-btn"]);
       }
 
+      this.el["check-row"].hidden = true;
       this.el["explain-panel"].hidden = false;
       this.el["explain-panel"].innerHTML = this.explanationHTML(q, record);
       this.el["next-row"].hidden = false;
@@ -357,18 +478,25 @@
           ${q.key[lang] ? `<div class="takeaway"><strong>Key point:</strong> ${fmt(q.key[lang])}</div>` : ""}
         </div>`;
 
+      const selected = record.selected || [record.selectedIndex];
+      const correctLetters = q.options.map((o, i) => (o.correct ? Config.letters[i] : null)).filter(Boolean);
+      const picked = selected.map((i) => `${Config.letters[i]}. ${fmt(q.options[i].text)}`).join("; ");
+      const missed = q.options.map((o, i) => (o.correct && !selected.includes(i)
+        ? `${Config.letters[i]}. ${fmt(o.text)}` : "")).filter(Boolean).join("; ");
       let head = "";
       if (heading) {
-        const picked = q.options[record.selectedIndex];
         head = `<p class="review-answer">
-          Your answer: <b class="${record.correct ? "ok" : "bad"}">${Config.letters[record.selectedIndex]}. ${fmt(picked.text)}</b>
-          ${record.correct ? "" : ` · Correct: <b class="ok">${Config.letters[q.options.findIndex((o) => o.correct)]}. ${fmt(q.options.find((o) => o.correct).text)}</b>`}
+          Your answer: <b class="${record.correct ? "ok" : "bad"}">${picked}</b>
+          ${record.correct ? "" : ` · Correct: <b class="ok">${correctLetters.join(", ")}${missed ? ` (missing ${missed})` : ""}</b>`}
         </p>`;
       } else {
         head = `<div class="explain-head">
           <span class="verdict ${record.correct ? "ok" : "bad"}">${record.correct ? "Correct · +1" : "Not quite · +0"}</span>
           <span class="lang-pills"><span class="lang-pill">ENGLISH</span><span class="lang-pill">中文解析</span></span>
         </div>`;
+        if (!record.correct && q.multi) {
+          head += `<p class="review-answer">Correct choices: <b class="ok">${correctLetters.join(", ")}</b>${missed ? ` · You missed ${missed}` : ""}</p>`;
+        }
       }
       return head + `<div class="bi-grid">${block("en", "ENGLISH EXPLANATION")}${block("zh", "中文解析")}</div>`;
     },
@@ -390,6 +518,7 @@
         ["BEST STREAK", `×${summary.bestStreak}`],
         ["PAST PAPER", `${summary.pastCorrect}/${summary.pastTotal}`],
         ["EXTENDED", `${summary.extCorrect}/${summary.extTotal}`],
+        ["MULTI-SELECT", `${summary.multiCorrect}/${summary.multiTotal}`],
         ["BEST SCORE", `${best}/${Config.quizSize}`],
       ].map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join("");
 
@@ -460,11 +589,12 @@
       Renderer.el["home-btn"].addEventListener("click", () => this.goHome());
       Renderer.el["res-home-btn"].addEventListener("click", () => this.goHome());
       Renderer.el["next-btn"].addEventListener("click", () => this.advance());
+      Renderer.el["check-btn"].addEventListener("click", () => this.submit());
 
       Renderer.el["q-options"].addEventListener("click", (e) => {
         const btn = e.target.closest(".option");
         if (!btn) return;
-        this.select(Number(btn.dataset.index), btn);
+        this.select(Number(btn.dataset.index));
       });
 
       document.addEventListener("keydown", (e) => {
@@ -480,8 +610,10 @@
         const chosen = idx >= 0 ? idx : letter;
         if (chosen >= 0 && chosen < this.session.current.options.length) {
           e.preventDefault();
-          const btn = Renderer.el["q-options"].querySelector(`.option[data-index="${chosen}"]`);
-          this.select(chosen, btn);
+          this.select(chosen);
+        } else if (key === "enter" && this.session.multiOpen && this.session.pending.size) {
+          e.preventDefault();
+          this.submit();
         }
       });
     },
@@ -499,9 +631,23 @@
       }, 1000);
     },
 
-    select(index, buttonEl) {
-      if (!this.session || this.session.answered || !buttonEl) return;
-      const record = this.session.answer(index);
+    select(index) {
+      if (!this.session || this.session.answered) return;
+      if (this.session.current.multi) {
+        if (!this.session.togglePending(index)) return;
+        Renderer.pending(this.session);
+        return;
+      }
+      this.commit([index]);
+    },
+
+    submit() {
+      if (!this.session || !this.session.multiOpen || !this.session.pending.size) return;
+      this.commit([...this.session.pending]);
+    },
+
+    commit(indices) {
+      const record = this.session.answer(indices);
       if (!record) return;
       const isLast = this.session.index + 1 >= this.session.items.length;
       Renderer.hud(this.session);
@@ -536,6 +682,9 @@
       Renderer.show("start-view");
     },
   };
+
+  // Test hooks for the offline regression suite (no effect on quiz behaviour)
+  window.QuizInternals = { App, Sampler, QuizSession, Config };
 
   document.addEventListener("DOMContentLoaded", () => App.init());
 })();
