@@ -34,6 +34,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and the rule that ties are broken alphabetically, what is the expansion order of depth-first search (DFS)? (Graph search expands each state at most once.)",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -94,6 +95,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and alphabetical tie-breaking, which path does depth-first search (DFS) return?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -150,6 +152,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and the rule that ties are broken alphabetically, what is the expansion order of breadth-first search (BFS)? (Graph search expands each state at most once.)",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -214,6 +217,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and alphabetical tie-breaking, which path does breadth-first search (BFS) return?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -270,6 +274,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and the rule that ties are broken alphabetically, what is the expansion order of greedy best-first search? (Graph search expands each state at most once.)",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -328,6 +333,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and alphabetical tie-breaking, which path does greedy best-first search return?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -384,6 +390,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and the rule that ties are broken alphabetically, what is the expansion order of A* search? (Graph search expands each state at most once.)",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -446,6 +453,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using the graph shown and alphabetical tie-breaking, which path does A* search return?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -502,6 +510,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In the 2024/25 campus graph, at S the three successors A, B and D are all candidates. Under the exam's alphabetical tie-breaking rule, which successor is expanded first by DFS (assuming no heuristic is used)?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -556,6 +565,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In the campus graph, what is the heuristic value h(D) shown inside node D?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -610,6 +620,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In the campus graph, what is the edge cost from S directly to D?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -664,6 +675,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Which state does greedy best-first search expand immediately after S in the campus graph?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -718,6 +730,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In A* on the campus graph, what is the f-value of node A when it is generated from S? (f = g + h)",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -774,6 +787,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In A* on the campus graph, what is the f-value of node D when generated directly from S?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -828,6 +842,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Read from the 2025/26 campus graph: what is the heuristic value h(A)?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -882,6 +897,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Read from the 2025/26 campus graph: what is the heuristic value h(B)?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -936,6 +952,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "What is the edge cost between C and D in the 2025/26 campus graph?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -990,6 +1007,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Starting from S with alphabetical tie-breaking, which state is expanded second by DFS on the 2025/26 graph?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -1044,6 +1062,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "On the 2025/26 graph, which successor of S does greedy best-first search choose first?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -1098,6 +1117,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "After expanding S and A on the 2025/26 graph, which node does greedy best-first search expand next?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -1154,6 +1174,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "On the 2025/26 graph, which node does A* expand immediately after S? (f = g + h)",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -1210,6 +1231,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "On the 2025/26 graph, A* generates B and C with f = 7. Under alphabetical tie-breaking, which is expanded first?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -1264,6 +1286,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "When C is generated directly from S in the 2025/26 graph, what is its f-value?",
+      "code": null,
       "diagram": "g26",
       "options": [
         {
@@ -1318,6 +1341,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "In the 2025/26 question comparing DFS, greedy best-first and A*, which statement is correct?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -1376,6 +1400,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Given the directed graph and adjacency lists: adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S]. Which list is adj(S)?",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1430,6 +1455,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using DFS starting at S with neighbours taken in the listed order, what are the first three visited nodes? (adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S].)",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1488,6 +1514,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "What is the complete DFS visited-node order starting at S, following the given adjacency-list order? (adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S].)",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1548,6 +1575,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "DFS from S follows the first unvisited successor at each step. Which path does it traverse from S to D? (adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S].)",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1604,6 +1632,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Using BFS starting at S, what are the first three visited nodes? (adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S].)",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1662,6 +1691,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "What is the complete BFS visited-node order starting at S? (adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S].)",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1722,6 +1752,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "past",
       "stem": "Following BFS parent pointers from S, what is the shortest path (fewest edges) to B? (adj(S) = [A, C, D], adj(A) = [], adj(C) = [E, B], adj(B) = [D], adj(D) = [C], adj(E) = [S].)",
+      "code": null,
       "diagram": "gr26",
       "options": [
         {
@@ -1776,6 +1807,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "Which data structure does iterative depth-first search (DFS) typically use to hold the frontier?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -1830,6 +1862,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "Which data structure does breadth-first search (BFS) use for its frontier?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -1884,6 +1917,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "All edges in a graph have cost 1. What does BFS guarantee about the path it first finds to a goal?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -1938,6 +1972,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "In A* search, how is the priority f(n) of a frontier node n defined?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -1992,6 +2027,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "What does it mean for a heuristic h to be admissible?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2046,6 +2082,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "Which inequality defines a consistent (monotonic) heuristic for an edge from n to n' with cost c(n,n')?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2100,6 +2137,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "The exam says 'in graph search, each state is expanded only once'. Why is a closed/visited set needed?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2154,6 +2192,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "What is the key difference between greedy best-first search and A*?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2208,6 +2247,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "On a finite graph with a visited set, which statement about DFS and BFS completeness is true?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2262,6 +2302,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "If A* is run with h(n) = 0 for every node, which algorithm does it become equivalent to?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2316,6 +2357,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A greedy best-first search returns a path. Which claim is safest?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2370,6 +2412,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "In BFS graph search, how is the returned path reconstructed after the goal is found?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2424,6 +2467,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A tiny graph has adj(S) = [B, A] and adj(A) = [C], adj(B) = [C]. With DFS taking neighbours in listed order, which node is visited second?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2478,6 +2522,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A tiny graph has adj(S) = [B, A] and adj(A) = [C], adj(B) = [C]. With BFS taking neighbours in listed order, which node is visited third?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2532,6 +2577,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "In the graph-search formulation used in these exams, when is the goal test normally applied?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2586,6 +2632,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "In the 2024/25 graph, check the edge C → E (cost 2) with h(C) = 2 and h(E) = 0. Does it satisfy consistency h(n) ≤ c + h(n')?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -2640,6 +2687,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "In the 2024/25 graph, check the edge S → D (cost 6) with h(S) = 6 and h(D) = 1. Does consistency h(n) ≤ c + h(n') hold on this edge?",
+      "code": null,
       "diagram": "g24",
       "options": [
         {
@@ -2694,6 +2742,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Consider the factorisation P(A) P(B) P(C | A, B) P(D | C) P(E | B, C). Which set of directed arcs does this Bayesian network contain?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2748,6 +2797,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: The Bayesian Network for P(A) P(B) P(C | A, B) P(D | C) P(E | B, C) has arcs A→C, B→C, B→E, C→D, C→E and no other arcs.",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2802,6 +2852,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: P(A | B) P(B | C) P(C | D) P(D | A) corresponds to a valid Bayesian Network over A, B, C, D.",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -2858,6 +2909,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "In the 2024/25 Bayesian network, what is P(¬A)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -2912,6 +2964,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(¬A, B, C, ¬D) in the 2024/25 network, which factor gives P(¬D | ¬A, B)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -2968,6 +3021,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(¬A, B, C, ¬D) for the 2024/25 Bayesian network.",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -3024,6 +3078,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2024/25 network, what is the numerator P(A, B, C, D)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -3078,6 +3133,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2024/25 network, what is P(B, C, D) (the denominator)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -3136,6 +3192,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(A | B, C, D) for the 2024/25 Bayesian network (to 3 decimal places).",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -3192,6 +3249,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: P(C | A, B) P(D | B) P(A) P(B) P(E) P(A | C, D, E) is a valid Bayesian Network over A, B, C, D, E.",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -3248,6 +3306,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "In the 2025/26 Bayesian network, what is P(¬A) × P(¬B)?",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -3304,6 +3363,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(¬A, ¬B, C, D) for the 2025/26 Bayesian network.",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -3360,6 +3420,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2025/26 network, what is the numerator P(A, B, C, D)?",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -3414,6 +3475,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C, D) in the 2025/26 network, what is P(B, C, D)?",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -3470,6 +3532,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(A | B, C, D) for the 2025/26 Bayesian network (to 3 decimal places).",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -3526,6 +3589,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: The Bayesian Network for P(A) P(B) P(C | A, B) P(D | C) P(A | C) has arcs A→C, B→D, D→A and no other arcs.",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -3582,6 +3646,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "True or False: P(A | B) P(B | C) is a valid joint distribution / Bayesian Network over the four variables A, B, C and D.",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -3638,6 +3703,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(¬A, B, C) for the 2025/26 Resit Bayesian network.",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -3694,6 +3760,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "For P(A | B, C) in the 2025/26 Resit network, what is P(A, B, C)?",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -3748,6 +3815,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "past",
       "stem": "Compute P(A | B, C) for the 2025/26 Resit Bayesian network (to 3 decimal places).",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -3802,6 +3870,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In a Bayesian network, what do the parents of a node X represent in the factorisation?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -3856,6 +3925,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "Which property must the graph of a Bayesian network always satisfy?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -3910,6 +3980,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "For a Boolean variable C with Boolean parent A, what must hold for each row of the CPT P(C | A)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -3964,6 +4035,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "By the chain rule of probability, which expression is always equal to P(A, B, C) with no independence assumptions?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4018,6 +4090,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "If a joint distribution factorises as P(A) P(B) P(C | A, B), which arcs are present?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4072,6 +4145,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2025/26 Resit network (P(A)=0.2, A → B, A → C), are B and C independent unconditionally?",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -4128,6 +4202,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2025/26 Resit network (A → B, A → C), which independence statement is true?",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -4182,6 +4257,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "For the factorisation P(A) P(B) P(C|A,B) P(D|C) P(E|B,C), which of the following is a valid topological order of the variables?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4236,6 +4312,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "A CPT gives P(D | A, B) = 0.9. What is P(¬D | A, B)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4290,6 +4367,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "Which formula correctly computes P(A | B, C)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4344,6 +4422,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "Why does computing P(A | B, C, D) in a 4-variable Boolean BN require adding P(A,B,C,D) and P(¬A,B,C,D)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4398,6 +4477,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "A Bayesian network over 5 Boolean variables has each variable with at most 2 parents. How many conditional probability factors does its joint distribution factorise into?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4452,6 +4532,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2024/25 network, P(C | A) = 0.7 and P(C | ¬A) = 0.2 with P(A) = 0.1. What is the prior probability P(C)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -4506,6 +4587,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2024/25 network, given P(B)=0.5 and P(D|A,B)=0.9, P(D|¬A,B)=0.6, what is P(D | B)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4560,6 +4642,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is gradient vanishing in a deep neural network?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4616,6 +4699,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is gradient explosion?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4670,6 +4754,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Which combination is a standard remedy for gradient vanishing / explosion?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4724,6 +4809,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the main disadvantage of the sigmoid activation in deep networks?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4778,6 +4864,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Tanh is zero-centred unlike sigmoid, yet it still has a key drawback. What is it?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4832,6 +4919,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Why is ReLU generally preferred over sigmoid/tanh in hidden layers of deep networks?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4886,6 +4974,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Why are non-linear activation functions necessary in a deep neural network?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -4941,7 +5030,8 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q3 Q3.1(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
-      "stem": "In the 2025/26 PyTorch training loop, `model.eval()` is called at the start of `train(epoch)`. What is the correct replacement?",
+      "stem": "In this PyTorch training function, `model.eval()` is called at the start of `train(epoch)`. What is the correct replacement?",
+      "code": "def train(epoch):\n    model.eval()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
@@ -4996,6 +5086,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Besides the mode error, what line is missing between `loss = criterion(...)` and `loss.backward()` in the 2025/26 training loop?",
+      "code": "def train(epoch):\n    model.eval()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
@@ -5050,6 +5141,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the impact of leaving `model.eval()` during training?",
+      "code": "def train(epoch):\n    model.eval()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
@@ -5104,6 +5196,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What happens if `optimizer.zero_grad()` is omitted in the training loop?",
+      "code": "def train(epoch):\n    model.eval()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
@@ -5158,6 +5251,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Give one reason why ReLU is more commonly used than sigmoid in modern deep networks.",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5212,6 +5306,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the role of an optimiser in training a neural network?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5266,6 +5361,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is one key difference between SGD and Adam?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5319,7 +5415,8 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q3 Q3.1(a)",
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
-      "stem": "In the Resit function `def my_sum(lst): if not lst: return 0; else: return lst[0] + ___`, what fills the blank?",
+      "stem": "In this recursive function, what fills the blank so that it sums the elements of `lst`?",
+      "code": "def my_sum(lst):\n    # Base case: if the list is empty, return 0\n    if not lst:\n        return 0\n    else:\n        # Recursive case: fill in the missing code here\n        return lst[0] + ________  # Fill in the blank",
       "diagram": null,
       "options": [
         {
@@ -5376,6 +5473,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the role of recursion in `my_sum`?",
+      "code": "def my_sum(lst):\n    # Base case: if the list is empty, return 0\n    if not lst:\n        return 0\n    else:\n        # Recursive case: fill in the missing code here\n        return lst[0] + ________  # Fill in the blank",
       "diagram": null,
       "options": [
         {
@@ -5432,6 +5530,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "The Resit training loop calls `model.train()`, computes loss, `loss.backward()` and `optimizer.step()`, but omits one line. Which line must be added?",
+      "code": "def train(epoch):\n    model.train()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
@@ -5486,6 +5585,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is the likely consequence of the missing line in the Resit training loop?",
+      "code": "def train(epoch):\n    model.train()\n    for batch_idx, (data, target) in enumerate(train_loader):\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()",
       "diagram": null,
       "options": [
         {
@@ -5540,6 +5640,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is a local minimum in an error/loss landscape?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5594,6 +5695,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Why are local minima problematic for gradient-based training?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5648,6 +5750,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Which of the following are two strategies to help escape local minima / poor stationary points?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5702,6 +5805,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "What is stochastic gradient descent (SGD)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5756,6 +5860,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "past",
       "stem": "Why is SGD generally preferred over vanilla (full-batch) gradient descent for large datasets?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5810,6 +5915,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the maximum value of the sigmoid derivative σ'(z)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5864,6 +5970,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is tanh'(0)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5918,6 +6025,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the derivative of ReLU(z) = max(0, z) for z < 0?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -5972,6 +6080,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the 'dying ReLU' problem?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6026,6 +6135,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "How does gradient clipping help with gradient explosion?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6080,6 +6190,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is a main benefit of Batch Normalisation during training?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6134,6 +6245,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "How do residual (skip) connections help very deep networks train?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6188,6 +6300,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "Why does proper weight initialisation (e.g. Xavier / He) matter in deep networks?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6242,6 +6355,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "Which layer behaviours differ between `model.train()` and `model.eval()` in PyTorch?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6296,6 +6410,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What typically happens if the learning rate is set far too large?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6350,6 +6465,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What does adding momentum to SGD do?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6404,6 +6520,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "Why must a recursive Python function have a base case?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6458,6 +6575,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the purpose of L2 weight decay (regularisation) during training?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -6512,6 +6630,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the 2024/25 computation graph, the gradient of the loss with respect to the final output (0.95) is given as 1.00. What does this value represent?",
+      "code": null,
       "diagram": "grad24",
       "options": [
         {
@@ -6568,6 +6687,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "The last operation in the 2024/25 graph is `1/x`, with input 1.05 and output 0.95. What is the local derivative d(1/x)/dx at x = 1.05?",
+      "code": null,
       "diagram": "grad24",
       "options": [
         {
@@ -6624,6 +6744,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "At the '+ 1.00' node in the 2024/25 graph (1.05 = 0.05 + 1.00), how is the upstream gradient passed backwards?",
+      "code": null,
       "diagram": "grad24",
       "options": [
         {
@@ -6678,6 +6799,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "At the `exp` node in the 2024/25 graph (input −3.00, output 0.05), what is the local derivative d(exp(u))/du?",
+      "code": null,
       "diagram": "grad24",
       "options": [
         {
@@ -6732,6 +6854,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the 2025/26 computation graph, ReLU receives 2.00 and outputs 2.00. What gradient does ReLU pass backwards?",
+      "code": null,
       "diagram": "grad26",
       "options": [
         {
@@ -6786,6 +6909,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "The 2025/26 graph has z = (w0·x0 + w1·x1) + w2 = 5.00 + (−3.00) = 2.00. How does the gradient at z (2.00) distribute?",
+      "code": null,
       "diagram": "grad26",
       "options": [
         {
@@ -6840,6 +6964,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "At a multiplication node p = w0 · x0 = 1.00 × 2.00 = 2.00 in the 2025/26 graph, how are ∂L/∂w0 and ∂L/∂x0 computed from the incoming gradient g?",
+      "code": null,
       "diagram": "grad26",
       "options": [
         {
@@ -6896,6 +7021,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the 2025/26 graph, the chain near the output is `exp(−2.00) = 0.14 → + (−2.00) = −1.86 → 1/x = 0.54` with g_out = 1.00. What is the sign of the gradient reaching the input of `exp` (−2.00)?",
+      "code": null,
       "diagram": "grad26",
       "options": [
         {
@@ -6952,6 +7078,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "Using g ≈ −0.0391 arriving at the first '+' node (5.00 + (−3.00) = 2.00) in the 2025/26 graph, what is ∂L/∂w0 approximately? (w0 = 1.00, x0 = 2.00)",
+      "code": null,
       "diagram": "grad26",
       "options": [
         {
@@ -7006,6 +7133,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the 2025/26 Resit computation graph, `exp(1.00) = 2.72` feeds the output with dL/dout = 1.00. What is the gradient arriving at the input of `exp`?",
+      "code": null,
       "diagram": "gradr",
       "options": [
         {
@@ -7060,6 +7188,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "Immediately left of `exp` in the Resit graph is a multiplication by −1.00 (input 1.00, output −1.00). What is the gradient on the left of that '×' node?",
+      "code": null,
       "diagram": "gradr",
       "options": [
         {
@@ -7114,6 +7243,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the Resit graph, after the '+' node (1.00) there is ReLU(1.00) = 1.00, preceded by another '+' node. What is the gradient at the output of that earlier '+' node?",
+      "code": null,
       "diagram": "gradr",
       "options": [
         {
@@ -7168,6 +7298,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the Resit graph, the first multiply node is p0 = w0 · x0 = 2.00 × (−1.00) = −2.00. If the gradient arriving at p0 is −2.72, what is ∂L/∂w0?",
+      "code": null,
       "diagram": "gradr",
       "options": [
         {
@@ -7224,6 +7355,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "past",
       "stem": "In the Resit graph, the second multiply node is p1 = w1 · x1 = 1.00 × 3.00 = 3.00. If the gradient arriving at p1 is −2.72, what is ∂L/∂w1?",
+      "code": null,
       "diagram": "gradr",
       "options": [
         {
@@ -7278,6 +7410,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "In back-propagation, how does the chain rule compute the gradient with respect to an earlier variable?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7332,6 +7465,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = a + b and the upstream gradient at z is g, what are the gradients with respect to a and b?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7386,6 +7520,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = a · b and the upstream gradient at z is g, what are ∂L/∂a and ∂L/∂b?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7440,6 +7575,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "For z = eᵘ, how does backprop transform the upstream gradient g_z into g_u?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7494,6 +7630,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "For z = 1/u, how does backprop transform the upstream gradient g_z into g_u?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7548,6 +7685,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If ReLU's input is −1.00 and the upstream gradient is 2.72, what gradient does ReLU pass back?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7602,6 +7740,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "A variable x feeds two branches of a computation graph that later merge into the loss. How is ∂L/∂x obtained?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7656,6 +7795,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "For a sigmoid node with forward output a = 0.8 and upstream gradient g, what is the gradient at its input?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7710,6 +7850,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "Why is back-propagation much more efficient than computing every parameter's gradient from scratch separately?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7764,6 +7905,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = a + c where c is a constant independent of any parameter, what is ∂z/∂c and how does it affect the gradient flowing to a?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7818,6 +7960,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "In a neural network, why must the gradient ∂L/∂w have the same shape as w?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -7872,6 +8015,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "For the 2024/25 convolution (5×5 input I, 3×3 kernel K, stride 1, padding 1 pixel of zeros), what are the output dimensions?",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -7928,6 +8072,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "For the 2024/25 convolution with stride 1 and NO padding, what are the output dimensions?",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -7982,6 +8127,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "How many learnable parameters does the single 3×3 kernel K in the 2024/25 question have (excluding bias)?",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8036,6 +8182,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8094,6 +8241,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(0,1) at row 0, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8152,6 +8300,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8210,6 +8359,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(4,4) at row 4, column 4 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8268,6 +8418,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8326,6 +8477,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,2) at row 1, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8384,6 +8536,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -8442,6 +8595,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "For the 2025/26 convolution (5×5 input, 3×3 kernel, stride 1, padding 1), what are the output dimensions?",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8496,6 +8650,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "For the 2025/26 convolution with stride 1 and no padding, what are the output dimensions?",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8550,6 +8705,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8608,6 +8764,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(0,2) at row 0, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8666,6 +8823,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8724,6 +8882,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and padding 1, what is the output value S(3,4) at row 3, column 4 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8782,6 +8941,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8840,6 +9000,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,1) at row 1, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8898,6 +9059,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnn26",
       "options": [
         {
@@ -8956,6 +9118,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "For the 2025/26 Resit convolution (5×5 input I, 3×3 kernel K, stride 1, NO padding), what are the output dimensions?",
+      "code": null,
       "diagram": "cnnr",
       "options": [
         {
@@ -9010,6 +9173,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnnr",
       "options": [
         {
@@ -9068,6 +9232,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,1) at row 0, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnnr",
       "options": [
         {
@@ -9126,6 +9291,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,0) at row 1, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnnr",
       "options": [
         {
@@ -9184,6 +9350,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,1) at row 1, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnnr",
       "options": [
         {
@@ -9242,6 +9409,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "past",
       "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "code": null,
       "diagram": "cnnr",
       "options": [
         {
@@ -9300,6 +9468,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "For an n×n input, k×k kernel, padding p and stride s (with no dilation), what is the output size per dimension?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9354,6 +9523,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "Why do the exam questions add a 1-pixel border of zeros around the input?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9408,6 +9578,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "In the exam formula S(i,j) = Σ_m Σ_n I[i+m, j+n]·K(m,n) with m,n ∈ {−1,0,1}, how many input values multiply the kernel per output cell?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9462,6 +9633,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "When a 3×3 window falls partly outside the input with zero padding, what value does an out-of-bounds input cell contribute to the sum?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9516,6 +9688,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "Keeping n = 5, k = 3 and p = 1, what happens to the output size if stride is increased from 1 to 2?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9570,6 +9743,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "The papers define S(i,j) = Σ_m Σ_n I[i+m, j+n]·K[m,n] (with m,n centred at 0). Strictly speaking, is this mathematical convolution or cross-correlation?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9626,6 +9800,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "A tiny 3×3 input I = [[1,0,2],[3,1,0],[0,2,1]] and kernel K = [[1,0],[0,−1]] are convolved with stride 1 and no padding. What is S(0,0)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9682,6 +9857,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "Using the same I = [[1,0,2],[3,1,0],[0,2,1]] and K = [[1,0],[0,−1]] (stride 1, no padding), what is S(1,1)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9738,6 +9914,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "How many output values in total does a 5×5 input with a 3×3 kernel and stride 1, padding 1 produce?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9792,6 +9969,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "For a 5×5 input and 3×3 kernel with stride 1 and no padding, how many kernel-weight multiplications are performed in total (ignoring bias)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9846,6 +10024,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "In the 2024/25 paper, S(0,0) with padding 1 uses only one non-zero input×kernel term. Which one is it?",
+      "code": null,
       "diagram": "cnn24",
       "options": [
         {
@@ -9900,6 +10079,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A graph has adj(S) = [C, A, B]. In DFS following the listed order, which neighbour of S is explored first?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -9954,6 +10134,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A graph has adj(S) = [C, A, B]. In BFS following the listed order, which neighbour of S is visited immediately after S?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10008,6 +10189,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "Which search algorithm expands the frontier node with the smallest accumulated path cost g(n), ignoring any heuristic?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10062,6 +10244,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "For A* graph search to guarantee an optimal (minimum-cost) solution, the heuristic h must be:",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10116,6 +10299,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "Why can greedy best-first search fail to find the cheapest path even when a good heuristic is available?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10170,6 +10354,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "On a weighted graph, what kind of guarantee does graph-search DFS give about the path it returns?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10224,6 +10409,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A node n has g(n) = 4 and h(n) = 3. Another node m has g(m) = 5 and h(m) = 1. Under A* (smallest f first, no tie), which is expanded first?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10278,6 +10464,7 @@ window.QUIZ_DATA = {
       "topic": "Graph Search",
       "origin": "extended",
       "stem": "A directed graph has edges S→A, A→S and S→G. With a visited set, DFS starting at S will:",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10332,6 +10519,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In a Bayesian network, a node with no incoming arcs is called a:",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10386,6 +10574,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "If node D has parents A and B in a Bayesian network, which factor appears in the joint distribution?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10440,6 +10629,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "The factorisation is P(A) P(B | A) P(C | B) P(A | C). Why is it NOT a valid Bayesian network?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10494,6 +10684,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2025/26 Resit network, P(C | A) = 0.5. What is P(¬C | A)?",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -10548,6 +10739,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2025/26 Resit network, compute P(A, ¬B, ¬C).",
+      "code": null,
       "diagram": "bnr",
       "options": [
         {
@@ -10602,6 +10794,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2025/26 Final network, what is P(A, B)? (P(A)=0.2, P(B)=0.6, A and B are roots)",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -10656,6 +10849,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2024/25 network, what is P(D | A, ¬B)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -10710,6 +10904,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2025/26 Final network, what is P(C | ¬A, B)?",
+      "code": null,
       "diagram": "bn26",
       "options": [
         {
@@ -10764,6 +10959,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In the 2024/25 network, what is P(¬C | A)?",
+      "code": null,
       "diagram": "bn24",
       "options": [
         {
@@ -10818,6 +11014,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "Two unnormalised weights for A=true and A=false given evidence E are 0.03 and 0.06. What is P(A | E)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10872,6 +11069,7 @@ window.QUIZ_DATA = {
       "topic": "Bayesian Networks",
       "origin": "extended",
       "stem": "In a chain A → B → C, are A and C independent when B is NOT observed?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10926,6 +11124,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the output range of the sigmoid activation function?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -10980,6 +11179,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the output range of tanh?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11034,6 +11234,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the output range of ReLU(z) = max(0, z)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11088,6 +11289,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is the main purpose of back-propagation in training a neural network?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11142,6 +11344,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "During training, why does a differentiable loss function matter for gradient descent?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11196,6 +11399,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "What is overfitting?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11250,6 +11454,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "How does early stopping help prevent overfitting?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11304,6 +11509,7 @@ window.QUIZ_DATA = {
       "topic": "Deep Learning Fundamentals",
       "origin": "extended",
       "stem": "In PyTorch, why are gradients stored on `.grad` and not automatically wiped after `optimizer.step()`?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11358,6 +11564,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = a + 5 (constant 5) and g_z = 3, what is g_a?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11412,6 +11619,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = 5·a and g_z = 3, what is g_a?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11466,6 +11674,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = a² and g_z = 4 at a = 3, what is g_a?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11520,6 +11729,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "If z = ReLU(a) with a = 4 and g_z = −2, what is g_a?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11574,6 +11784,7 @@ window.QUIZ_DATA = {
       "topic": "Backpropagation",
       "origin": "extended",
       "stem": "In the chain a → b → c → L, which order computes gradients during back-propagation?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11628,6 +11839,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "With a 5×5 input, 3×3 kernel, stride 1 and padding 1, which input element aligns with the CENTRE weight K[1,1] at output S(0,0)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11682,6 +11894,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "With a 5×5 input, 3×3 kernel, stride 1 and NO padding, which input 3×3 patch is used for output S(0,0)?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11736,6 +11949,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "In S(i,j) = Σ_m Σ_n I[i+m, j+n]·K[m,n] with m,n ∈ {−1,0,1}, which input value multiplies K[−1,−1]?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11790,6 +12004,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "In a CNN layer with one 3×3 kernel and a bias term, how many learnable parameters does the layer have?",
+      "code": null,
       "diagram": null,
       "options": [
         {
@@ -11844,6 +12059,7 @@ window.QUIZ_DATA = {
       "topic": "CNN & Convolution",
       "origin": "extended",
       "stem": "If a convolutional layer has 8 different 3×3 kernels applied to the same input, how many output feature maps (channels) does it produce?",
+      "code": null,
       "diagram": null,
       "options": [
         {
