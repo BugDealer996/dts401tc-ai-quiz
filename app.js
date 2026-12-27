@@ -17,7 +17,7 @@
     multiMax: 4,
     pastRatio: 0.7,       // ~70% of every quiz comes from the three exam papers
     letters: ["A", "B", "C", "D"],
-    storage: { theme: "dts401tc.theme", history: "dts401tc.history" },
+    storage: { theme: "dts401tc.theme", history: "dts401tc.history", adaptive: "dts401tc.adaptive" },
   });
 
   /* ------------------------------------------------------------------------
@@ -51,12 +51,40 @@
       return this.shuffle(array).slice(0, Math.min(n, array.length));
     },
 
+    /** Weighted random pick without replacement bias; used inside each coverage tier. */
+    weightedPick(pool) {
+      let total = 0;
+      for (const p of pool) total += Math.max(p.w, 0.01);
+      let r = Math.random() * total;
+      for (const p of pool) {
+        r -= Math.max(p.w, 0.01);
+        if (r <= 0) return p.q;
+      }
+      return pool[pool.length - 1].q;
+    },
+
+    /**
+     * Smoothed error rate -> question weight. Weak sub-topics appear more often,
+     * consistently correct ones slightly less; recently seen questions are suppressed.
+     */
+    weightOf(q, adaptive) {
+      if (!adaptive || !adaptive.stats) return 1;
+      const st = adaptive.stats[q.stratum] || { wrong: 0, total: 0 };
+      const tp = adaptive.stats["topic:" + q.topic] || { wrong: 0, total: 0 };
+      const err = 0.75 * ((st.wrong + 1) / (st.total + 3))
+                + 0.25 * ((tp.wrong + 1) / (tp.total + 5));
+      let w = Math.max(0.35, 1 + 3.8 * (err - 1 / 3));  // 1.0 neutral, 0.35 mastered, ~3.5 weak
+      if (adaptive.recent && adaptive.recent.includes(q.id)) w *= 0.1;
+      return w;
+    },
+
     /**
      * Stratified coverage sampler: every quiz spans all 5 topics, all 3 past papers,
      * extended practice items, 3–4 select-all-that-apply questions and as many
      * distinct sub-topics (strata) as possible. Past-paper items stay dominant.
+     * Historical mistakes up-weight weak strata; recent questions are down-weighted.
      */
-    buildQuiz(bank, size = Config.quizSize) {
+    buildQuiz(bank, size = Config.quizSize, adaptive = null) {
       const topics = [...new Set(bank.map((q) => q.topic))];
       const byTopic = Object.fromEntries(topics.map((t) => [t, bank.filter((q) => q.topic === t)]));
       const pastPapers = [...new Set(bank.map((q) => q.paper).filter((p) => p && p !== "Extended"))];
@@ -74,19 +102,21 @@
       const usedIds = new Set();
       const usedStrata = new Set();
       const paperCount = {};
-      const take = (candidates, wantPaper, wantMulti) => {
-        const avail = candidates.filter((q) => !usedIds.has(q.id) && Boolean(q.multi) === Boolean(wantMulti));
+      const take = (candidates, wantPaper, wantMulti, wantKind = null) => {
+        const avail = candidates.filter((q) => !usedIds.has(q.id)
+          && Boolean(q.multi) === Boolean(wantMulti)
+          && (!wantKind || (wantKind === "past" ? q.paper !== "Extended" : q.paper === "Extended")));
         if (!avail.length) return null;
         const scored = avail.map((q) => ({
           q,
-          s: (usedStrata.has(q.stratum) ? 0 : 100)
-           + (q.paper === "Extended" ? 0 : 30)
-           + (wantPaper && q.paper === wantPaper ? 120 : 0)
-           + (pastPapers.includes(q.paper) && !paperCount[q.paper] ? 160 : 0)
-           + Math.random() * 20,
+          w: this.weightOf(q, adaptive)
+           * (usedStrata.has(q.stratum) ? 0.35 : 1)
+           * (q.paper === "Extended" ? 1 : 1.6)
+           * (wantPaper && q.paper === wantPaper ? 4 : 1)
+           * (pastPapers.includes(q.paper) && !paperCount[q.paper] ? 8 : 1)
+           * (0.85 + Math.random() * 0.3),
         }));
-        scored.sort((a, b) => b.s - a.s);
-        const q = scored[0].q;
+        const q = this.weightedPick(scored);
         usedIds.add(q.id);
         usedStrata.add(q.stratum);
         paperCount[q.paper] = (paperCount[q.paper] || 0) + 1;
@@ -118,11 +148,12 @@
         const needPast = pastNow < pastTarget && chosen.length - pastNow < size - pastTarget;
         const wantPaper = needPast
           ? this.shuffle(pastPapers).sort((a, b) => (paperCount[a] || 0) - (paperCount[b] || 0))[0]
-          : "Extended";
+          : null;
+        const wantKind = needPast ? "past" : "ext";
         const ts = this.shuffle(room());
         let added = false;
         for (const t of ts) {
-          if (take(byTopic[t], wantPaper, false) || take(byTopic[t], null, false)) {
+          if (take(byTopic[t], wantPaper, false, wantKind)) {
             added = true;
             break;
           }
@@ -141,9 +172,9 @@
    * QuizSession — pure quiz state machine (no DOM access)
    * ---------------------------------------------------------------------- */
   class QuizSession {
-    constructor(bank, diagrams, size = Config.quizSize) {
+    constructor(bank, diagrams, size = Config.quizSize, adaptive = null) {
       this.diagrams = diagrams;
-      this.items = Sampler.buildQuiz(bank, size);
+      this.items = Sampler.buildQuiz(bank, size, adaptive);
       this.index = 0;
       this.score = 0;
       this.streak = 0;
@@ -376,8 +407,8 @@
         `English &amp; 中文 explanations`,
       ].join('<span class="sep">·</span>');
       this.el["start-history"].textContent = best === null
-        ? "Past-paper-led stratified sampling; question and option order are shuffled on every run. No account needed."
-        : `Best score: ${best}/${Config.quizSize} · ${history.length} quiz${history.length === 1 ? "" : "zes"} completed on this browser.`;
+        ? "Past-paper-led stratified sampling; weak topics get more weight over time, recent questions less. No account needed."
+        : `Best score: ${best}/${Config.quizSize} · ${history.length} quiz${history.length === 1 ? "" : "zes"} completed · weak topics get more weight next run.`;
     },
 
     hud(session) {
@@ -667,7 +698,8 @@
     start() {
       clearInterval(this.timerId);
       Effects.clear();
-      this.session = new QuizSession(this.data.questions, this.diagrams, Config.quizSize);
+      const adaptive = Store.get(Config.storage.adaptive, { stats: {}, recent: [] });
+      this.session = new QuizSession(this.data.questions, this.diagrams, Config.quizSize, adaptive);
       Renderer.show("quiz-view");
       Renderer.hud(this.session);
       Renderer.timer(0);
@@ -716,6 +748,23 @@
       const history = Store.get(Config.storage.history, []);
       history.push({ score: summary.score, total: summary.total, date: new Date().toISOString() });
       Store.set(Config.storage.history, history.slice(-50));
+
+      // Adaptive memory: track per-subtopic and per-topic error rates + recent question IDs.
+      const adaptive = Store.get(Config.storage.adaptive, { stats: {}, recent: [] });
+      if (!adaptive.stats) adaptive.stats = {};
+      for (const rec of this.session.answers) {
+        const q = rec.question;
+        for (const key of [q.stratum, "topic:" + q.topic]) {
+          const e = adaptive.stats[key] || { wrong: 0, total: 0 };
+          e.total += 1;
+          if (!rec.correct) e.wrong += 1;
+          adaptive.stats[key] = e;
+        }
+      }
+      adaptive.recent = [...this.session.items.map((q) => q.id), ...(adaptive.recent || [])]
+        .slice(0, Config.quizSize * 3);
+      Store.set(Config.storage.adaptive, adaptive);
+
       Renderer.result(summary, history, this.diagrams);
       Renderer.show("result-view");
     },
