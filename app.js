@@ -1,0 +1,534 @@
+/* ==========================================================================
+   DTS401TC AI Foundations Quiz — application logic
+   Layers: Config → Store → Sampler → QuizSession (pure) → Effects → Renderer → App
+   No build step, no external dependencies. Edit questions.js to add questions.
+   ========================================================================== */
+(() => {
+  "use strict";
+
+  /* ------------------------------------------------------------------------
+   * Config
+   * ---------------------------------------------------------------------- */
+  const Config = Object.freeze({
+    quizSize: 20,
+    pointsCorrect: 1,
+    pointsWrong: 0,
+    letters: ["A", "B", "C", "D"],
+    storage: { theme: "dts401tc.theme", history: "dts401tc.history" },
+  });
+
+  /* ------------------------------------------------------------------------
+   * Store — safe localStorage wrapper (works in private mode / file://)
+   * ---------------------------------------------------------------------- */
+  const Store = {
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (_) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* ignore */ }
+    },
+  };
+
+  /* ------------------------------------------------------------------------
+   * Sampler — Fisher–Yates shuffle & sampling without replacement
+   * ---------------------------------------------------------------------- */
+  const Sampler = {
+    shuffle(array) {
+      const out = array.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    },
+    sample(array, n) {
+      return this.shuffle(array).slice(0, Math.min(n, array.length));
+    },
+  };
+
+  /* ------------------------------------------------------------------------
+   * QuizSession — pure quiz state machine (no DOM access)
+   * ---------------------------------------------------------------------- */
+  class QuizSession {
+    constructor(bank, diagrams, size = Config.quizSize) {
+      const selected = Sampler.sample(bank, size);
+      this.diagrams = diagrams;
+      this.items = selected.map((q) => ({
+        ...q,
+        options: Sampler.shuffle(q.options.map((o) => ({ ...o }))),
+      }));
+      this.index = 0;
+      this.score = 0;
+      this.streak = 0;
+      this.bestStreak = 0;
+      this.answers = [];          // { question, selectedIndex, correct }
+      this.startedAt = Date.now();
+      this.endedAt = null;
+      this.finished = false;
+    }
+
+    get current() { return this.items[this.index]; }
+    get answered() { return this.answers.length > this.index; }
+    get lastAnswer() { return this.answers[this.index] || null; }
+
+    answer(optionIndex) {
+      if (this.answered || this.finished) return null;
+      const item = this.current;
+      const correct = Boolean(item.options[optionIndex] && item.options[optionIndex].correct);
+      if (correct) {
+        this.score += Config.pointsCorrect;
+        this.streak += 1;
+        this.bestStreak = Math.max(this.bestStreak, this.streak);
+      } else {
+        this.score += Config.pointsWrong;
+        this.streak = 0;
+      }
+      const record = { question: item, selectedIndex: optionIndex, correct };
+      this.answers.push(record);
+      return record;
+    }
+
+    next() {
+      if (!this.answered) return false;
+      if (this.index + 1 >= this.items.length) {
+        this.finished = true;
+        this.endedAt = Date.now();
+        return false;
+      }
+      this.index += 1;
+      return true;
+    }
+
+    elapsedSeconds() {
+      return Math.floor(((this.endedAt || Date.now()) - this.startedAt) / 1000);
+    }
+
+    summary() {
+      const total = this.items.length;
+      const past = this.answers.filter((a) => a.question.origin === "past");
+      const ext = this.answers.filter((a) => a.question.origin === "extended");
+      return {
+        score: this.score,
+        total,
+        accuracy: Math.round((this.score / total) * 100),
+        seconds: this.elapsedSeconds(),
+        bestStreak: this.bestStreak,
+        pastCorrect: past.filter((a) => a.correct).length,
+        pastTotal: past.length,
+        extCorrect: ext.filter((a) => a.correct).length,
+        extTotal: ext.length,
+        missed: this.answers.filter((a) => !a.correct),
+      };
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+   * Effects — hand-drawn confetti canvas & animated red cross
+   * ---------------------------------------------------------------------- */
+  const Effects = {
+    canvas: null,
+    ctx: null,
+    particles: [],
+    raf: 0,
+    colors: ["#4f46e5", "#818cf8", "#eab308", "#14b8a6", "#f97316", "#ec4899"],
+
+    init(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+    },
+
+    resize() {
+      if (!this.canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.canvas.width = window.innerWidth * dpr;
+      this.canvas.height = window.innerHeight * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    },
+
+    clear() {
+      this.particles = [];
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      if (this.ctx) this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    },
+
+    burst(x, y) {
+      for (let i = 0; i < 76; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.35;
+        const speed = 4 + Math.random() * 8.5;
+        this.particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          w: 4 + Math.random() * 5,
+          h: 3 + Math.random() * 6,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.28,
+          color: this.colors[i % this.colors.length],
+          life: 1,
+          decay: 0.011 + Math.random() * 0.01,
+        });
+      }
+      if (!this.raf) this.raf = requestAnimationFrame(() => this.tick());
+    },
+
+    tick() {
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      this.particles = this.particles.filter((p) => p.life > 0);
+      for (const p of this.particles) {
+        p.vy += 0.22;          // gravity
+        p.vx *= 0.985;         // drag
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (this.particles.length) {
+        this.raf = requestAnimationFrame(() => this.tick());
+      } else {
+        this.raf = 0;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    },
+
+    /** Draw a red X with two animated brush strokes over the wrong option. */
+    drawRedX(optionEl) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "x-mark");
+      svg.setAttribute("viewBox", "0 0 30 30");
+      svg.setAttribute("aria-hidden", "true");
+      for (const d of ["M6 6 L24 24", "M24 6 L6 24"]) {
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+      }
+      optionEl.appendChild(svg);
+      optionEl.classList.add("shake");
+      setTimeout(() => svg.remove(), 1500);
+      setTimeout(() => optionEl.classList.remove("shake"), 420);
+    },
+  };
+
+  /* ------------------------------------------------------------------------
+   * Renderer — all DOM writes live here
+   * ---------------------------------------------------------------------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const Renderer = {
+    el: {},
+
+    init() {
+      const ids = [
+        "start-view", "quiz-view", "result-view", "start-facts", "start-history",
+        "start-btn", "theme-toggle", "home-btn", "hud-progress", "hud-score",
+        "hud-streak", "hud-time", "progress-fill", "q-topic", "q-source",
+        "q-diagram", "q-stem", "q-options", "explain-panel", "next-row", "next-btn",
+        "res-score", "res-sub", "res-stats", "again-btn", "res-home-btn",
+        "review-section", "review-count", "review-list",
+      ];
+      ids.forEach((id) => { this.el[id] = $(id); });
+    },
+
+    show(view) {
+      ["start-view", "quiz-view", "result-view"].forEach((v) => {
+        this.el[v].hidden = v !== view;
+      });
+      window.scrollTo(0, 0);
+    },
+
+    theme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      this.el["theme-toggle"].setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    },
+
+    startInfo(meta, history) {
+      const total = meta.totalQuestions;
+      const best = history.length ? Math.max(...history.map((h) => h.score)) : null;
+      this.el["start-facts"].innerHTML = [
+        `<strong>${total}</strong> questions`,
+        `<strong>${Config.quizSize}</strong> per run, fully random`,
+        `<strong>+1 / 0</strong> scoring`,
+        `English &amp; 中文 explanations`,
+      ].join('<span class="sep">·</span>');
+      this.el["start-history"].textContent = best === null
+        ? "Question order and answer order are shuffled on every run. No account needed."
+        : `Best score: ${best}/${Config.quizSize} · ${history.length} quiz${history.length === 1 ? "" : "zes"} completed on this browser.`;
+    },
+
+    hud(session) {
+      const n = String(session.index + 1).padStart(2, "0");
+      this.el["hud-progress"].textContent = `${n} / ${session.items.length}`;
+      this.el["hud-score"].textContent = String(session.score);
+      this.el["hud-streak"].textContent = String(session.streak);
+      this.el["hud-streak"].classList.toggle("hot", session.streak >= 2);
+      const done = session.index + (session.answered ? 1 : 0);
+      this.el["progress-fill"].style.width = `${(done / session.items.length) * 100}%`;
+    },
+
+    timer(seconds) {
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      this.el["hud-time"].textContent = `${m}:${s}`;
+    },
+
+    question(session) {
+      const q = session.current;
+      this.el["q-topic"].textContent = q.topic;
+      this.el["q-source"].textContent = q.source;
+      this.el["q-source"].classList.toggle("source-extended", q.origin === "extended");
+
+      const diagram = session.diagrams[q.diagram];
+      this.el["q-diagram"].hidden = !diagram;
+      this.el["q-diagram"].innerHTML = diagram || "";
+      this.el["q-stem"].textContent = q.stem;
+      this.el["q-options"].innerHTML = q.options.map((opt, i) => `
+        <button class="option" type="button" data-index="${i}">
+          <span class="opt-key">${Config.letters[i]}</span>
+          <span class="opt-text">${esc(opt.text)}</span>
+        </button>`).join("");
+      this.el["explain-panel"].hidden = true;
+      this.el["explain-panel"].innerHTML = "";
+      this.el["next-row"].hidden = true;
+    },
+
+    reveal(record, isLast) {
+      const { question: q, selectedIndex, correct } = record;
+      const buttons = this.el["q-options"].querySelectorAll(".option");
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        const opt = q.options[i];
+        if (opt.correct) btn.classList.add("correct");
+        else if (i === selectedIndex) btn.classList.add("wrong");
+        else btn.classList.add("dimmed");
+      });
+      const target = buttons[selectedIndex];
+      if (correct) {
+        const r = target.getBoundingClientRect();
+        Effects.burst(r.left + r.width / 2, r.top + r.height / 2);
+      } else {
+        Effects.drawRedX(target);
+      }
+
+      this.el["explain-panel"].hidden = false;
+      this.el["explain-panel"].innerHTML = this.explanationHTML(q, record);
+      this.el["next-row"].hidden = false;
+      this.el["next-btn"].innerHTML = isLast
+        ? 'See results <span aria-hidden="true">→</span>'
+        : 'Next question <span aria-hidden="true">→</span>';
+    },
+
+    explanationHTML(q, record, heading = "") {
+      const steps = (lang) => (q.steps[lang] || [])
+        .map((s) => `<li>${esc(s)}</li>`).join("");
+      const rows = (lang) => q.options.map((opt, i) => `
+        <div class="why-row ${opt.correct ? "is-correct" : ""}">
+          <span class="why-key">${Config.letters[i]}</span>
+          <span>${esc(opt.why[lang])}</span>
+        </div>`).join("");
+      const block = (lang, name) => `
+        <div class="bi-block">
+          <p class="bi-title">${name}</p>
+          <p class="bi-sub">Derivation</p>
+          <ol class="steps">${steps(lang)}</ol>
+          <p class="bi-sub">Option breakdown</p>
+          <div class="option-why">${rows(lang)}</div>
+          ${q.key[lang] ? `<div class="takeaway"><strong>Key point:</strong> ${esc(q.key[lang])}</div>` : ""}
+        </div>`;
+
+      let head = "";
+      if (heading) {
+        const picked = q.options[record.selectedIndex];
+        head = `<p class="review-answer">
+          Your answer: <b class="${record.correct ? "ok" : "bad"}">${Config.letters[record.selectedIndex]}. ${esc(picked.text)}</b>
+          ${record.correct ? "" : ` · Correct: <b class="ok">${Config.letters[q.options.findIndex((o) => o.correct)]}. ${esc(q.options.find((o) => o.correct).text)}</b>`}
+        </p>`;
+      } else {
+        head = `<div class="explain-head">
+          <span class="verdict ${record.correct ? "ok" : "bad"}">${record.correct ? "Correct · +1" : "Not quite · +0"}</span>
+          <span class="lang-pills"><span class="lang-pill">ENGLISH</span><span class="lang-pill">中文解析</span></span>
+        </div>`;
+      }
+      return head + `<div class="bi-grid">${block("en", "ENGLISH EXPLANATION")}${block("zh", "中文解析")}</div>`;
+    },
+
+    result(summary, history, diagrams) {
+      this.el["res-score"].textContent = String(summary.score);
+      const msg = summary.score === summary.total
+        ? "Perfect run. Every single step nailed."
+        : summary.accuracy >= 80
+          ? "Strong grasp — review the few misses below to make it airtight."
+          : summary.accuracy >= 50
+            ? "Good progress. The bilingual derivations will close the gaps quickly."
+            : "Keep going — each miss is a precise topic to strengthen.";
+      this.el["res-sub"].textContent = msg;
+      const best = history.length ? Math.max(...history.map((h) => h.score)) : summary.score;
+      this.el["res-stats"].innerHTML = [
+        ["ACCURACY", `${summary.accuracy}%`],
+        ["TIME", `${Math.floor(summary.seconds / 60)}:${String(summary.seconds % 60).padStart(2, "0")}`],
+        ["BEST STREAK", `×${summary.bestStreak}`],
+        ["PAST PAPER", `${summary.pastCorrect}/${summary.pastTotal}`],
+        ["EXTENDED", `${summary.extCorrect}/${summary.extTotal}`],
+        ["BEST SCORE", `${best}/${Config.quizSize}`],
+      ].map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join("");
+
+      if (summary.missed.length === 0) {
+        this.el["review-section"].hidden = true;
+        return;
+      }
+      this.el["review-section"].hidden = false;
+      this.el["review-count"].textContent = `${summary.missed.length} question${summary.missed.length === 1 ? "" : "s"}`;
+      this.el["review-list"].innerHTML = summary.missed.map((rec, i) => {
+        const q = rec.question;
+        const svg = diagrams[q.diagram] || "";
+        return `<details class="review-item">
+          <summary><span>${i + 1}. ${esc(q.topic)} · ${esc(q.source)}</span></summary>
+          ${svg ? `<div class="diagram-wrap">${svg}</div>` : ""}
+          <p class="review-q">${esc(q.stem)}</p>
+          ${this.explanationHTML(q, rec, "review")}
+        </details>`;
+      }).join("");
+    },
+  };
+
+  /* ------------------------------------------------------------------------
+   * App — controller wiring everything together
+   * ---------------------------------------------------------------------- */
+  const App = {
+    data: null,
+    session: null,
+    timerId: 0,
+    diagrams: {},
+
+    init() {
+      this.data = window.QUIZ_DATA;
+      if (!this.data || !Array.isArray(this.data.questions)) {
+        console.error("QUIZ_DATA missing — ensure questions.js loads before app.js.");
+        return;
+      }
+      this.diagrams = this.data.diagrams || {};
+      Renderer.init();
+      Effects.init($("fx-canvas"));
+
+      const savedTheme = Store.get(Config.storage.theme, null);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      Renderer.theme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      this.refreshStart();
+      this.bindEvents();
+      Renderer.show("start-view");
+    },
+
+    refreshStart() {
+      Renderer.startInfo(
+        { totalQuestions: this.data.questions.length },
+        Store.get(Config.storage.history, [])
+      );
+    },
+
+    bindEvents() {
+      Renderer.el["theme-toggle"].addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        Renderer.theme(next);
+        Store.set(Config.storage.theme, next);
+      });
+
+      Renderer.el["start-btn"].addEventListener("click", () => this.start());
+      Renderer.el["again-btn"].addEventListener("click", () => this.start());
+      Renderer.el["home-btn"].addEventListener("click", () => this.goHome());
+      Renderer.el["res-home-btn"].addEventListener("click", () => this.goHome());
+      Renderer.el["next-btn"].addEventListener("click", () => this.advance());
+
+      Renderer.el["q-options"].addEventListener("click", (e) => {
+        const btn = e.target.closest(".option");
+        if (!btn) return;
+        this.select(Number(btn.dataset.index), btn);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!this.session || Renderer.el["quiz-view"].hidden) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const key = e.key.toLowerCase();
+        if (this.session.answered) {
+          if (key === "enter") { e.preventDefault(); this.advance(); }
+          return;
+        }
+        const idx = ["1", "2", "3", "4"].indexOf(key);
+        const letter = ["a", "b", "c", "d"].indexOf(key);
+        const chosen = idx >= 0 ? idx : letter;
+        if (chosen >= 0 && chosen < this.session.current.options.length) {
+          e.preventDefault();
+          const btn = Renderer.el["q-options"].querySelector(`.option[data-index="${chosen}"]`);
+          this.select(chosen, btn);
+        }
+      });
+    },
+
+    start() {
+      clearInterval(this.timerId);
+      Effects.clear();
+      this.session = new QuizSession(this.data.questions, this.diagrams, Config.quizSize);
+      Renderer.show("quiz-view");
+      Renderer.hud(this.session);
+      Renderer.timer(0);
+      Renderer.question(this.session);
+      this.timerId = setInterval(() => {
+        if (this.session && !this.session.finished) Renderer.timer(this.session.elapsedSeconds());
+      }, 1000);
+    },
+
+    select(index, buttonEl) {
+      if (!this.session || this.session.answered || !buttonEl) return;
+      const record = this.session.answer(index);
+      if (!record) return;
+      const isLast = this.session.index + 1 >= this.session.items.length;
+      Renderer.hud(this.session);
+      Renderer.reveal(record, isLast);
+    },
+
+    advance() {
+      if (!this.session || !this.session.answered) return;
+      if (this.session.next()) {
+        Renderer.hud(this.session);
+        Renderer.question(this.session);
+      } else {
+        this.finish();
+      }
+    },
+
+    finish() {
+      clearInterval(this.timerId);
+      const summary = this.session.summary();
+      const history = Store.get(Config.storage.history, []);
+      history.push({ score: summary.score, total: summary.total, date: new Date().toISOString() });
+      Store.set(Config.storage.history, history.slice(-50));
+      Renderer.result(summary, history, this.diagrams);
+      Renderer.show("result-view");
+    },
+
+    goHome() {
+      clearInterval(this.timerId);
+      Effects.clear();
+      this.session = null;
+      this.refreshStart();
+      Renderer.show("start-view");
+    },
+  };
+
+  document.addEventListener("DOMContentLoaded", () => App.init());
+})();
