@@ -8689,15 +8689,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "7",
+          "text": "15",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "10",
+          "text": "7",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -8705,11 +8705,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "11",
+          "text": "10",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -8751,15 +8751,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "10",
+          "text": "7",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "14",
+          "text": "10",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -8767,11 +8767,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "15",
+          "text": "14",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -8813,15 +8813,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "-2",
+          "text": "12",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "-3",
+          "text": "-2",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -8829,11 +8829,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "2",
+          "text": "-3",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -8875,15 +8875,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "-1",
+          "text": "2",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "3",
+          "text": "-1",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -8891,11 +8891,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "4",
+          "text": "3",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -8924,52 +8924,52 @@ window.QUIZ_DATA = {
       "source": "2024/25 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnn24",
       "options": [
         {
-          "text": "8",
+          "text": "15",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 8: 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×2 + 0·K[2,0] (pad) + 1×2 + 1×1.",
-            "zh": "逐项对齐相乘再求和得 8：0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×2 + 0·K[2,0] (pad) + 1×2 + 1×1。"
+            "en": "The 9-term aligned sum is 15: 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×2 + 2×1 + 2×2 + 1×1.",
+            "zh": "逐项对齐相乘再求和得 15：1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×2 + 2×1 + 2×2 + 1×1。"
           }
         },
         {
-          "text": "7",
+          "text": "8",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "10",
+          "text": "14",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "11",
+          "text": "17",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 0, column 0) uses the 3×3 input patch centred at I[0,0], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(0,0) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×2 + 0·K[2,0] (pad) + 1×2 + 1×1 = 8.",
+          "Output position (row 0, column 0) uses the 3×3 input patch with top-left corner I[0,0], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(0,0) = 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×2 + 2×1 + 2×2 + 1×1 = 15.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 0 行、第 0 列）取以 I[0,0] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(0,0) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×2 + 0·K[2,0] (pad) + 1×2 + 1×1 = 8。",
+          "输出位置（第 0 行、第 0 列）取左上角为 I[0,0] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(0,0) = 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×2 + 2×1 + 2×2 + 1×1 = 15。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -8986,52 +8986,52 @@ window.QUIZ_DATA = {
       "source": "2024/25 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,2) at row 1, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,2) at row 1, column 2 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnn24",
       "options": [
         {
-          "text": "7",
+          "text": "5",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 7: 2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×2 + 2×1 + 1×2 + -2×1.",
-            "zh": "逐项对齐相乘再求和得 7：2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×2 + 2×1 + 1×2 + -2×1。"
+            "en": "The 9-term aligned sum is 5: 2×1 + 1×0 + 0×1 + 1×-1 + -2×1 + 1×2 + 1×1 + 1×2 + 1×1.",
+            "zh": "逐项对齐相乘再求和得 5：2×1 + 1×0 + 0×1 + 1×-1 + -2×1 + 1×2 + 1×1 + 1×2 + 1×1。"
           }
         },
         {
-          "text": "5",
+          "text": "7",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "9",
+          "text": "8",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "10",
+          "text": "2",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 1, column 2) uses the 3×3 input patch centred at I[1,2], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(1,2) = 2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×2 + 2×1 + 1×2 + -2×1 = 7.",
+          "Output position (row 1, column 2) uses the 3×3 input patch with top-left corner I[1,2], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(1,2) = 2×1 + 1×0 + 0×1 + 1×-1 + -2×1 + 1×2 + 1×1 + 1×2 + 1×1 = 5.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 1 行、第 2 列）取以 I[1,2] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(1,2) = 2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×2 + 2×1 + 1×2 + -2×1 = 7。",
+          "输出位置（第 1 行、第 2 列）取左上角为 I[1,2] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(1,2) = 2×1 + 1×0 + 0×1 + 1×-1 + -2×1 + 1×2 + 1×1 + 1×2 + 1×1 = 5。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9048,52 +9048,52 @@ window.QUIZ_DATA = {
       "source": "2024/25 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2024/25 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnn24",
       "options": [
         {
-          "text": "-1",
+          "text": "12",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is -1: 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×2 + -1×1 + 1×2 + 1×1.",
-            "zh": "逐项对齐相乘再求和得 -1：1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×2 + -1×1 + 1×2 + 1×1。"
+            "en": "The 9-term aligned sum is 12: 1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×2 + 2×1 + 2×2 + 2×1.",
+            "zh": "逐项对齐相乘再求和得 12：1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×2 + 2×1 + 2×2 + 2×1。"
           }
         },
         {
-          "text": "-2",
+          "text": "-1",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "-3",
+          "text": "11",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "2",
+          "text": "14",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 2, column 2) uses the 3×3 input patch centred at I[2,2], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(2,2) = 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×2 + -1×1 + 1×2 + 1×1 = -1.",
+          "Output position (row 2, column 2) uses the 3×3 input patch with top-left corner I[2,2], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(2,2) = 1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×2 + 2×1 + 2×2 + 2×1 = 12.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 2 行、第 2 列）取以 I[2,2] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(2,2) = 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×2 + -1×1 + 1×2 + 1×1 = -1。",
+          "输出位置（第 2 行、第 2 列）取左上角为 I[2,2] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(2,2) = 1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×2 + 2×1 + 2×2 + 2×1 = 12。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9239,15 +9239,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "1",
+          "text": "8",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "-3",
+          "text": "1",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -9255,11 +9255,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "2",
+          "text": "-3",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -9301,15 +9301,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "1",
+          "text": "19",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "9",
+          "text": "1",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -9317,11 +9317,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "10",
+          "text": "9",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -9363,15 +9363,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "-5",
+          "text": "13",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "0",
+          "text": "-5",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -9379,11 +9379,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "-6",
+          "text": "0",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -9425,15 +9425,15 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "-8",
+          "text": "1",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from using padded windows or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
+            "zh": "该结果来自错误地加了填充或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
           }
         },
         {
-          "text": "-3",
+          "text": "-8",
           "correct": false,
           "why": {
             "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
@@ -9441,11 +9441,11 @@ window.QUIZ_DATA = {
           }
         },
         {
-          "text": "-9",
+          "text": "-3",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product K[m,n]·I[r−1+m,c−1+n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r−1+m,c−1+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
@@ -9474,52 +9474,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnn26",
       "options": [
         {
-          "text": "-1",
+          "text": "8",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is -1: 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + -1×2 + 0×3 + 0·K[2,0] (pad) + 1×-1 + 1×2.",
-            "zh": "逐项对齐相乘再求和得 -1：0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + -1×2 + 0×3 + 0·K[2,0] (pad) + 1×-1 + 1×2。"
+            "en": "The 9-term aligned sum is 8: -1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2.",
+            "zh": "逐项对齐相乘再求和得 8：-1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2。"
           }
         },
         {
-          "text": "1",
+          "text": "-1",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "-3",
+          "text": "6",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "2",
+          "text": "10",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 0, column 0) uses the 3×3 input patch centred at I[0,0], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(0,0) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + -1×2 + 0×3 + 0·K[2,0] (pad) + 1×-1 + 1×2 = -1.",
+          "Output position (row 0, column 0) uses the 3×3 input patch with top-left corner I[0,0], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(0,0) = -1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2 = 8.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 0 行、第 0 列）取以 I[0,0] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(0,0) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + -1×2 + 0×3 + 0·K[2,0] (pad) + 1×-1 + 1×2 = -1。",
+          "输出位置（第 0 行、第 0 列）取左上角为 I[0,0] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(0,0) = -1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2 = 8。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9536,52 +9536,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,1) at row 1, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,1) at row 1, column 1 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnn26",
       "options": [
         {
-          "text": "8",
+          "text": "-3",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 8: -1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2.",
-            "zh": "逐项对齐相乘再求和得 8：-1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2。"
+            "en": "The 9-term aligned sum is -3: 1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2.",
+            "zh": "逐项对齐相乘再求和得 -3：1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2。"
           }
         },
         {
-          "text": "6",
+          "text": "8",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "10",
+          "text": "-5",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "11",
+          "text": "0",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 1, column 1) uses the 3×3 input patch centred at I[1,1], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(1,1) = -1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2 = 8.",
+          "Output position (row 1, column 1) uses the 3×3 input patch with top-left corner I[1,1], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(1,1) = 1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2 = -3.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 1 行、第 1 列）取以 I[1,1] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(1,1) = -1×2 + 0×1 + 3×0 + 1×-1 + 1×2 + 2×3 + 3×1 + 2×-1 + 1×2 = 8。",
+          "输出位置（第 1 行、第 1 列）取左上角为 I[1,1] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(1,1) = 1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2 = -3。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9598,52 +9598,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Final convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnn26",
       "options": [
         {
-          "text": "-3",
+          "text": "13",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is -3: 1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2.",
-            "zh": "逐项对齐相乘再求和得 -3：1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2。"
+            "en": "The 9-term aligned sum is 13: 1×2 + -3×1 + 3×0 + -1×-1 + 2×2 + 1×3 + 2×1 + -2×-1 + 1×2.",
+            "zh": "逐项对齐相乘再求和得 13：1×2 + -3×1 + 3×0 + -1×-1 + 2×2 + 1×3 + 2×1 + -2×-1 + 1×2。"
           }
         },
         {
-          "text": "-5",
+          "text": "-3",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "0",
+          "text": "9",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "-6",
+          "text": "15",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 2, column 2) uses the 3×3 input patch centred at I[2,2], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(2,2) = 1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2 = -3.",
+          "Output position (row 2, column 2) uses the 3×3 input patch with top-left corner I[2,2], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(2,2) = 1×2 + -3×1 + 3×0 + -1×-1 + 2×2 + 1×3 + 2×1 + -2×-1 + 1×2 = 13.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 2 行、第 2 列）取以 I[2,2] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(2,2) = 1×2 + 2×1 + 1×0 + 2×-1 + 1×2 + -3×3 + -3×1 + -1×-1 + 2×2 = -3。",
+          "输出位置（第 2 行、第 2 列）取左上角为 I[2,2] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(2,2) = 1×2 + -3×1 + 3×0 + -1×-1 + 2×2 + 1×3 + 2×1 + -2×-1 + 1×2 = 13。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9718,52 +9718,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,0) at row 0, column 0 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "9",
+          "text": "16",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 9: 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×3 + 0·K[2,0] (pad) + 1×2 + 1×0.",
-            "zh": "逐项对齐相乘再求和得 9：0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×3 + 0·K[2,0] (pad) + 1×2 + 1×0。"
+            "en": "The 9-term aligned sum is 16: 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0.",
+            "zh": "逐项对齐相乘再求和得 16：1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0。"
           }
         },
         {
-          "text": "8",
+          "text": "9",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "11",
+          "text": "15",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "12",
+          "text": "18",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 0, column 0) uses the 3×3 input patch centred at I[0,0], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(0,0) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×3 + 0·K[2,0] (pad) + 1×2 + 1×0 = 9.",
+          "Output position (row 0, column 0) uses the 3×3 input patch with top-left corner I[0,0], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(0,0) = 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0 = 16.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 0 行、第 0 列）取以 I[0,0] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(0,0) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 0·K[1,0] (pad) + 1×1 + 2×3 + 0·K[2,0] (pad) + 1×2 + 1×0 = 9。",
+          "输出位置（第 0 行、第 0 列）取左上角为 I[0,0] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(0,0) = 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0 = 16。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9780,52 +9780,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,1) at row 0, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(0,1) at row 0, column 1 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "13",
+          "text": "10",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 13: 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 1×-1 + 2×1 + 3×3 + 1×1 + 1×2 + 2×0.",
-            "zh": "逐项对齐相乘再求和得 13：0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 1×-1 + 2×1 + 3×3 + 1×1 + 1×2 + 2×0。"
+            "en": "The 9-term aligned sum is 10: 2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×3 + 2×1 + 1×2 + -2×0.",
+            "zh": "逐项对齐相乘再求和得 10：2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×3 + 2×1 + 1×2 + -2×0。"
           }
         },
         {
-          "text": "11",
+          "text": "13",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "15",
+          "text": "8",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "16",
+          "text": "12",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 0, column 1) uses the 3×3 input patch centred at I[0,1], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(0,1) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 1×-1 + 2×1 + 3×3 + 1×1 + 1×2 + 2×0 = 13.",
+          "Output position (row 0, column 1) uses the 3×3 input patch with top-left corner I[0,1], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(0,1) = 2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×3 + 2×1 + 1×2 + -2×0 = 10.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 0 行、第 1 列）取以 I[0,1] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(0,1) = 0·K[0,0] (pad) + 0·K[0,1] (pad) + 0·K[0,2] (pad) + 1×-1 + 2×1 + 3×3 + 1×1 + 1×2 + 2×0 = 13。",
+          "输出位置（第 0 行、第 1 列）取左上角为 I[0,1] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(0,1) = 2×1 + 3×0 + 0×1 + 1×-1 + 2×1 + 1×3 + 2×1 + 1×2 + -2×0 = 10。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9842,52 +9842,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,0) at row 1, column 0 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,0) at row 1, column 0 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "10",
+          "text": "7",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 10: 0·K[0,0] (pad) + 1×0 + 2×1 + 0·K[1,0] (pad) + 1×1 + 1×3 + 0·K[2,0] (pad) + 2×2 + 2×0.",
-            "zh": "逐项对齐相乘再求和得 10：0·K[0,0] (pad) + 1×0 + 2×1 + 0·K[1,0] (pad) + 1×1 + 1×3 + 0·K[2,0] (pad) + 2×2 + 2×0。"
+            "en": "The 9-term aligned sum is 7: 1×1 + 1×0 + 2×1 + 2×-1 + 2×1 + 1×3 + 3×1 + -1×2 + 1×0.",
+            "zh": "逐项对齐相乘再求和得 7：1×1 + 1×0 + 2×1 + 2×-1 + 2×1 + 1×3 + 3×1 + -1×2 + 1×0。"
+          }
+        },
+        {
+          "text": "10",
+          "correct": false,
+          "why": {
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
+          }
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "why": {
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
           "text": "9",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
-          }
-        },
-        {
-          "text": "12",
-          "correct": false,
-          "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
-          }
-        },
-        {
-          "text": "13",
-          "correct": false,
-          "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 1, column 0) uses the 3×3 input patch centred at I[1,0], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(1,0) = 0·K[0,0] (pad) + 1×0 + 2×1 + 0·K[1,0] (pad) + 1×1 + 1×3 + 0·K[2,0] (pad) + 2×2 + 2×0 = 10.",
+          "Output position (row 1, column 0) uses the 3×3 input patch with top-left corner I[1,0], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(1,0) = 1×1 + 1×0 + 2×1 + 2×-1 + 2×1 + 1×3 + 3×1 + -1×2 + 1×0 = 7.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 1 行、第 0 列）取以 I[1,0] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(1,0) = 0·K[0,0] (pad) + 1×0 + 2×1 + 0·K[1,0] (pad) + 1×1 + 1×3 + 0·K[2,0] (pad) + 2×2 + 2×0 = 10。",
+          "输出位置（第 1 行、第 0 列）取左上角为 I[1,0] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(1,0) = 1×1 + 1×0 + 2×1 + 2×-1 + 2×1 + 1×3 + 3×1 + -1×2 + 1×0 = 7。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9904,52 +9904,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,1) at row 1, column 1 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(1,1) at row 1, column 1 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "16",
+          "text": "-4",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is 16: 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0.",
-            "zh": "逐项对齐相乘再求和得 16：1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0。"
+            "en": "The 9-term aligned sum is -4: 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0.",
+            "zh": "逐项对齐相乘再求和得 -4：1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0。"
           }
         },
         {
-          "text": "15",
+          "text": "16",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "18",
+          "text": "-5",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "19",
+          "text": "-6",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 1, column 1) uses the 3×3 input patch centred at I[1,1], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(1,1) = 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0 = 16.",
+          "Output position (row 1, column 1) uses the 3×3 input patch with top-left corner I[1,1], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(1,1) = 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0 = -4.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 1 行、第 1 列）取以 I[1,1] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(1,1) = 1×1 + 2×0 + 3×1 + 1×-1 + 1×1 + 2×3 + 2×1 + 2×2 + 1×0 = 16。",
+          "输出位置（第 1 行、第 1 列）取左上角为 I[1,1] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(1,1) = 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0 = -4。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -9966,52 +9966,52 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_m Σ_n I[i+m−1, j+n−1]·K[m,n] with zero padding where needed.",
+      "stem": "In the 2025/26 Resit convolution, using input I and kernel K shown, with stride 1 and no padding, what is the output value S(2,2) at row 2, column 2 (0-indexed)? Use S(i,j) = Σ_{m,n=0..2} I[i+m, j+n]·K[m,n] (0-indexed, no padding).",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "-4",
+          "text": "10",
           "correct": true,
           "why": {
-            "en": "The 9-term aligned sum is -4: 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0.",
-            "zh": "逐项对齐相乘再求和得 -4：1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0。"
+            "en": "The 9-term aligned sum is 10: 1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×3 + 1×1 + 2×2 + 0×0.",
+            "zh": "逐项对齐相乘再求和得 10：1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×3 + 1×1 + 2×2 + 0×0。"
           }
         },
         {
-          "text": "-5",
+          "text": "-4",
           "correct": false,
           "why": {
-            "en": "This value comes from a different padding choice or a mis-aligned input patch — check which 3×3 window is centred at this output position.",
-            "zh": "该结果来自错误的填充设置或窗口错位——请核对以该输出位置为中心的 3×3 窗口。"
+            "en": "This value comes from centring a 3×3 window on I[r,c] (i.e. padding 1) instead of taking the no-padding top-left patch starting at I[r,c].",
+            "zh": "该结果来自把 3×3 窗口以 I[r,c] 为中心（相当于加 1 圈填充），而本题无填充时窗口左上角就是 I[r,c]。"
           }
         },
         {
-          "text": "-6",
+          "text": "9",
           "correct": false,
           "why": {
-            "en": "Check every one of the 9 products and the zero-padded boundary (padded cells contribute 0·K, not the kernel value).",
-            "zh": "请检查全部 9 个乘积及零填充边界（填充格贡献 0·K，而不是核的值）。"
+            "en": "Check all 9 products of the patch I[r..r+2, c..c+2] with K; there are no padded zero terms when padding = 0.",
+            "zh": "请核对 I[r..r+2, c..c+2] 与 K 的全部 9 个乘积；padding=0 时没有补零项。"
           }
         },
         {
-          "text": "-1",
+          "text": "12",
           "correct": false,
           "why": {
-            "en": "A small sign or arithmetic slip: recompute each product I[i+m,j+n]·K[m,n] carefully, keeping minus signs.",
-            "zh": "存在符号或计算误差：逐项重算 I[i+m,j+n]·K[m,n]，注意保留负号。"
+            "en": "A small sign or arithmetic slip: recompute each product I[r+m,c+n]·K[m,n] carefully, keeping minus signs.",
+            "zh": "存在符号或计算误差：逐项重算 I[r+m,c+n]·K[m,n]，注意保留负号。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Output position (row 2, column 2) uses the 3×3 input patch centred at I[2,2], aligned with K (cross-correlation sum as defined on the paper).",
-          "S(2,2) = 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0 = -4.",
+          "Output position (row 2, column 2) uses the 3×3 input patch with top-left corner I[2,2], aligned with K (cross-correlation sum as defined on the paper).",
+          "S(2,2) = 1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×3 + 1×1 + 2×2 + 0×0 = 10.",
           "Mode: no padding; zero padding = 0 pixel around the input."
         ],
         "zh": [
-          "输出位置（第 2 行、第 2 列）取以 I[2,2] 为中心的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
-          "S(2,2) = 1×1 + 2×0 + 1×1 + 2×-1 + 1×1 + -2×3 + -1×1 + 1×2 + 1×0 = -4。",
+          "输出位置（第 2 行、第 2 列）取左上角为 I[2,2] 的 3×3 输入窗口，与核 K 逐元素相乘后求和（按试卷给出的互相关公式）。",
+          "S(2,2) = 1×1 + -2×0 + 1×1 + 1×-1 + 1×1 + 1×3 + 1×1 + 2×2 + 0×0 = 10。",
           "设置：no padding；输入四周零填充 = 0 像素。"
         ]
       },
@@ -10378,7 +10378,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "CNN & Convolution",
       "origin": "extended",
-      "stem": "A tiny 3×3 input I = [[1,0,2],[3,1,0],[0,2,1]] and kernel K = [[1,0],[0,−1]] are convolved with stride 1 and no padding. What is S(0,0)?",
+      "stem": "A tiny 3×3 input I = [[1,0,2],[3,1,0],[0,2,1]] and kernel K = [[1,0],[0,−1]] are convolved with stride 1 and no padding. What is S(0,0)? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": null,
       "options": [
@@ -10438,7 +10438,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "CNN & Convolution",
       "origin": "extended",
-      "stem": "Using the same I = [[1,0,2],[3,1,0],[0,2,1]] and K = [[1,0],[0,−1]] (stride 1, no padding), what is S(1,1)?",
+      "stem": "Using the same I = [[1,0,2],[3,1,0],[0,2,1]] and K = [[1,0],[0,−1]] (stride 1, no padding), what is S(1,1)? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": null,
       "options": [
@@ -10614,7 +10614,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "CNN & Convolution",
       "origin": "extended",
-      "stem": "Using the padded-convolution convention S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n] with one pixel of zero padding, which input element multiplies the centre kernel weight K[1,1] at output S(0,0) in the 2024/25 problem?",
+      "stem": "Using the padded-convolution convention S(i,j) = Σ_{m,n=0..2} I'[i+m−1, j+n−1]·K[m,n] with one pixel of zero padding, which input element multiplies the centre kernel weight K[1,1] at output S(0,0) in the 2024/25 problem? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn24",
       "options": [
@@ -12532,7 +12532,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "CNN & Convolution",
       "origin": "extended",
-      "stem": "With a 5×5 input, 3×3 kernel, stride 1 and padding 1, which input element aligns with the CENTRE weight K[1,1] at output S(0,0)?",
+      "stem": "With a 5×5 input, 3×3 kernel, stride 1 and padding 1, which input element aligns with the CENTRE weight K[1,1] at output S(0,0)? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": null,
       "options": [
@@ -12590,7 +12590,7 @@ window.QUIZ_DATA = {
       "source": "Extended",
       "topic": "CNN & Convolution",
       "origin": "extended",
-      "stem": "With a 5×5 input, 3×3 kernel, stride 1 and NO padding, which input 3×3 patch is used for output S(0,0)?",
+      "stem": "With a 5×5 input, 3×3 kernel, stride 1 and NO padding, which input 3×3 patch is used for output S(0,0)? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": null,
       "options": [
@@ -13261,7 +13261,7 @@ window.QUIZ_DATA = {
       "source": "2024/25 Final · Q5(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "Using the 2024/25 input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply.",
+      "stem": "Using the 2024/25 input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply. (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn24",
       "options": [
@@ -13324,7 +13324,7 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q5(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "Using the 2025/26 input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply.",
+      "stem": "Using the 2025/26 input I and kernel K with stride 1 and padding 1, which output values of the padded feature map are correct? Select all that apply. (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn26",
       "options": [
@@ -13387,56 +13387,58 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "Using the 2025/26 Resit input I and kernel K with stride 1 and NO padding, which output values of the 3×3 feature map are correct? Select all that apply.",
+      "stem": "Using the 2025/26 Resit input I and kernel K with stride 1 and NO padding, which output values of the 3×3 feature map are correct? Select all that apply. (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "S(0, 0) = 9",
+          "text": "S(0, 0) = 16",
           "correct": true,
           "why": {
-            "en": "The top-left window gives 9.",
-            "zh": "左上角窗口结果为 9。"
+            "en": "The top-left 3×3 patch I[0..2, 0..2] gives 16 (not 9, which is the padded map's S(0,0)).",
+            "zh": "左上角 3×3 窗口 I[0..2, 0..2] 的结果为 16（9 是加填充后的 S(0,0)）。"
           }
         },
         {
-          "text": "S(1, 1) = 16",
+          "text": "S(1, 1) = −4",
           "correct": true,
           "why": {
-            "en": "The window at (1,1) gives 16.",
-            "zh": "(1,1) 处窗口结果为 16。"
+            "en": "The central no-pad patch I[1..3, 1..3] gives −4.",
+            "zh": "无填充中心窗口 I[1..3, 1..3] 的结果为 −4。"
           }
         },
         {
-          "text": "S(2, 2) = −4",
+          "text": "S(2, 2) = 10",
           "correct": true,
           "why": {
-            "en": "The bottom-right window at (2,2) gives −4.",
-            "zh": "右下角 (2,2) 处窗口结果为 −4。"
+            "en": "The bottom-right no-pad patch I[2..4, 2..4] gives 10.",
+            "zh": "右下角无填充窗口 I[2..4, 2..4] 的结果为 10。"
           }
         },
         {
           "text": "S(1, 2) = 9",
           "correct": false,
           "why": {
-            "en": "False: S(1, 2) = 10; 9 is S(0, 0).",
-            "zh": "错误：S(1, 2) = 10；9 是 S(0, 0) 的值。"
+            "en": "False: S(1, 2) = 5; 9 is the no-pad S(2, 1) (and the padded map's S(0, 0)).",
+            "zh": "错误：S(1, 2) = 5；9 是无填充的 S(2, 1)（也是填充输出的 S(0, 0)）。"
           }
         }
       ],
       "steps": {
         "en": [
-          "With stride 1 and no padding, a 5×5 input with a 3×3 kernel gives a 3×3 output:",
-          "[9, 13, 6]; [10, 16, 10]; [15, 7, −4]."
+          "With stride 1 and NO padding, each output (r,c) uses the 3×3 patch I[r..r+2, c..c+2] (no zero-padded terms); the 3×3 output is:",
+          "[16, 10, 0]; [7, −4, 5]; [6, 9, 10].",
+          "It is exactly the [1:4, 1:4] submatrix of the padded 5×5 output."
         ],
         "zh": [
-          "stride 1、无填充时，5×5 输入配 3×3 卷积核得到 3×3 输出：",
-          "[9, 13, 6]；[10, 16, 10]；[15, 7, −4]。"
+          "stride 1、无填充时，输出 (r,c) 对应窗口 I[r..r+2, c..c+2]（没有补零项），3×3 输出为：",
+          "[16, 10, 0]；[7, −4, 5]；[6, 9, 10]。",
+          "它恰好是填充后 5×5 输出的 [1:4, 1:4] 子矩阵。"
         ]
       },
       "key": {
-        "en": "Resit Q6 asks for NO padding: output is 3×3, and K's middle-left entry is 3 — do not confuse it with a padded 5×5 map.",
-        "zh": "Resit Q6 要求无填充：输出是 3×3，且 K 的左中元素为 3；不要与填充后的 5×5 输出混淆。"
+        "en": "Resit Q6 asks for NO padding: output is 3×3 with top-left window I[0..2,0..2] giving 16, and K's middle-left entry is 3 — do not confuse it with the padded 5×5 map.",
+        "zh": "Resit Q6 要求无填充：输出为 3×3，左上角窗口 I[0..2,0..2] 得 16；K 的左中元素为 3，不要与填充后的 5×5 输出混淆。"
       },
       "multi": true,
       "paper": "2025/26 Resit",
@@ -16592,7 +16594,7 @@ window.QUIZ_DATA = {
       "source": "2024/25 Final · Q5(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2024/25 convolution (stride 1, padding 1), what is S(1, 3) of the padded 5×5 output?",
+      "stem": "For the 2024/25 convolution (stride 1, padding 1), what is S(1, 3) of the padded 5×5 output? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn24",
       "options": [
@@ -16652,51 +16654,51 @@ window.QUIZ_DATA = {
       "source": "2024/25 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2024/25 convolution with stride 1 and NO padding, what is S(0, 1) of the 3×3 output?",
+      "stem": "For the 2024/25 convolution with stride 1 and NO padding, what is S(0, 1) of the 3×3 output? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn24",
       "options": [
         {
-          "text": "12",
+          "text": "7",
           "correct": true,
           "why": {
-            "en": "The top-middle 3×3 window of I with kernel K gives 12 (same as the padded map's S(0,1), since row 0 col 1 does not touch the padded border).",
-            "zh": "I 的顶部中间 3×3 窗口与 K 的相关和为 12（与填充输出的 S(0,1) 相同，因为该位置不触及填充边界）。"
+            "en": "Without padding, S(0,1) uses the 3×3 patch I[0..2, 1..3] (top-left at I[0,1]) aligned with K; its 9-term cross-correlation sum is 7.",
+            "zh": "无填充时 S(0,1) 取左上角为 I[0,1] 的 3×3 窗口 I[0..2, 1..3]，与 K 逐项相乘求和得 7。"
           }
         },
         {
           "text": "8",
           "correct": false,
           "why": {
-            "en": "8 is S(0,0), the top-left cell.",
-            "zh": "8 是左上角 S(0,0)。"
-          }
-        },
-        {
-          "text": "7",
-          "correct": false,
-          "why": {
-            "en": "7 is S(0,2), the top-right cell.",
-            "zh": "7 是右上角 S(0,2)。"
+            "en": "8 is the padded 5×5 map's S(0,0), where the kernel is centred on I[0,0] with zero padding — not a no-padding cell.",
+            "zh": "8 是加了 1 圈填充后 5×5 输出的 S(0,0)（窗口以 I[0,0] 为中心），不是无填充输出的值。"
           }
         },
         {
           "text": "15",
           "correct": false,
           "why": {
-            "en": "15 is S(1,1), the centre cell.",
-            "zh": "15 是中心 S(1,1)。"
+            "en": "15 is the no-pad S(0,0) (patch I[0..2, 0..2]).",
+            "zh": "15 是无填充输出的左上角 S(0,0)（窗口 I[0..2, 0..2]）。"
+          }
+        },
+        {
+          "text": "−1",
+          "correct": false,
+          "why": {
+            "en": "−1 is the no-pad S(0,2) and S(1,1), not S(0,1).",
+            "zh": "−1 是无填充输出的 S(0,2) 与 S(1,1)，不是 S(0,1)。"
           }
         }
       ],
       "steps": {
         "en": [
-          "No-pad 3×3 output: [[8,12,7],[11,15,7],[12,7,−1]].",
-          "Hence S(0,1) = 12."
+          "No padding: output (r,c) uses patch I[r..r+2, c..c+2]; the no-pad 3×3 output is [[15,7,−1],[7,−1,5],[7,12,12]].",
+          "Hence S(0,1) = 7 (the padded 5×5 map's [1:4,1:4] submatrix)."
         ],
         "zh": [
-          "无填充 3×3 输出：[[8,12,7],[11,15,7],[12,7,−1]]。",
-          "故 S(0,1)=12。"
+          "无填充时输出 (r,c) 对应窗口 I[r..r+2, c..c+2]；无填充 3×3 输出为 [[15,7,−1],[7,−1,5],[7,12,12]]。",
+          "故 S(0,1)=7（也等于填充 5×5 输出的子矩阵 [1:4,1:4] 对应格）。"
         ]
       },
       "key": {
@@ -16712,7 +16714,7 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q5(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2025/26 convolution (stride 1, padding 1), what is S(4, 4) of the padded 5×5 output?",
+      "stem": "For the 2025/26 convolution (stride 1, padding 1), what is S(4, 4) of the padded 5×5 output? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn26",
       "options": [
@@ -16772,51 +16774,51 @@ window.QUIZ_DATA = {
       "source": "2025/26 Final · Q5(b)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2025/26 convolution with stride 1 and NO padding, what is S(1, 2) of the 3×3 output?",
+      "stem": "For the 2025/26 convolution with stride 1 and NO padding, what is S(1, 2) of the 3×3 output? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnn26",
       "options": [
         {
-          "text": "4",
+          "text": "6",
           "correct": true,
           "why": {
-            "en": "The no-pad 3×3 output is [[−1,14,7],[5,8,4],[3,12,−3]], so S(1,2) = 4 (interior cells equal the padded map's corresponding cells).",
-            "zh": "无填充 3×3 输出为 [[−1,14,7],[5,8,4],[3,12,−3]]，故 S(1,2)=4（内部单元与填充输出的对应值相同）。"
+            "en": "Without padding, S(1,2) uses the 3×3 patch I[1..3, 2..4] (top-left at I[1,2]) aligned with K; its 9-term sum is 6.",
+            "zh": "无填充时 S(1,2) 取左上角为 I[1,2] 的窗口 I[1..3, 2..4]，与 K 逐项相乘求和得 6。"
           }
         },
         {
           "text": "8",
           "correct": false,
           "why": {
-            "en": "8 is the centre S(1,1).",
-            "zh": "8 是中心 S(1,1)。"
+            "en": "8 is the no-pad S(0,0) (and the padded map's S(1,1)), not S(1,2).",
+            "zh": "8 是无填充输出的 S(0,0)（也是填充输出的 S(1,1)），不是 S(1,2)。"
           }
         },
         {
           "text": "19",
           "correct": false,
           "why": {
-            "en": "19 is the padded map's S(1,3), outside the no-pad 3×3 output.",
-            "zh": "19 是填充输出 S(1,3)，不在无填充 3×3 输出内。"
+            "en": "19 is the no-pad S(0,2) (padded map's S(1,3)), not S(1,2).",
+            "zh": "19 是无填充输出的 S(0,2)（填充输出的 S(1,3)），不是 S(1,2)。"
           }
         },
         {
           "text": "−3",
           "correct": false,
           "why": {
-            "en": "−3 is S(2,2), the bottom-right cell.",
-            "zh": "−3 是右下角 S(2,2)。"
+            "en": "−3 is the no-pad centre S(1,1) (padded map's S(2,2)).",
+            "zh": "−3 是无填充输出的中心 S(1,1)（填充输出的 S(2,2)）。"
           }
         }
       ],
       "steps": {
         "en": [
-          "No-pad 3×3 matrix: [[−1,14,7],[5,8,4],[3,12,−3]].",
-          "S(1,2) = 4."
+          "No padding: the no-pad 3×3 output is the padded 5×5 map's [1:4,1:4] submatrix: [[8,4,19],[12,−3,6],[−2,7,13]].",
+          "Hence S(1,2) = 6."
         ],
         "zh": [
-          "无填充 3×3 矩阵：[[−1,14,7],[5,8,4],[3,12,−3]]。",
-          "S(1,2)=4。"
+          "无填充 3×3 输出即填充 5×5 输出的子矩阵 [1:4,1:4]：[[8,4,19],[12,−3,6],[−2,7,13]]。",
+          "故 S(1,2)=6。"
         ]
       },
       "key": {
@@ -16832,51 +16834,51 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2025/26 Resit convolution (stride 1, NO padding), what is S(1, 2) of the 3×3 output?",
+      "stem": "For the 2025/26 Resit convolution (stride 1, NO padding), what is S(1, 2) of the 3×3 output? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "10",
+          "text": "5",
           "correct": true,
           "why": {
-            "en": "The no-pad 3×3 output is [[9,13,6],[10,16,10],[15,7,−4]], so S(1,2) = 10.",
-            "zh": "无填充 3×3 输出为 [[9,13,6],[10,16,10],[15,7,−4]]，故 S(1,2)=10。"
+            "en": "Without padding, S(1,2) uses the 3×3 patch I[1..3, 2..4] aligned with K: its 9-term sum is 5.",
+            "zh": "无填充时 S(1,2) 取窗口 I[1..3, 2..4] 与 K 逐项相乘，9 项求和得 5。"
+          }
+        },
+        {
+          "text": "10",
+          "correct": false,
+          "why": {
+            "en": "10 is the no-pad S(0,1) and S(2,2).",
+            "zh": "10 是无填充输出的 S(0,1) 与 S(2,2)。"
           }
         },
         {
           "text": "9",
           "correct": false,
           "why": {
-            "en": "9 is S(0,0), the top-left cell.",
-            "zh": "9 是左上角 S(0,0)。"
-          }
-        },
-        {
-          "text": "6",
-          "correct": false,
-          "why": {
-            "en": "6 is S(0,2), the top-right cell.",
-            "zh": "6 是右上角 S(0,2)。"
+            "en": "9 is the no-pad S(2,1) (and the padded map's S(0,0)), not S(1,2).",
+            "zh": "9 是无填充输出的 S(2,1)（也是填充输出的 S(0,0)），不是 S(1,2)。"
           }
         },
         {
           "text": "16",
           "correct": false,
           "why": {
-            "en": "16 is the centre S(1,1).",
-            "zh": "16 是中心 S(1,1)。"
+            "en": "16 is the no-pad S(0,0) (padded map's S(1,1)).",
+            "zh": "16 是无填充输出的 S(0,0)（填充输出的 S(1,1)）。"
           }
         }
       ],
       "steps": {
         "en": [
-          "Resit no-pad 3×3 output: [[9,13,6],[10,16,10],[15,7,−4]].",
-          "S(1,2) = 10; note the distractor 9 is S(0,0)."
+          "Resit no-pad 3×3 output (row by row): [16, 10, 0]; [7, −4, 5]; [6, 9, 10].",
+          "Hence S(1,2) = 5; this equals the padded 5×5 map's S(2,3)."
         ],
         "zh": [
-          "Resit 无填充 3×3 输出：[[9,13,6],[10,16,10],[15,7,−4]]。",
-          "S(1,2)=10；干扰项 9 其实是 S(0,0)。"
+          "Resit 无填充 3×3 输出逐行：[16, 10, 0]；[7, −4, 5]；[6, 9, 10]。",
+          "故 S(1,2)=5（等于填充 5×5 输出的 S(2,3)）。"
         ]
       },
       "key": {
@@ -16892,51 +16894,51 @@ window.QUIZ_DATA = {
       "source": "2025/26 Resit · Q6(a)",
       "topic": "CNN & Convolution",
       "origin": "past",
-      "stem": "For the 2025/26 Resit convolution (stride 1, NO padding), what is S(2, 0) of the 3×3 output?",
+      "stem": "For the 2025/26 Resit convolution (stride 1, NO padding), what is S(2, 0) of the 3×3 output? (All S(i,j) coordinates are 0-indexed.)",
       "code": null,
       "diagram": "cnnr",
       "options": [
         {
-          "text": "15",
+          "text": "6",
           "correct": true,
           "why": {
-            "en": "The bottom-left window of I with kernel K gives 15; row 2 of the no-pad output is [15, 7, −4].",
-            "zh": "I 的左下窗口与 K 的相关和为 15；无填充输出第 2 行为 [15, 7, −4]。"
-          }
-        },
-        {
-          "text": "10",
-          "correct": false,
-          "why": {
-            "en": "10 is S(1,0) and S(1,2).",
-            "zh": "10 是 S(1,0) 与 S(1,2)。"
+            "en": "Without padding, S(2,0) uses the bottom-left 3×3 patch I[2..4, 0..2] aligned with K; its 9-term sum is 6.",
+            "zh": "无填充时 S(2,0) 取左下角 3×3 窗口 I[2..4, 0..2] 与 K 逐项相乘，9 项求和得 6。"
           }
         },
         {
           "text": "7",
           "correct": false,
           "why": {
-            "en": "7 is S(2,1), bottom-middle.",
-            "zh": "7 是下中 S(2,1)。"
+            "en": "7 is the no-pad S(1,0), one row above.",
+            "zh": "7 是无填充输出的 S(1,0)，在上一行。"
+          }
+        },
+        {
+          "text": "9",
+          "correct": false,
+          "why": {
+            "en": "9 is the no-pad S(2,1), bottom-middle.",
+            "zh": "9 是无填充输出的 S(2,1)，下中格。"
           }
         },
         {
           "text": "−4",
           "correct": false,
           "why": {
-            "en": "−4 is S(2,2), bottom-right.",
-            "zh": "−4 是右下 S(2,2)。"
+            "en": "−4 is the no-pad centre S(1,1).",
+            "zh": "−4 是无填充输出的中心 S(1,1)。"
           }
         }
       ],
       "steps": {
         "en": [
-          "No-pad output rows: [9,13,6]; [10,16,10]; [15,7,−4].",
-          "S(2,0) = 15."
+          "No-pad output rows: [16, 10, 0]; [7, −4, 5]; [6, 9, 10].",
+          "Hence S(2,0) = 6 (equal to the padded 5×5 map's S(3,1))."
         ],
         "zh": [
-          "无填充输出逐行：[9,13,6]；[10,16,10]；[15,7,−4]。",
-          "S(2,0)=15。"
+          "无填充输出逐行：[16, 10, 0]；[7, −4, 5]；[6, 9, 10]。",
+          "故 S(2,0)=6（等于填充 5×5 输出的 S(3,1)）。"
         ]
       },
       "key": {
