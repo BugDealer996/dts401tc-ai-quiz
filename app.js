@@ -344,7 +344,7 @@
       const ids = [
         "start-view", "quiz-view", "result-view", "start-facts", "start-history",
         "start-btn", "theme-toggle", "home-btn", "hud-progress", "hud-score",
-        "hud-streak", "hud-time", "progress-fill", "q-topic", "q-source", "q-multi",
+        "hud-streak", "hud-time", "progress-fill", "q-topic", "q-level", "q-source", "q-multi",
         "q-diagram", "q-stem", "q-options", "check-row", "check-btn",
         "explain-panel", "next-row", "next-btn",
         "res-score", "res-sub", "res-stats", "again-btn", "res-home-btn",
@@ -397,8 +397,13 @@
     },
 
     question(session) {
+      Effects.clear();
       const q = session.current;
       this.el["q-topic"].textContent = q.topic;
+      const level = q.level || "exam";
+      const levelNames = { foundation: "Foundation", exam: "Exam level", challenge: "Challenge" };
+      this.el["q-level"].textContent = levelNames[level] || "Exam level";
+      this.el["q-level"].className = "tag tag-level level-" + level;
       this.el["q-source"].textContent = q.source;
       this.el["q-source"].classList.toggle("source-extended", q.origin === "extended");
       this.el["q-multi"].hidden = !q.multi;
@@ -445,10 +450,10 @@
       if (correct) {
         const r = buttons[selected[0]].getBoundingClientRect();
         Effects.burst(r.left + r.width / 2, r.top + r.height / 2);
-      } else if (wrongPicked.length) {
-        wrongPicked.forEach((el) => Effects.drawRedX(el));
       } else {
-        Effects.drawRedX(this.el["check-btn"]);
+        Effects.clear();  // clear any lingering celebration confetti before showing diagnosis
+        if (wrongPicked.length) wrongPicked.forEach((el) => Effects.drawRedX(el));
+        else Effects.drawRedX(this.el["check-btn"]);
       }
 
       this.el["check-row"].hidden = true;
@@ -460,7 +465,48 @@
         : 'Next question <span aria-hidden="true">→</span>';
     },
 
+    mistakeHTML(q, record) {
+      const selected = record.selected || [record.selectedIndex];
+      const correctIdx = q.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+      const wrongPicks = selected.filter((i) => !q.options[i].correct);
+      const missedPicks = correctIdx.filter((i) => !selected.includes(i));
+      const deep = (q.level || "exam") !== "foundation";
+      const label = (i) => `${Config.letters[i]}. ${fmt(q.options[i].text)}`;
+
+      const column = (lang) => {
+        const wrongLines = wrongPicks.map((i) =>
+          `<li><b>${label(i)}</b> — ${fmt(q.options[i].why[lang])}</li>`).join("");
+        const missedLines = missedPicks.map((i) =>
+          `<li><b>${label(i)}</b> — ${fmt(q.options[i].why[lang])}</li>`).join("");
+        const shown = new Set([...wrongPicks, ...missedPicks]);
+        const extraRight = correctIdx.filter((i) => !shown.has(i));
+        const rightLines = extraRight.map((i) =>
+          `<li><b>${label(i)}</b> — ${fmt(q.options[i].why[lang])}</li>`).join("");
+        let trace = q.steps[lang] || [];
+        if (!deep && trace.length > 1) trace = trace.slice(-1);
+        const traceHTML = trace.length
+          ? `<ol class="steps mistake-steps">${trace.map((s) => `<li>${fmt(s)}</li>`).join("")}</ol>`
+          : "";
+        return `<div class="mistake-col">
+          <p class="mistake-title">${lang === "en" ? "Diagnosis of your answer" : "你的答案错在哪里"}</p>
+          <p class="mistake-sub">${lang === "en" ? "Why your choice fails" : "所选选项的问题"}</p>
+          <ul class="mistake-list">${wrongLines || `<li>${lang === "en" ? "No incorrect selection, but some correct choices were missed." : "没有误选，但漏选了正确选项。"}</li>`}</ul>
+          ${missedLines ? `<p class="mistake-sub">${lang === "en" ? "Correct choices you missed" : "漏选的正确选项"}</p><ul class="mistake-list is-correct">${missedLines}</ul>` : ""}
+          ${rightLines ? `<p class="mistake-sub">${lang === "en" ? "Other correct choices" : "其余正确选项"}</p><ul class="mistake-list is-correct">${rightLines}</ul>` : ""}
+          <p class="mistake-sub">${lang === "en" ? (deep ? "Full reasoning process" : "Key reasoning step") : (deep ? "完整推理过程" : "关键推理步骤")}</p>
+          ${traceHTML}
+        </div>`;
+      };
+      return `<section class="mistake-box" aria-label="Why your answer is wrong">
+        <p class="mistake-head">${deep
+          ? "Why this answer is wrong · 错因与完整推理"
+          : "Why this answer is wrong · 错因解析"}</p>
+        <div class="mistake-grid">${column("en")}${column("zh")}</div>
+      </section>`;
+    },
+
     explanationHTML(q, record, heading = "") {
+      const wrong = !record.correct;
       const steps = (lang) => (q.steps[lang] || [])
         .map((s) => `<li>${fmt(s)}</li>`).join("");
       const rows = (lang) => q.options.map((opt, i) => `
@@ -471,8 +517,7 @@
       const block = (lang, name) => `
         <div class="bi-block">
           <p class="bi-title">${name}</p>
-          <p class="bi-sub">Derivation</p>
-          <ol class="steps">${steps(lang)}</ol>
+          ${wrong ? "" : `<p class="bi-sub">Derivation</p><ol class="steps">${steps(lang)}</ol>`}
           <p class="bi-sub">Option breakdown</p>
           <div class="option-why">${rows(lang)}</div>
           ${q.key[lang] ? `<div class="takeaway"><strong>Key point:</strong> ${fmt(q.key[lang])}</div>` : ""}
@@ -498,7 +543,8 @@
           head += `<p class="review-answer">Correct choices: <b class="ok">${correctLetters.join(", ")}</b>${missed ? ` · You missed ${missed}` : ""}</p>`;
         }
       }
-      return head + `<div class="bi-grid">${block("en", "ENGLISH EXPLANATION")}${block("zh", "中文解析")}</div>`;
+      return head + (wrong ? this.mistakeHTML(q, record) : "")
+        + `<div class="bi-grid">${block("en", "ENGLISH EXPLANATION")}${block("zh", "中文解析")}</div>`;
     },
 
     result(summary, history, diagrams) {
